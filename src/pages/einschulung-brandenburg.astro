@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
+import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
+import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
   "Einschulung Brandenburg 2026 & 2027: 22. August, Stichtag & Rechner";
@@ -9,7 +11,7 @@ const pageDescription =
   "Einschulung Brandenburg 2026: Feier am 22. August, erster Schultag am 24. August. Stichtag 30. September. Jetzt kostenlos berechnen.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-brandenburg/";
-const dateModified = "2026-06-13";
+const dateModified = "2026-08-02";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -88,7 +90,7 @@ const faqSchema = {
       name: "Ändert sich der Einschulungsstichtag in Brandenburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Im Koalitionsvertrag Brandenburgs 2024–2029 ist vorgesehen, den Einschulungsstichtag künftig auf den 30. Juni zu verlegen. Stand Juni 2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis dahin gilt weiterhin der 30. September. Verbindliche Auskunft erteilt das Ministerium für Bildung, Jugend und Sport Brandenburg.",
+        text: "Im Koalitionsvertrag Brandenburgs 2024–2029 ist vorgesehen, den Einschulungsstichtag künftig auf den 30. Juni zu verlegen. Stand August 2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis dahin gilt weiterhin der 30. September. Verbindliche Auskunft erteilt das Ministerium für Bildung, Jugend und Sport Brandenburg.",
       },
     },
     {
@@ -104,7 +106,7 @@ const faqSchema = {
       name: "Kann ich die Einschulung Brandenburg 2027 schon berechnen?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Ja. Der Einschulungsrechner kann auch für die Einschulung in Brandenburg 2027 genutzt werden. Er orientiert sich an der aktuell geltenden Rechtslage. Wegen der geplanten, aber Stand Juni 2026 noch nicht umgesetzten Stichtagsänderung sollten Eltern spätere Schuljahre zusätzlich bei Schule oder Behörde prüfen.",
+        text: "Ja. Der Einschulungsrechner kann auch für die Einschulung in Brandenburg 2027 genutzt werden. Er orientiert sich an der aktuell geltenden Rechtslage. Wegen der geplanten, aber Stand August 2026 noch nicht umgesetzten Stichtagsänderung sollten Eltern spätere Schuljahre zusätzlich bei Schule oder Behörde prüfen.",
       },
     },
     {
@@ -131,13 +133,14 @@ const faqSchema = {
         <p class="state-kicker">Brandenburg</p>
 
         <h1>
-          <span class="headline-line headline-line-year">Einschulung 2026/2027</span>
-          <span class="headline-line headline-line-state">in Brandenburg:</span>
-          <span class="headline-line headline-line-question">Wann kommt mein Kind in die Schule?</span>
+          <span class="headline-line headline-line-state">Einschulung in Brandenburg:</span>
+          <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
+        <h2 class="hero-question">Wann kommt mein Kind in Brandenburg in die Schule?</h2>
+
         <p class="lead">
-          Wann kommt mein Kind in Brandenburg in die Schule? Gib das Geburtsdatum ein
+          Gib das Geburtsdatum ein
           und berechne das voraussichtliche Schuljahr. In Brandenburg gilt derzeit
           der Stichtag 30. September. Für das Schuljahr 2026/2027 ist die
           Einschulungsfeier voraussichtlich für Samstag, 22. August 2026 vorgesehen –
@@ -197,19 +200,6 @@ const faqSchema = {
             <strong>zuständige<br />Grundschule</strong>
           </div>
         </div>
-
-
-        <section>
-          <h2>Wann ist die Einschulung 2026 in Brandenburg?</h2>
-
-          <p>
-            Die Sommerferien in Brandenburg enden 2026 am Samstag, 22. August 2026.
-            Die Einschulungsfeier ist voraussichtlich ebenfalls für Samstag,
-            22. August 2026 vorgesehen. Der erste Schultag ist Montag,
-            24. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.
-          </p>
-        </section>
-
         {showContentAd ? (
           <aside class="ad-slot ad-slot-after-facts" aria-label="Anzeige">
             <p class="ad-label">Anzeige</p>
@@ -223,6 +213,10 @@ const faqSchema = {
             ></ins>
           </aside>
         ) : null}
+
+        <StateSchoolYearOverview stateSlug="brandenburg" />
+
+        <StateSchoolYearDetails stateSlug="brandenburg" />
 
         <section class="example-box">
           <h2>Wie funktioniert der Einschulungsrechner für Brandenburg?</h2>
@@ -436,7 +430,7 @@ const faqSchema = {
 
           <p>
             Wichtig ist dabei: In Brandenburg ist eine Änderung des Stichtags im
-            Koalitionsvertrag 2024–2029 vorgesehen, Stand Juni 2026 aber noch nicht
+            Koalitionsvertrag 2024–2029 vorgesehen, Stand August 2026 aber noch nicht
             gesetzlich umgesetzt. Der Rechner orientiert sich an der aktuell
             geltenden Rechtslage. Verbindliche Informationen für spätere Schuljahre
             erhältst du bei der zuständigen Grundschule, der Schulbehörde oder beim
@@ -473,8 +467,7 @@ const faqSchema = {
 
           <p>
             Im Koalitionsvertrag Brandenburgs 2024–2029 ist vorgesehen, den
-            Einschulungsstichtag künftig auf den 30. Juni zu verlegen. Stand Juni
-            2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis dahin gilt
+            Einschulungsstichtag künftig auf den 30. Juni zu verlegen. Stand August 2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis dahin gilt
             weiterhin der 30. September. Diese Seite wird angepasst, sobald eine
             gesetzliche Änderung verbindlich in Kraft ist.
           </p>
@@ -553,7 +546,7 @@ const faqSchema = {
               <p>
                 Im Koalitionsvertrag Brandenburgs 2024–2029 ist vorgesehen, den
                 Einschulungsstichtag künftig auf den 30. Juni zu verlegen. Stand
-                Juni 2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis
+                August 2026 ist diese Änderung noch nicht gesetzlich umgesetzt. Bis
                 dahin gilt weiterhin der 30. September. Verbindliche Auskunft
                 erteilt das Ministerium für Bildung, Jugend und Sport Brandenburg.
               </p>
@@ -575,7 +568,7 @@ const faqSchema = {
               <p>
                 Ja. Der Einschulungsrechner kann auch für die Einschulung in Brandenburg
                 2027 genutzt werden. Er orientiert sich an der aktuell geltenden
-                Rechtslage. Wegen der geplanten, aber Stand Juni 2026 noch nicht
+                Rechtslage. Wegen der geplanten, aber Stand August 2026 noch nicht
                 umgesetzten Stichtagsänderung sollten Eltern spätere Schuljahre
                 zusätzlich bei Schule oder Behörde prüfen.
               </p>
@@ -645,7 +638,7 @@ const faqSchema = {
             Jugend und Sport Brandenburg.
           </p>
 
-          <p class="stand">Stand der Informationen:<span class="stand-date">Juni 2026</span></p>
+          <p class="stand">Stand der Informationen:<span class="stand-date">August 2026</span></p>
         </section>
       </article>
   </main>
@@ -715,17 +708,27 @@ const faqSchema = {
   }
 
   h1 {
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
     color: #172033;
-    font-size: clamp(2.25rem, 5vw, 4.05rem);
+    font-size: 3.75rem;
     font-weight: 950;
-    line-height: 1.01;
-    letter-spacing: -0.06em;
+    line-height: 1.06;
+    letter-spacing: 0;
   }
 
   .headline-line {
     display: block;
+  }
+
+  .hero-question {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 850;
+    line-height: 1.28;
+    letter-spacing: 0;
   }
 
   .lead {
@@ -1088,9 +1091,9 @@ const faqSchema = {
 
     h1 {
       max-width: 100%;
-      font-size: clamp(1.56rem, 6.55vw, 2.04rem);
+      font-size: 2.1rem;
       line-height: 1.08;
-      letter-spacing: -0.047em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
@@ -1098,7 +1101,12 @@ const faqSchema = {
 
     .headline-line-year,
     .headline-line-state {
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      line-height: 1.32;
     }
 
     .lead {
@@ -1212,9 +1220,9 @@ const faqSchema = {
 
   @media (max-width: 390px) {
     h1 {
-      font-size: clamp(1.46rem, 6.35vw, 1.82rem);
+      font-size: 1.9rem;
       line-height: 1.09;
-      letter-spacing: -0.044em;
+      letter-spacing: 0;
     }
   }
 </style>

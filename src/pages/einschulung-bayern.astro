@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
+import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
+import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
   "Einschulung Bayern 2026 & 2027: Termin, Stichtag & Rechner";
@@ -8,7 +10,7 @@ const pageTitle =
 const pageDescription =
   "Einschulung Bayern 2026: Einschulung 16. September, erster Schultag 15. September. Stichtag 30. September und Einschulungskorridor. Jetzt berechnen.";
 
-const dateModified = "2026-06-17";
+const dateModified = "2026-08-02";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-bayern/";
 
@@ -102,13 +104,14 @@ const faqSchema = {
         <p class="state-kicker">Bayern</p>
 
         <h1>
-          <span class="headline-line headline-line-year">Einschulung 2026/2027</span>
-          <span class="headline-line headline-line-state">in Bayern:</span>
-          <span class="headline-line headline-line-question">Wann kommt mein Kind in die Schule?</span>
+          <span class="headline-line headline-line-state">Einschulung in Bayern:</span>
+          <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
+        <h2 class="hero-question">Wann kommt mein Kind in Bayern in die Schule?</h2>
+
         <p class="lead">
-          Wann kommt mein Kind in Bayern in die Schule? Der Einschulungsrechner
+          Der Einschulungsrechner
           zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
           Bayern gilt der Stichtag 30. September. Für das Schuljahr 2026/2027 ist
           die Einschulung für Mittwoch, 16. September 2026 vorgesehen – der erste
@@ -182,24 +185,9 @@ const faqSchema = {
           </aside>
         ) : null}
 
-        <section>
-          <h2>Wann ist die Einschulung in Bayern 2026?</h2>
+        <StateSchoolYearOverview stateSlug="bayern" />
 
-          <p>
-            Die nächste Einschulung in Bayern für Schulanfängerinnen und
-            Schulanfänger ist nach aktueller Darstellung des Bayerischen
-            Kultusministeriums Mittwoch, 16. September 2026. Der allgemeine
-            erste Schultag nach den Sommerferien ist Dienstag, 15. September 2026.
-          </p>
-
-          <p>
-            Die konkrete Organisation der Einschulung, die Uhrzeit und mögliche
-            Hinweise zum Ablauf legt die zuständige Grundschule fest. Für die
-            persönliche Planung solltest du deshalb immer auch die Mitteilung deiner
-            Schule beachten.
-          </p>
-        </section>
-
+        <StateSchoolYearDetails stateSlug="bayern" />
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Bayern?</h2>
 
@@ -502,7 +490,7 @@ const faqSchema = {
             für Unterricht und Kultus.
           </p>
 
-          <p class="stand">Stand der Informationen:<span class="stand-date">Juni 2026</span></p>
+          <p class="stand">Stand der Informationen:<span class="stand-date">August 2026</span></p>
         </section>
       </article>
   </main>
@@ -561,17 +549,27 @@ const faqSchema = {
   }
 
   h1 {
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
     color: #172033;
-    font-size: clamp(2.25rem, 5vw, 4.05rem);
+    font-size: 3.75rem;
     font-weight: 950;
-    line-height: 1.02;
-    letter-spacing: -0.055em;
+    line-height: 1.06;
+    letter-spacing: 0;
   }
 
   .headline-line {
     display: block;
+  }
+
+  .hero-question {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 850;
+    line-height: 1.28;
+    letter-spacing: 0;
   }
 
   .lead {
@@ -942,9 +940,9 @@ const faqSchema = {
 
     h1 {
       max-width: 100%;
-      font-size: clamp(1.56rem, 6.55vw, 2.04rem);
+      font-size: 2.1rem;
       line-height: 1.08;
-      letter-spacing: -0.047em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
@@ -952,7 +950,12 @@ const faqSchema = {
 
     .headline-line-year,
     .headline-line-state {
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      line-height: 1.32;
     }
 
     .lead {
@@ -1064,9 +1067,9 @@ const faqSchema = {
 
   @media (max-width: 390px) {
     h1 {
-      font-size: clamp(1.46rem, 6.35vw, 1.82rem);
+      font-size: 1.9rem;
       line-height: 1.09;
-      letter-spacing: -0.044em;
+      letter-spacing: 0;
     }
   }
 </style>

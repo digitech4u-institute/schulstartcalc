@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
+import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
+import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
   "Einschulung Berlin 2026 & 2027: Termin, Stichtag & Rechner";
@@ -9,7 +11,7 @@ const pageDescription =
   "Einschulung Berlin 2026: Einschulungsfeier voraussichtlich 29. August, erster Schultag 31. August. Stichtag 30. September. Jetzt kostenlos berechnen.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-berlin/";
-const dateModified = "2026-06-16";
+const dateModified = "2026-08-02";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -115,13 +117,14 @@ const faqSchema = {
         <p class="state-kicker">Berlin</p>
 
         <h1>
-          <span class="headline-line headline-line-year">Einschulung 2026/2027</span>
-          <span class="headline-line headline-line-state">in Berlin:</span>
-          <span class="headline-line headline-line-question">Wann kommt mein Kind in die Schule?</span>
+          <span class="headline-line headline-line-state">Einschulung in Berlin:</span>
+          <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
+        <h2 class="hero-question">Wann kommt mein Kind in Berlin in die Schule?</h2>
+
         <p class="lead">
-          Wann kommt mein Kind in Berlin in die Schule? Der Einschulungsrechner
+          Der Einschulungsrechner
           zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
           Berlin gilt der Stichtag 30. September. Für das Schuljahr 2026/2027 ist
           die Einschulungsfeier voraussichtlich für Samstag, 29. August 2026
@@ -196,25 +199,9 @@ const faqSchema = {
           </aside>
         ) : null}
 
-        <section>
-          <h2>Wann ist die Einschulung in Berlin 2026?</h2>
+        <StateSchoolYearOverview stateSlug="berlin" />
 
-          <p>
-            Die Sommerferien in Berlin enden 2026 am Freitag, 28. August 2026.
-            Die Einschulungsfeier ist voraussichtlich für Samstag,
-            29. August 2026 vorgesehen. Der erste reguläre Schultag für
-            Schulanfängerinnen und Schulanfänger ist voraussichtlich Montag,
-            31. August 2026.
-          </p>
-
-          <p>
-            Den konkreten Ablauf, die Uhrzeit der Einschulungsfeier und mögliche
-            organisatorische Hinweise legt die zuständige Grundschule fest. Für die
-            persönliche Planung solltest du deshalb immer auch die Mitteilung deiner
-            Schule oder des Schulamts beachten.
-          </p>
-        </section>
-
+        <StateSchoolYearDetails stateSlug="berlin" />
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Berlin?</h2>
 
@@ -509,7 +496,7 @@ const faqSchema = {
             Jugend und Familie.
           </p>
 
-          <p class="stand">Stand der Informationen:<span class="stand-date">Juni 2026</span></p>
+          <p class="stand">Stand der Informationen:<span class="stand-date">August 2026</span></p>
         </section>
       </article>
   </main>
@@ -568,17 +555,27 @@ const faqSchema = {
   }
 
   h1 {
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
     color: #172033;
-    font-size: clamp(2.25rem, 5vw, 4.05rem);
+    font-size: 3.75rem;
     font-weight: 950;
-    line-height: 1.02;
-    letter-spacing: -0.055em;
+    line-height: 1.06;
+    letter-spacing: 0;
   }
 
   .headline-line {
     display: block;
+  }
+
+  .hero-question {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 850;
+    line-height: 1.28;
+    letter-spacing: 0;
   }
 
   .lead {
@@ -930,9 +927,9 @@ const faqSchema = {
 
     h1 {
       max-width: 100%;
-      font-size: clamp(1.56rem, 6.55vw, 2.04rem);
+      font-size: 2.1rem;
       line-height: 1.08;
-      letter-spacing: -0.047em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
@@ -940,7 +937,12 @@ const faqSchema = {
 
     .headline-line-year,
     .headline-line-state {
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      line-height: 1.32;
     }
 
     .lead {
@@ -1042,9 +1044,9 @@ const faqSchema = {
 
   @media (max-width: 390px) {
     h1 {
-      font-size: clamp(1.46rem, 6.35vw, 1.82rem);
+      font-size: 1.9rem;
       line-height: 1.09;
-      letter-spacing: -0.044em;
+      letter-spacing: 0;
     }
   }
 </style>

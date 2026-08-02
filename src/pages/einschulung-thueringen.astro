@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
+import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
+import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
   "Schuleinführung Thüringen 2026 & 2027: Termin, Stichtag & Rechner";
@@ -9,7 +11,7 @@ const pageDescription =
   "Schuleinführung Thüringen 2026: Termin 17. August, erster Schultag 17. August. Stichtag 1. August. Jetzt kostenlos berechnen.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-thueringen/";
-const dateModified = "2026-06-16";
+const dateModified = "2026-08-02";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -107,13 +109,14 @@ const faqSchema = {
         <p class="state-kicker">Thüringen</p>
 
         <h1>
-          <span class="headline-line headline-line-year">Schuleinführung 2026/2027</span>
-          <span class="headline-line headline-line-state">in Thüringen:</span>
-          <span class="headline-line headline-line-question">Wann kommt mein Kind in die Schule?</span>
+          <span class="headline-line headline-line-state">Schuleinführung in Thüringen:</span>
+          <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
+        <h2 class="hero-question">Wann kommt mein Kind in Thüringen in die Schule?</h2>
+
         <p class="lead">
-          Wann kommt mein Kind in Thüringen in die Schule? Der Einschulungsrechner
+          Der Einschulungsrechner
           zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
           Thüringen gilt der Stichtag 1. August. Für das Schuljahr 2026/2027 ist der
           erste Unterrichtstag Montag, 17. August 2026 – die Schuleinführungsfeiern
@@ -187,22 +190,9 @@ const faqSchema = {
           </aside>
         ) : null}
 
-        <section>
-          <h2>Wann ist die Schuleinführung in Thüringen 2026?</h2>
+        <StateSchoolYearOverview stateSlug="thueringen" />
 
-          <p>
-            Der erste Unterrichtstag im Schuljahr 2026/2027 ist in Thüringen Montag,
-            17. August 2026. Die Schuleinführungsfeiern sind laut offizieller
-            Ferienübersicht ebenfalls für Montag, 17. August 2026 vorgesehen.
-          </p>
-
-          <p>
-            Den konkreten Ablauf, die Uhrzeit und organisatorische Hinweise legt die
-            zuständige Grundschule fest. Für die persönliche Planung solltest du
-            deshalb immer auch die Mitteilung deiner Schule oder Kommune beachten.
-          </p>
-        </section>
-
+        <StateSchoolYearDetails stateSlug="thueringen" />
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Thüringen?</h2>
 
@@ -481,7 +471,7 @@ const faqSchema = {
             Bildung, Wissenschaft und Kultur.
           </p>
 
-          <p class="stand">Stand der Informationen:<span class="stand-date">Juni 2026</span></p>
+          <p class="stand">Stand der Informationen:<span class="stand-date">August 2026</span></p>
         </section>
       </article>
   </main>
@@ -540,17 +530,27 @@ const faqSchema = {
   }
 
   h1 {
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
     color: #172033;
-    font-size: clamp(2.25rem, 5vw, 4.05rem);
+    font-size: 3.75rem;
     font-weight: 950;
-    line-height: 1.02;
-    letter-spacing: -0.055em;
+    line-height: 1.06;
+    letter-spacing: 0;
   }
 
   .headline-line {
     display: block;
+  }
+
+  .hero-question {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 850;
+    line-height: 1.28;
+    letter-spacing: 0;
   }
 
   .lead {
@@ -902,20 +902,25 @@ const faqSchema = {
 
     h1 {
       max-width: 100%;
-      font-size: clamp(1.42rem, 5.95vw, 1.9rem);
-      line-height: 1.1;
-      letter-spacing: -0.045em;
+      font-size: 2.1rem;
+      line-height: 1.08;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
     }
 
     .headline-line-state {
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .headline-line-year {
       white-space: normal;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      line-height: 1.32;
     }
 
     .lead {
@@ -1025,9 +1030,9 @@ const faqSchema = {
 
   @media (max-width: 390px) {
     h1 {
-      font-size: clamp(1.34rem, 5.8vw, 1.68rem);
-      line-height: 1.1;
-      letter-spacing: -0.042em;
+      font-size: 1.9rem;
+      line-height: 1.09;
+      letter-spacing: 0;
     }
   }
 </style>

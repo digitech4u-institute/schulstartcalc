@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
+import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
+import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
   "Einschulung Rheinland-Pfalz 2026 & 2027: Termin, Stichtag & Rechner";
@@ -9,7 +11,7 @@ const pageDescription =
   "Einschulung Rheinland-Pfalz 2026: erster Schultag 10. August, Einschulung schulabhängig. Stichtag 31. August. Jetzt kostenlos berechnen.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-rheinland-pfalz/";
-const dateModified = "2026-06-17";
+const dateModified = "2026-08-02";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -107,13 +109,14 @@ const faqSchema = {
         <p class="state-kicker">Rheinland-Pfalz</p>
 
         <h1>
-          <span class="headline-line headline-line-year">Einschulung 2026/2027</span>
-          <span class="headline-line headline-line-state">in Rheinland-Pfalz:</span>
-          <span class="headline-line headline-line-question">Wann kommt mein Kind in die Schule?</span>
+          <span class="headline-line headline-line-state">Einschulung in Rheinland-Pfalz:</span>
+          <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
+        <h2 class="hero-question">Wann kommt mein Kind in Rheinland-Pfalz in die Schule?</h2>
+
         <p class="lead">
-          Wann kommt mein Kind in Rheinland-Pfalz in die Schule? Der
+          Der
           Einschulungsrechner zeigt dir anhand des Geburtsdatums das voraussichtliche
           Schuljahr. In Rheinland-Pfalz gilt der Stichtag 31. August. Für das
           Schuljahr 2026/2027 ist der erste reguläre Schultag Montag,
@@ -187,24 +190,9 @@ const faqSchema = {
           </aside>
         ) : null}
 
-        <section>
-          <h2>Wann ist die Einschulung in Rheinland-Pfalz 2026?</h2>
+        <StateSchoolYearOverview stateSlug="rheinland-pfalz" />
 
-          <p>
-            Die Sommerferien in Rheinland-Pfalz enden 2026 am Freitag,
-            7. August 2026. Der erste reguläre Schultag ist Montag,
-            10. August 2026. Die Einschulung der ersten Klassen wird von der
-            zuständigen Grundschule festgelegt.
-          </p>
-
-          <p>
-            Den konkreten Termin, die Uhrzeit der Einschulungsfeier und mögliche
-            organisatorische Hinweise teilt die zuständige Grundschule mit. Für die
-            persönliche Planung solltest du deshalb immer auch die Mitteilung deiner
-            Schule oder Kommune beachten.
-          </p>
-        </section>
-
+        <StateSchoolYearDetails stateSlug="rheinland-pfalz" />
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Rheinland-Pfalz?</h2>
 
@@ -501,7 +489,7 @@ const faqSchema = {
             Rheinland-Pfalz.
           </p>
 
-          <p class="stand">Stand der Informationen:<span class="stand-date">Juni 2026</span></p>
+          <p class="stand">Stand der Informationen:<span class="stand-date">August 2026</span></p>
         </section>
       </article>
   </main>
@@ -560,17 +548,27 @@ const faqSchema = {
   }
 
   h1 {
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
     color: #172033;
-    font-size: clamp(2.25rem, 5vw, 4.05rem);
+    font-size: 3.75rem;
     font-weight: 950;
-    line-height: 1.02;
-    letter-spacing: -0.055em;
+    line-height: 1.06;
+    letter-spacing: 0;
   }
 
   .headline-line {
     display: block;
+  }
+
+  .hero-question {
+    max-width: 760px;
+    margin: 18px 0 0;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 850;
+    line-height: 1.28;
+    letter-spacing: 0;
   }
 
   .lead {
@@ -931,20 +929,25 @@ const faqSchema = {
 
     h1 {
       max-width: 100%;
-      font-size: clamp(1.56rem, 6.55vw, 2.04rem);
+      font-size: 2.1rem;
       line-height: 1.08;
-      letter-spacing: -0.047em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
     }
 
     .headline-line-state {
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .headline-line-year {
       white-space: normal;
+    }
+
+    .hero-question {
+      font-size: 1.25rem;
+      line-height: 1.32;
     }
 
     .lead {
@@ -1054,9 +1057,9 @@ const faqSchema = {
 
   @media (max-width: 390px) {
     h1 {
-      font-size: clamp(1.46rem, 6.35vw, 1.82rem);
+      font-size: 1.9rem;
       line-height: 1.09;
-      letter-spacing: -0.044em;
+      letter-spacing: 0;
     }
   }
 </style>

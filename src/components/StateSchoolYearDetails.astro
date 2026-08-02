@@ -1,0 +1,179 @@
+---
+import type { StateSlug } from "../data/states";
+import {
+  AVAILABLE_SCHOOL_YEARS,
+  getStateFactSheet,
+} from "../data/stateFactSheet";
+
+interface Props {
+  stateSlug: StateSlug;
+}
+
+const { stateSlug } = Astro.props;
+const factSheet = getStateFactSheet(stateSlug);
+const eventLabelLower =
+  factSheet.slug === "sachsen" || factSheet.slug === "thueringen"
+    ? "Schuleinführung"
+    : "Einschulung";
+const locationLabel =
+  factSheet.slug === "saarland" ? `im ${factSheet.name}` : `in ${factSheet.name}`;
+const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
+  const facts = factSheet.schoolYears[schoolYear];
+  const yearStart = schoolYear.split("/")[0];
+  const hasSummerHolidayRange =
+    Boolean(facts.summerHolidays.start) && Boolean(facts.summerHolidays.end);
+  const summerHolidaySentence = hasSummerHolidayRange
+    ? `Die Sommerferien ${yearStart} ${locationLabel} liegen vom ${facts.summerHolidays.start} bis ${facts.summerHolidays.end}.`
+    : `Die Sommerferien ${yearStart} ${locationLabel} sind aktuell mit "${facts.summerHolidays.label}" hinterlegt.`;
+  const hasSpecificEnrollmentDate =
+    facts.enrollmentLabel !== "Termin folgt" &&
+    !facts.enrollmentLabel.includes("später bekanntgegeben");
+  const enrollmentSentence = hasSpecificEnrollmentDate
+    ? `Die ${eventLabelLower} ist ${facts.enrollmentLabel}${facts.enrollmentQualifier ? ` (${facts.enrollmentQualifier})` : ""}.`
+    : `Der konkrete Termin für die ${eventLabelLower} wird ergänzt, sobald belastbare Angaben vorliegen.`;
+  const registrationSentence =
+    facts.registration.timingLabel === "Termin wird später bekanntgegeben"
+      ? "Der Anmeldezeitraum wird ergänzt, sobald Land, Kommune oder Schule belastbare Angaben veröffentlichen."
+      : `Zur Anmeldung ist aktuell hinterlegt: ${facts.registration.timingLabel}.`;
+
+  return {
+    schoolYear,
+    yearStart,
+    firstSchoolDayLabel: facts.firstSchoolDayLabel,
+    sourceStatus: facts.sourceStatus,
+    registrationNote: facts.registration.note,
+    summerHolidaySentence,
+    enrollmentSentence,
+    registrationSentence,
+  };
+});
+---
+
+<section
+  class="schoolyear-details"
+  data-state-schoolyear-details
+  data-state-slug={factSheet.slug}
+>
+  {rows.map((row) => (
+    <article
+      data-state-schoolyear-detail={row.schoolYear}
+      hidden={row.schoolYear !== rows[0].schoolYear}
+    >
+      <p class="schoolyear-details-kicker">
+        {row.schoolYear === rows[0].schoolYear ? "Aktuelles bestätigtes Schuljahr" : "Ausgewähltes Schuljahr"}
+      </p>
+
+      <h2>
+        Details zur {eventLabelLower} {locationLabel} im Schuljahr {row.schoolYear}
+      </h2>
+
+      <p>
+        {row.summerHolidaySentence} Der erste Schultag ist {row.firstSchoolDayLabel}.
+        {row.enrollmentSentence}
+      </p>
+
+      <p>
+        {row.registrationSentence} Den konkreten Ablauf, die Uhrzeit der
+        {eventLabelLower === "Schuleinführung" ? " Schuleinführung" : " Einschulungsfeier"}
+        und mögliche organisatorische Hinweise legt die zuständige Grundschule fest.
+      </p>
+
+      <p class="schoolyear-details-note">
+        Datenstatus für das Schuljahr {row.schoolYear}: {row.sourceStatus}.
+        {row.registrationNote}
+      </p>
+    </article>
+  ))}
+</section>
+
+<script>
+  document.querySelectorAll("[data-state-schoolyear-details]").forEach((details) => {
+    const detailSections = Array.from(
+      details.querySelectorAll("[data-state-schoolyear-detail]")
+    );
+
+    function setActiveSchoolYear(schoolYear) {
+      const hasSchoolYear = detailSections.some(
+        (section) => section.dataset.stateSchoolyearDetail === schoolYear
+      );
+
+      if (!schoolYear || !hasSchoolYear) return;
+
+      detailSections.forEach((section) => {
+        section.hidden = section.dataset.stateSchoolyearDetail !== schoolYear;
+      });
+    }
+
+    document.addEventListener("state-schoolyear-selection", (event) => {
+      const selection = event.detail;
+
+      if (!selection || selection.stateSlug !== details.dataset.stateSlug) return;
+
+      setActiveSchoolYear(selection.schoolYear);
+    });
+
+    document.addEventListener("state-calculator-result", (event) => {
+      const result = event.detail;
+
+      if (!result || result.stateSlug !== details.dataset.stateSlug) return;
+
+      setActiveSchoolYear(result.schoolYear);
+    });
+
+    if (
+      document.body?.dataset.calculatorStateSlug === details.dataset.stateSlug &&
+      document.body.dataset.calculatorSchoolYear
+    ) {
+      setActiveSchoolYear(document.body.dataset.calculatorSchoolYear);
+    }
+  });
+</script>
+
+<style>
+  .schoolyear-details {
+    margin-top: 34px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(42, 35, 21, 0.11);
+  }
+
+  .schoolyear-details article[hidden] {
+    display: none !important;
+  }
+
+  .schoolyear-details-kicker {
+    margin: 0 0 10px !important;
+    color: #816126 !important;
+    font-size: 0.78rem !important;
+    font-weight: 950;
+    letter-spacing: 0.09em;
+    line-height: 1.2 !important;
+    text-transform: uppercase;
+  }
+
+  .schoolyear-details h2 {
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: clamp(1.65rem, 3vw, 2.45rem) !important;
+    font-weight: 950 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.045em !important;
+  }
+
+  .schoolyear-details p {
+    max-width: 780px;
+    margin: 18px 0 0 !important;
+    color: #465266 !important;
+    font-size: 1.02rem !important;
+    font-weight: 560;
+    line-height: 1.68 !important;
+  }
+
+  .schoolyear-details-note {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(70, 82, 102, 0.06);
+    color: #5b6576 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.52 !important;
+  }
+</style>

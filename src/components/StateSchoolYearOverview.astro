@@ -1,0 +1,444 @@
+---
+import type { StateSlug } from "../data/states";
+import {
+  AVAILABLE_SCHOOL_YEARS,
+  getStateFactSheet,
+} from "../data/stateFactSheet";
+
+interface Props {
+  stateSlug: StateSlug;
+}
+
+const { stateSlug } = Astro.props;
+const factSheet = getStateFactSheet(stateSlug);
+const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
+  const facts = factSheet.schoolYears[schoolYear];
+  const yearStart = schoolYear.split("/")[0];
+  const summerHolidaysLabel =
+    facts.summerHolidays.start && facts.summerHolidays.end
+      ? `${facts.summerHolidays.start} – ${facts.summerHolidays.end}`
+      : facts.summerHolidays.label;
+  const usesFallbackEnrollment =
+    facts.enrollmentLabel.includes("später bekanntgegeben") ||
+    facts.enrollmentLabel === "Termin folgt";
+  const note =
+    usesFallbackEnrollment && facts.sourceStatus !== "offiziell bestätigt"
+      ? "Der genaue Einschulungstermin wird ergänzt, sobald belastbare Angaben vorliegen. Die Ferien- und Schultagsdaten helfen bereits bei der zeitlichen Einordnung."
+      : facts.note;
+
+  return {
+    schoolYear,
+    yearStart,
+    enrollmentLabel: facts.enrollmentLabel,
+    enrollmentQualifier: facts.enrollmentQualifier,
+    firstSchoolDayLabel: facts.firstSchoolDayLabel,
+    summerHolidaysLabel,
+    registrationLabel: facts.registration.timingLabel,
+    note,
+    sourceStatus: facts.sourceStatus,
+  };
+});
+---
+
+<section
+  class="schoolyear-overview"
+  data-state-schoolyear-overview
+  data-state-slug={factSheet.slug}
+  aria-labelledby={`${factSheet.slug}-schoolyear-overview-title`}
+>
+  <p class="schoolyear-overview-kicker">Schuljahre 2026/2027 bis 2029/2030</p>
+  <h2 id={`${factSheet.slug}-schoolyear-overview-title`}>
+    Einschulung in {factSheet.name}: Termine für 2026 | 2027 | 2028 | 2029
+  </h2>
+
+  <p class="schoolyear-overview-intro">
+    Für {factSheet.name} findest du hier die wichtigsten Angaben aus der zentralen
+    Datenbasis: Sommerferien, Einschulung, erster Schultag, Anmeldung und Datenstatus.
+    So kannst du die Schuljahre 2026/2027 bis 2029/2030 besser einordnen.
+  </p>
+
+  <div
+    class="schoolyear-overview-switcher"
+    aria-label={`Schuljahr für ${factSheet.name} auswählen`}
+  >
+    <p data-state-schoolyear-switcher-label>Schuljahr auswählen:</p>
+
+    <div class="schoolyear-overview-buttons" role="group" aria-label="Verfügbare Schuljahre">
+      {rows.map((row, index) => (
+        <button
+          type="button"
+          class:list={[
+            "schoolyear-overview-button",
+            { "is-active": index === 0 },
+          ]}
+          data-state-schoolyear-button={row.schoolYear}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          {row.schoolYear}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="schoolyear-overview-details">
+    {rows.map((row) => (
+      <article
+        class="schoolyear-overview-card"
+        data-state-schoolyear-card={row.schoolYear}
+        hidden={row.schoolYear !== rows[0].schoolYear}
+      >
+        <div class="schoolyear-overview-card-header">
+          <h3>Schuljahr {row.schoolYear}</h3>
+          <span
+            class:list={[
+              "schoolyear-overview-status",
+              {
+                "is-confirmed": row.sourceStatus === "offiziell bestätigt",
+                "is-projected": row.sourceStatus === "voraussichtlich",
+                "is-unpublished": row.sourceStatus === "noch nicht veröffentlicht",
+              },
+            ]}
+          >
+            {row.sourceStatus}
+          </span>
+        </div>
+
+        <dl class="schoolyear-overview-facts">
+          <div>
+            <dt>Sommerferien {row.yearStart}</dt>
+            <dd>{row.summerHolidaysLabel}</dd>
+          </div>
+
+          <div>
+            <dt>Einschulung {row.yearStart}</dt>
+            <dd>
+              {row.enrollmentLabel}
+              {row.enrollmentQualifier && (
+                <span>({row.enrollmentQualifier})</span>
+              )}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Erster Schultag</dt>
+            <dd>{row.firstSchoolDayLabel}</dd>
+          </div>
+
+          <div>
+            <dt>Anmeldung</dt>
+            <dd>{row.registrationLabel}</dd>
+          </div>
+        </dl>
+
+        <p>{row.note}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-state-schoolyear-overview]").forEach((overview) => {
+    const buttons = Array.from(
+      overview.querySelectorAll("[data-state-schoolyear-button]")
+    );
+    const cards = Array.from(
+      overview.querySelectorAll("[data-state-schoolyear-card]")
+    );
+    const switcherLabel = overview.querySelector(
+      "[data-state-schoolyear-switcher-label]"
+    );
+
+    function setActiveSchoolYear(schoolYear, options = {}) {
+      const hasSchoolYear = buttons.some(
+        (button) => button.dataset.stateSchoolyearButton === schoolYear
+      );
+
+      if (!schoolYear || !hasSchoolYear) return;
+
+      overview.classList.toggle(
+        "has-calculated-schoolyear",
+        Boolean(options.fromCalculator)
+      );
+
+      if (switcherLabel) {
+        switcherLabel.textContent = options.fromCalculator
+          ? `Berechnetes Schuljahr: ${schoolYear}`
+          : "Schuljahr auswählen:";
+      }
+
+      buttons.forEach((currentButton) => {
+        const isActive =
+          currentButton.dataset.stateSchoolyearButton === schoolYear;
+
+        currentButton.classList.toggle("is-active", isActive);
+        currentButton.classList.toggle(
+          "is-calculated",
+          Boolean(options.fromCalculator) && isActive
+        );
+        currentButton.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      cards.forEach((card) => {
+        card.hidden = card.dataset.stateSchoolyearCard !== schoolYear;
+      });
+
+      document.dispatchEvent(
+        new CustomEvent("state-schoolyear-selection", {
+          detail: {
+            stateSlug: overview.dataset.stateSlug,
+            schoolYear,
+            fromCalculator: Boolean(options.fromCalculator),
+          },
+        })
+      );
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setActiveSchoolYear(button.dataset.stateSchoolyearButton);
+      });
+    });
+
+    document.addEventListener("state-calculator-result", (event) => {
+      const result = event.detail;
+
+      if (!result || result.stateSlug !== overview.dataset.stateSlug) return;
+
+      setActiveSchoolYear(result.schoolYear, { fromCalculator: true });
+    });
+
+    if (
+      document.body?.dataset.calculatorStateSlug === overview.dataset.stateSlug &&
+      document.body.dataset.calculatorSchoolYear
+    ) {
+      setActiveSchoolYear(document.body.dataset.calculatorSchoolYear, {
+        fromCalculator: true,
+      });
+    }
+  });
+</script>
+
+<style>
+  .schoolyear-overview {
+    margin-top: 34px;
+    padding: 24px;
+    border: 1px solid rgba(38, 115, 77, 0.16);
+    border-radius: 24px;
+    background: rgba(38, 115, 77, 0.06);
+  }
+
+  .schoolyear-overview-kicker {
+    margin: 0 0 8px !important;
+    color: #26734d !important;
+    font-size: 0.78rem !important;
+    font-weight: 950;
+    letter-spacing: 0.09em;
+    line-height: 1.2 !important;
+    text-transform: uppercase;
+  }
+
+  .schoolyear-overview h2 {
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem) !important;
+    font-weight: 950 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  .schoolyear-overview-intro {
+    max-width: 760px;
+    margin: 14px 0 0 !important;
+    color: #465266 !important;
+    font-size: 1rem !important;
+    font-weight: 560;
+    line-height: 1.62 !important;
+  }
+
+  .schoolyear-overview-switcher {
+    display: grid;
+    gap: 8px;
+    max-width: 560px;
+    margin-top: 20px;
+  }
+
+  .schoolyear-overview-switcher p {
+    margin: 0 !important;
+    color: #465266 !important;
+    font-size: 0.9rem !important;
+    font-weight: 850;
+    line-height: 1.35 !important;
+  }
+
+  .schoolyear-overview-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .schoolyear-overview-button {
+    width: auto !important;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid rgba(38, 115, 77, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #172033;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .schoolyear-overview-button:hover,
+  .schoolyear-overview-button.is-active {
+    border-color: #26734d;
+    background: #26734d;
+    color: #fff;
+  }
+
+  .schoolyear-overview.has-calculated-schoolyear {
+    border-color: rgba(38, 115, 77, 0.28);
+    background:
+      linear-gradient(180deg, rgba(38, 115, 77, 0.085), rgba(38, 115, 77, 0.04));
+  }
+
+  .schoolyear-overview-button.is-calculated {
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.12);
+  }
+
+  .schoolyear-overview-details {
+    margin-top: 16px;
+  }
+
+  .schoolyear-overview-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid rgba(42, 35, 21, 0.09);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 30px rgba(42, 35, 21, 0.05);
+  }
+
+  .schoolyear-overview-card[hidden] {
+    display: none !important;
+  }
+
+  .schoolyear-overview-card-header {
+    display: grid;
+    gap: 8px;
+  }
+
+  .schoolyear-overview-card h3 {
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: 1.08rem !important;
+    font-weight: 950 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  .schoolyear-overview-status {
+    justify-self: start;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(70, 82, 102, 0.08);
+    color: #465266;
+    font-size: 0.72rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .schoolyear-overview-status.is-confirmed {
+    background: rgba(38, 115, 77, 0.12);
+    color: #26734d;
+  }
+
+  .schoolyear-overview-status.is-projected {
+    background: rgba(129, 97, 38, 0.13);
+    color: #816126;
+  }
+
+  .schoolyear-overview-status.is-unpublished {
+    background: rgba(70, 82, 102, 0.1);
+    color: #465266;
+  }
+
+  .schoolyear-overview-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  .schoolyear-overview-facts div {
+    display: grid;
+    gap: 3px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(42, 35, 21, 0.08);
+  }
+
+  .schoolyear-overview-facts dt {
+    color: #816126;
+    font-size: 0.7rem;
+    font-weight: 950;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .schoolyear-overview-facts dd {
+    margin: 0;
+    color: #172033;
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .schoolyear-overview-facts dd span {
+    display: block;
+    margin-top: 2px;
+    color: #5b6576;
+    font-size: 0.88rem;
+    font-weight: 760;
+  }
+
+  .schoolyear-overview-card p {
+    margin: auto 0 0 !important;
+    color: #465266 !important;
+    font-size: 0.92rem !important;
+    font-weight: 520;
+    line-height: 1.52 !important;
+  }
+
+  @media (max-width: 760px) {
+    .schoolyear-overview {
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    .schoolyear-overview-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .schoolyear-overview-switcher {
+      max-width: none;
+    }
+
+    .schoolyear-overview-buttons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .schoolyear-overview-button {
+      min-height: 38px;
+      font-size: 0.88rem;
+    }
+  }
+</style>

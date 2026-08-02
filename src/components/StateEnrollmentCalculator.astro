@@ -475,7 +475,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       explanation,
       nextStepTitle,
       nextStepText,
-      hasConfirmedDate: Boolean(enrollmentDatesBySchoolYearFromData?.[schoolYear]),
+      hasConfirmedDate: enrollmentDatesBySchoolYearFromData?.[schoolYear]?.hasConfirmedDate === true,
     };
   }
 
@@ -510,6 +510,57 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       nextStepText:
         "Das Ergebnis ist eine Orientierung. Individuelle Fälle wie frühere Einschulung, Zurückstellung, Schulwechsel oder abweichende frühere Regelungen können dazu führen, dass deine tatsächliche Einschulung in einem anderen Schuljahr lag.",
       hasConfirmedDate: false,
+    };
+  }
+
+  function normalizeStandardOptionalResult(result) {
+    if (!result || result.statusTone !== "optional" || !result.schoolYear) {
+      return result;
+    }
+
+    const standardOptionalStateSlugs = new Set([
+      "baden-wuerttemberg",
+      "hamburg",
+      "hessen",
+      "mecklenburg-vorpommern",
+      "nordrhein-westfalen",
+      "rheinland-pfalz",
+      "saarland",
+      "sachsen-anhalt",
+      "schleswig-holstein",
+      "thueringen",
+    ]);
+
+    if (!standardOptionalStateSlugs.has(normalizedSlug)) {
+      return result;
+    }
+
+    const isEarlyEnrollmentOption =
+      result.statusLabel?.includes("Kann-Kind") ||
+      result.statusLabel?.includes("Vorzeitige Einschulung");
+
+    if (!isEarlyEnrollmentOption) {
+      return result;
+    }
+
+    const optionalSchoolYear = result.schoolYear;
+    const optionalSchoolYearStart = Number(optionalSchoolYear.split("/")[0]);
+
+    if (!Number.isFinite(optionalSchoolYearStart)) {
+      return result;
+    }
+
+    const regularSchoolYear = `${optionalSchoolYearStart + 1}/${optionalSchoolYearStart + 2}`;
+
+    return {
+      ...result,
+      schoolYear: regularSchoolYear,
+      optionalSchoolYear,
+      resultHeadline: `Dein Kind wird in ${stateName} regulär voraussichtlich im Schuljahr ${regularSchoolYear} schulpflichtig. Eine frühere Einschulung im Schuljahr ${optionalSchoolYear} kann auf Antrag geprüft werden.`,
+      explanation: `Nach den Regeln in ${stateName} fällt dieses Geburtsdatum regulär voraussichtlich in das Schuljahr ${regularSchoolYear}. Eine frühere Einschulung im Schuljahr ${optionalSchoolYear} kann als Kann-Kind oder auf Antrag geprüft werden.`,
+      nextStepTitle: "Nächster sinnvoller Schritt",
+      nextStepText: `Prüfe rechtzeitig bei der zuständigen Grundschule, ob eine frühere Einschulung im Schuljahr ${optionalSchoolYear} sinnvoll und möglich ist.`,
+      hasConfirmedDate: enrollmentDatesBySchoolYearFromData?.[regularSchoolYear]?.hasConfirmedDate === true,
     };
   }
 
@@ -553,6 +604,17 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     document.body.dataset.calculatorStateSlug = normalizedSlug;
     document.body.dataset.calculatorSchoolYear = result.schoolYear;
     document.body.dataset.calculatorHasConfirmedDate = result.hasConfirmedDate ? "true" : "false";
+
+    document.dispatchEvent(
+      new CustomEvent("state-calculator-result", {
+        detail: {
+          stateSlug: normalizedSlug,
+          schoolYear: result.schoolYear,
+          statusTone: result.statusTone,
+          hasConfirmedDate: result.hasConfirmedDate,
+        },
+      })
+    );
   }
 
   function calculateSachsenEnrollment(birthdateValue) {
@@ -668,7 +730,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     const day = birthdate.getDate();
 
     let schoolStartYear = sixthBirthdayYear;
-    const projectedSchoolYear = `${schoolStartYear}/${schoolStartYear + 1}`;
+    let projectedSchoolYear = `${schoolStartYear}/${schoolStartYear + 1}`;
     const cutoffYear = schoolStartYear;
     let statusLabel = "Regulär schulpflichtig";
     let statusTone = "regular";
@@ -1529,6 +1591,8 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       result = buildRetrospectiveEnrollmentResult(birthdateValue, result);
     }
 
+    result = normalizeStandardOptionalResult(result);
+
     let dateDetails = `
       <p class="state-calculator-note">
         Für dieses Schuljahr zeigen wir aktuell noch keinen konkreten
@@ -2097,8 +2161,11 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
           : "Wende dich bei Fragen zur laufenden Einschulung, Anmeldung oder weiteren Schritten direkt an die zuständige Grundschule."
         : result.nextStepText;
 
+    const hasEarlierSchoolYearOption = Boolean(result.optionalSchoolYear);
     const displayedSchoolYearLabel = result.statusTone === "retrospective"
       ? "Wahrscheinliches Schuljahr"
+      : hasEarlierSchoolYearOption
+        ? "Voraussichtliches Schuljahr"
       : !schoolYearAlreadyStarted &&
         (normalizedSlug === "sachsen" ||
           normalizedSlug === "nordrhein-westfalen" ||
@@ -2112,6 +2179,14 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
         result.statusTone === "optional"
           ? "Mögliches Schuljahr"
           : "Voraussichtliches Schuljahr";
+    const earlierSchoolYearOptionHtml = hasEarlierSchoolYearOption
+      ? `
+        <div class="state-result-summary">
+          <span>Frühere Option</span>
+          <strong>${result.optionalSchoolYear} auf Antrag</strong>
+        </div>
+      `
+      : "";
 
     const schoolYearStartedWarning = schoolYearAlreadyStarted && result.statusTone !== "retrospective"
       ? `
@@ -2140,6 +2215,8 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
           <span>${displayedSchoolYearLabel}</span>
           <strong>${result.schoolYear}</strong>
         </div>
+
+        ${earlierSchoolYearOptionHtml}
 
         <div class="state-result-status state-result-status-${displayedStatusTone}">
           <span>Status</span>

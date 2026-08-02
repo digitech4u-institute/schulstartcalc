@@ -2,8 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { germanStates } from "../data/states";
 import { enrollmentRules } from "../data/enrollmentRules";
-import { enrollmentDatesBySchoolYear } from "../data/enrollmentDatesBySchoolYear";
-import { stateFactSheets } from "../data/stateFactSheet";
+import {
+  AVAILABLE_SCHOOL_YEARS,
+  DEFAULT_OVERVIEW_SCHOOL_YEAR,
+  stateFactSheetList,
+} from "../data/stateFactSheet";
 
 const pageTitle =
   "Einschulungsrechner Deutschland 2026/2027 – Stichtag & Schuljahr berechnen";
@@ -14,8 +17,8 @@ const pageDescription =
 const canonical = "https://www.einschulungsrechner.de/";
 
 const currentSchoolYear = "2026/2027";
-const currentEnrollmentDates = enrollmentDatesBySchoolYear[currentSchoolYear];
-
+const overviewSchoolYear = DEFAULT_OVERVIEW_SCHOOL_YEAR;
+const overviewYear = overviewSchoolYear.split("/")[0];
 const cutoffOverrides: Record<string, { cutoff: string; cutoffLabel: string }> = {
   hamburg: {
     cutoff: "07-01",
@@ -26,96 +29,35 @@ const cutoffOverrides: Record<string, { cutoff: string; cutoffLabel: string }> =
     cutoffLabel: "1. Juli",
   },
 };
+const stateOverviewRowsBySchoolYear = Object.fromEntries(
+  AVAILABLE_SCHOOL_YEARS.map((schoolYear) => [
+    schoolYear,
+    stateFactSheetList.map((state) => {
+      const facts = state.schoolYears[schoolYear];
 
-const summerHolidayPeriods2026: Record<string, { from: string; to: string }> = {
-  "baden-wuerttemberg": {
-    from: "Donnerstag, 30. Juli",
-    to: "Samstag, 12. September",
-  },
-  bayern: {
-    from: "Montag, 3. August",
-    to: "Montag, 14. September",
-  },
-  berlin: {
-    from: "Donnerstag, 9. Juli",
-    to: "Samstag, 22. August",
-  },
-  brandenburg: {
-    from: "Donnerstag, 9. Juli",
-    to: "Samstag, 22. August",
-  },
-  bremen: {
-    from: "Donnerstag, 2. Juli",
-    to: "Mittwoch, 12. August",
-  },
-  hamburg: {
-    from: "Donnerstag, 9. Juli",
-    to: "Mittwoch, 19. August",
-  },
-  hessen: {
-    from: "Montag, 29. Juni",
-    to: "Freitag, 7. August",
-  },
-  "mecklenburg-vorpommern": {
-    from: "Montag, 13. Juli",
-    to: "Samstag, 22. August",
-  },
-  niedersachsen: {
-    from: "Donnerstag, 2. Juli",
-    to: "Mittwoch, 12. August",
-  },
-  "nordrhein-westfalen": {
-    from: "Montag, 20. Juli",
-    to: "Dienstag, 1. September",
-  },
-  "rheinland-pfalz": {
-    from: "Montag, 29. Juni",
-    to: "Freitag, 7. August",
-  },
-  saarland: {
-    from: "Montag, 29. Juni",
-    to: "Freitag, 7. August",
-  },
-  sachsen: {
-    from: "Samstag, 4. Juli",
-    to: "Freitag, 14. August",
-  },
-  "sachsen-anhalt": {
-    from: "Samstag, 4. Juli",
-    to: "Freitag, 14. August",
-  },
-  "schleswig-holstein": {
-    from: "Samstag, 4. Juli",
-    to: "Samstag, 15. August",
-  },
-  thueringen: {
-    from: "Samstag, 4. Juli",
-    to: "Freitag, 14. August",
-  },
-};
-
-const stateOverviewRows = germanStates.map((state) => {
-  const rule = enrollmentRules[state.slug];
-  const cutoffOverride = cutoffOverrides[state.slug];
-  const dates = currentEnrollmentDates[state.slug];
-
-  return {
-    slug: state.slug,
-    name: state.name,
-    url: state.url,
-    summerHolidays: summerHolidayPeriods2026[state.slug],
-    enrollment: dates.enrollment,
-    enrollmentQualifier: dates.enrollmentQualifier,
-    firstSchoolDay: dates.firstSchoolDay,
-    cutoffLabel:
-      state.slug === "brandenburg"
-        ? `${rule.cutoffLabel} *`
-        : cutoffOverride?.cutoffLabel ?? rule.cutoffLabel,
-    specialRuleLabel: rule.specialRuleLabel,
-    note: dates.note,
-  };
-});
-
+      return {
+        slug: state.slug,
+        name: state.name,
+        url: state.url,
+        summerHolidays: {
+          from: facts.summerHolidays.start,
+          to: facts.summerHolidays.end,
+          label: facts.summerHolidays.label,
+        },
+        enrollment: facts.enrollmentLabel,
+        enrollmentQualifier: facts.enrollmentQualifier,
+        firstSchoolDay: facts.firstSchoolDayLabel,
+        cutoffLabel:
+          state.slug === "brandenburg"
+            ? `${state.rules.cutoffLabel} *`
+            : state.rules.cutoffLabel,
+        specialRuleLabel: state.rules.specialRuleLabel,
+        note: facts.note,
+        sourceStatus: facts.sourceStatus,
+      };
+    }),
+  ]),
+);
 const calculatorStateRules = Object.fromEntries(
   germanStates.map((state) => {
     const rule = enrollmentRules[state.slug];
@@ -136,21 +78,21 @@ const calculatorStateRules = Object.fromEntries(
 );
 
 const calculatorEnrollmentDatesBySchoolYear = Object.fromEntries(
-  Object.entries(enrollmentDatesBySchoolYear).map(([schoolYear, datesByState]) => [
+  AVAILABLE_SCHOOL_YEARS.map((schoolYear) => [
     schoolYear,
     Object.fromEntries(
-      germanStates.map((state) => {
-        const dates = datesByState[state.slug];
+      stateFactSheetList.map((state) => {
+        const facts = state.schoolYears[schoolYear];
 
         return [
           state.slug,
           {
-            enrollment: dates.enrollment,
-            enrollmentQualifier: dates.enrollmentQualifier,
-            firstSchoolDay: dates.firstSchoolDay,
-            note: dates.note,
-            hasConfirmedDate: dates.hasConfirmedDate,
-            sourceStatus: dates.sourceStatus,
+            enrollment: facts.enrollment,
+            enrollmentQualifier: facts.enrollmentQualifier,
+            firstSchoolDay: facts.firstSchoolDay,
+            note: facts.note,
+            hasConfirmedDate: facts.hasConfirmedDate,
+            sourceStatus: facts.sourceStatus,
           },
         ];
       }),
@@ -158,21 +100,28 @@ const calculatorEnrollmentDatesBySchoolYear = Object.fromEntries(
   ]),
 );
 
-const calculatorFactSheetFacts = {
-  saarland: {
-    "2027/2028": {
-      enrollmentLabel:
-        stateFactSheets.saarland.schoolYears["2027/2028"].enrollmentLabel,
-      firstSchoolDayLabel:
-        stateFactSheets.saarland.schoolYears["2027/2028"].firstSchoolDayLabel,
-      summerHolidays:
-        stateFactSheets.saarland.schoolYears["2027/2028"].summerHolidays,
-      note: stateFactSheets.saarland.schoolYears["2027/2028"].note,
-      registration:
-        stateFactSheets.saarland.schoolYears["2027/2028"].registration,
-    },
-  },
-};
+const calculatorFactSheetFacts = Object.fromEntries(
+  stateFactSheetList.map((state) => [
+    state.slug,
+    Object.fromEntries(
+      AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
+        const facts = state.schoolYears[schoolYear];
+
+        return [
+          schoolYear,
+          {
+            enrollmentLabel: facts.enrollmentLabel,
+            firstSchoolDayLabel: facts.firstSchoolDayLabel,
+            summerHolidays: facts.summerHolidays,
+            note: facts.note,
+            registration: facts.registration,
+            sourceStatus: facts.sourceStatus,
+          },
+        ];
+      }),
+    ),
+  ]),
+);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -405,7 +354,7 @@ const webApplicationSchema = {
 
           <div id="resultBox" class="result-box result-box-empty">
 			<p class="result-kicker">Dein Ergebnis</p>
-		  
+
 			<div class="result-empty-content">
 			  <h2 class="result-heading">erscheint hier</h2>
 			  <p class="result-body">
@@ -420,9 +369,9 @@ const webApplicationSchema = {
 	  <section class="content-section">
 		<div class="content-intro">
 		  <p class="content-kicker">Einfach erklärt</p>
-	  
+
 		  <h2>Wie funktioniert der Einschulungsrechner?</h2>
-	  
+
 		  <p>
 			Der Rechner prüft Geburtsdatum, Bundesland und Stichtag. So bekommst
 			du eine schnelle Orientierung – ohne Speicherung deiner Eingaben.
@@ -437,7 +386,7 @@ const webApplicationSchema = {
 			  soweit hinterlegt – den nächsten Einschulungstermin.
 			</p>
 		  </article>
-	  
+
 		  <article class="info-card">
 			<h3>Was der Rechner nicht kann</h3>
 			<p>
@@ -445,7 +394,7 @@ const webApplicationSchema = {
 			  nicht, ob dein Kind schon schulreif ist.
 			</p>
 		  </article>
-	  
+
 		  <article class="info-card">
 			<h3>Wie wir Daten prüfen</h3>
 			<p>
@@ -494,10 +443,10 @@ const webApplicationSchema = {
         Rückblick berechnen
       </a>
     </div>
-	  
+
 		<div class="content-block">
 		  <h2>Was ist ein Einschulungsstichtag?</h2>
-	  
+
 		  <p>
 			Der Einschulungsstichtag entscheidet, ob dein Kind
 			in diesem oder erst im nächsten Schuljahr eingeschult wird.
@@ -521,159 +470,219 @@ const webApplicationSchema = {
 			deutlich unterscheiden.
 		  </p>
 		</div>
-	  
-		<div class="content-block state-overview-block">
-			<p class="content-kicker">Übersicht 2026</p>
-		  
-			<h2>Wann ist die Einschulung 2026? Alle Bundesländer im Überblick</h2>
-		  
-			<p>
-			  Die Einschulung 2026 in Deutschland findet je nach Bundesland zu
-			  unterschiedlichen Terminen statt. Entscheidend sind das Ende der
-			  Sommerferien, der erste Schultag, der Einschulungstermin und der jeweilige
-			  Stichtag. Die Tabelle zeigt dir alle 16 Bundesländer auf einen Blick.
-			</p>
+	  <div class="content-block state-overview-block">
+      <p class="content-kicker">Übersicht <span data-overview-year-text>{overviewYear}</span></p>
 
-			<aside class="state-table-cta-card" aria-label="Einschulungsrechner nutzen">
-			  <div>
-			    <h3>Du möchtest es für dein Kind genau wissen?</h3>
-			    <p>
-			      Jede Familie startet mit einer anderen Situation: Geburtsdatum,
-			      Bundesland und Stichtag entscheiden gemeinsam über das voraussichtliche
-			      Schuljahr. Mit dem Einschulungsrechner bekommst du eine schnelle erste
-			      Orientierung für dein Kind.
-			    </p>
-			  </div>
+      <h2>
+        Wann ist die Einschulung <span data-overview-year-text>{overviewYear}</span>? Alle Bundesländer im Überblick
+      </h2>
 
-			  <a class="state-table-cta-button" href="#einschulungsrechner">
-			    Zum Einschulungsrechner
-			  </a>
-			</aside>
-		  
-			<div class="table-wrap" aria-label="Einschulung 2026 und erster Schultag nach Bundesland">
-			  <table class="state-table">
-				<thead>
-				  <tr>
-					<th>Bundesland</th>
-					<th>Sommerferien 2026</th>
-					<th>Einschulung 2026</th>
-					<th>1. Schultag 2026</th>
-					<th>Stichtag</th>
-					<th>Sonderregel</th>
-					<th>Hinweis</th>
-				  </tr>
-				</thead>
-		  
-				<tbody>
-				  {stateOverviewRows.map((row) => (
-					<tr>
-					  <td><a class="state-table-link" href={row.url}>{row.name}</a></td>
-					  <td>
-						<span class="table-date-range">
-						  <span>{row.summerHolidays.from} –</span>
-						  <span>{row.summerHolidays.to}</span>
-						</span>
-					  </td>
-					  <td>
-						{row.enrollment}
-						{row.enrollmentQualifier && (
-						  <span class="table-subnote">({row.enrollmentQualifier})</span>
-						)}
-					  </td>
-					  <td>{row.firstSchoolDay}</td>
-					  <td>{row.cutoffLabel}</td>
-					  <td>{row.specialRuleLabel}</td>
-					  <td>{row.note}</td>
-					</tr>
-				  ))}
-				</tbody>
-			  </table>
-			</div>
+      <p>
+  Die Einschulung <span data-overview-year-text>{overviewYear}</span> in Deutschland findet je nach Bundesland zu
+  unterschiedlichen Terminen statt. Entscheidend sind das Ende der
+  Sommerferien, der erste Schultag, der Einschulungstermin und der jeweilige
+  Stichtag. Die Tabelle zeigt dir alle 16 Bundesländer auf einen Blick.
+</p>
 
-			<div class="state-mobile-cards" aria-label="Einschulung 2026 nach Bundesland als Kartenansicht">
-			  {stateOverviewRows.map((row) => (
-				<details class="state-mobile-card state-mobile-accordion">
-				  <summary class="state-mobile-summary">
-				    <span>{row.name}</span>
-				    <span class="state-mobile-toggle" aria-hidden="true">+</span>
-				  </summary>
+<div
+  class="overview-year-switcher"
+  data-overview-year-switcher
+  aria-label="Schuljahr für den Bundesländer-Vergleich auswählen"
+>
+  <p class="overview-year-switcher-label">Schuljahr auswählen:</p>
 
-				  <dl class="state-mobile-facts">
-					<div>
-					  <dt>Sommerferien 2026</dt>
-					  <dd>
-						<span class="table-date-range">
-						  <span>{row.summerHolidays.from} –</span>
-						  <span>{row.summerHolidays.to}</span>
-						</span>
-					  </dd>
-					</div>
+  <div class="overview-year-buttons" role="group" aria-label="Verfügbare Schuljahre">
+    {AVAILABLE_SCHOOL_YEARS.map((schoolYear) => (
+      <button
+        type="button"
+        class:list={[
+          "overview-year-button",
+          { "is-active": schoolYear === overviewSchoolYear },
+        ]}
+        data-overview-school-year={schoolYear}
+        aria-pressed={schoolYear === overviewSchoolYear ? "true" : "false"}
+      >
+        {schoolYear}
+      </button>
+    ))}
+  </div>
+</div>
 
-					<div>
-					  <dt>Einschulung 2026</dt>
-					  <dd>
-						{row.enrollment}
-						{row.enrollmentQualifier && (
-						  <span class="state-mobile-subnote">({row.enrollmentQualifier})</span>
-						)}
-					  </dd>
-					</div>
+      <aside class="state-table-cta-card" aria-label="Einschulungsrechner nutzen">
+        <div>
+          <h3>Du möchtest es für dein Kind genau wissen?</h3>
+          <p>
+            Jede Familie startet mit einer anderen Situation: Geburtsdatum,
+            Bundesland und Stichtag entscheiden gemeinsam über das voraussichtliche
+            Schuljahr. Mit dem Einschulungsrechner bekommst du eine schnelle erste
+            Orientierung für dein Kind.
+          </p>
+        </div>
 
-					<div>
-					  <dt>1. Schultag 2026</dt>
-					  <dd>{row.firstSchoolDay}</dd>
-					</div>
+        <a class="state-table-cta-button" href="#einschulungsrechner">
+          Zum Einschulungsrechner
+        </a>
+      </aside>
 
-					<div>
-					  <dt>Stichtag</dt>
-					  <dd>{row.cutoffLabel}</dd>
-					</div>
+      <div
+        class="table-wrap"
+        data-overview-table-wrap
+        aria-label={`Einschulung ${overviewYear} und erster Schultag nach Bundesland`}
+      >
+        <table class="state-table">
+          <thead>
+            <tr>
+              <th>Bundesland</th>
+              <th>Sommerferien <span data-overview-year-text>{overviewYear}</span></th>
+              <th>Einschulung <span data-overview-year-text>{overviewYear}</span></th>
+              <th>1. Schultag <span data-overview-year-text>{overviewYear}</span></th>
+              <th>Stichtag</th>
+              <th>Sonderregel</th>
+              <th>Hinweis</th>
+            </tr>
+          </thead>
 
-					<div>
-					  <dt>Sonderregel</dt>
-					  <dd>{row.specialRuleLabel}</dd>
-					</div>
+          {AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
+            const rows = stateOverviewRowsBySchoolYear[schoolYear];
 
-					<div>
-					  <dt>Hinweis</dt>
-					  <dd>{row.note}</dd>
-					</div>
-				  </dl>
+            return (
+              <tbody
+                class="state-overview-table-body"
+                data-overview-school-year-section={schoolYear}
+                hidden={schoolYear !== overviewSchoolYear}
+              >
+                {rows.map((row) => (
+                  <tr>
+                    <td>
+                      <a class="state-table-link" href={row.url}>{row.name}</a>
+                    </td>
 
-				  <a class="state-mobile-detail-button" href={row.url}>
-				    Einschulung in {row.name} →
-				  </a>
-				</details>
-			  ))}
-			</div>
+                    <td>
+                      <span class="table-date-range">
+                        <span>{row.summerHolidays.from} –</span>
+                        <span>{row.summerHolidays.to}</span>
+                      </span>
+                    </td>
 
-			<p class="state-table-hint">
-			  * Hinweis Sommerferien: Bei den Sommerferien ist jeweils der erste und letzte Ferientag angegeben.<br /><br />
-			  * Hinweis Brandenburg: Stand Juni 2026 plant Brandenburg eine Verlegung des Stichtags auf den
-			  30. Juni. Bis zur gesetzlichen Umsetzung gilt der 30. September. Alle
-			  Termine dienen der Orientierung; verbindlich sind die Angaben der
-			  zuständigen Schule oder Schulbehörde.
-			</p>
+                    <td>
+                      {row.enrollment}
+                      {row.enrollmentQualifier && (
+                        <span class="table-subnote">
+                          ({row.enrollmentQualifier})
+                        </span>
+                      )}
+                    </td>
 
-			<div class="state-table-aftertext">
-			  <p>
-				In den meisten Bundesländern findet die Einschulung
-				in der ersten Woche nach den Sommerferien statt.
-			  </p>
+                    <td>{row.firstSchoolDay}</td>
+                    <td>{row.cutoffLabel}</td>
+                    <td>{row.specialRuleLabel}</td>
+                    <td>{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            );
+          })}
+        </table>
+      </div>
 
-			  <p>
-				Kinder in Sachsen oder Thüringen starten damit oft
-				mehrere Wochen früher als Kinder in Bayern oder
-				Baden-Württemberg.
-			  </p>
+      {AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
+        const schoolYearStart = schoolYear.split("/")[0];
+        const rows = stateOverviewRowsBySchoolYear[schoolYear];
 
-			  <p>
-				Besonders bei Geburtstagen im Juli, August oder September
-				lohnt sich ein genauer Blick – hier können wenige Tage
-				Unterschied ein ganzes Schuljahr ausmachen.
-			  </p>
-			</div>
-		  </div>
+        return (
+          <div
+            class="state-mobile-cards"
+            data-overview-school-year-cards={schoolYear}
+            aria-label={`Einschulung ${schoolYearStart} nach Bundesland als Kartenansicht`}
+            hidden={schoolYear !== overviewSchoolYear}
+          >
+            {rows.map((row) => (
+              <details class="state-mobile-card state-mobile-accordion">
+                <summary class="state-mobile-summary">
+                  <span>{row.name}</span>
+                  <span class="state-mobile-toggle" aria-hidden="true">+</span>
+                </summary>
+
+                <dl class="state-mobile-facts">
+                  <div>
+                    <dt>Sommerferien {schoolYearStart}</dt>
+                    <dd>
+                      <span class="table-date-range">
+                        <span>{row.summerHolidays.from} –</span>
+                        <span>{row.summerHolidays.to}</span>
+                      </span>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt>Einschulung {schoolYearStart}</dt>
+                    <dd>
+                      {row.enrollment}
+                      {row.enrollmentQualifier && (
+                        <span class="state-mobile-subnote">
+                          ({row.enrollmentQualifier})
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt>1. Schultag {schoolYearStart}</dt>
+                    <dd>{row.firstSchoolDay}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Stichtag</dt>
+                    <dd>{row.cutoffLabel}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Sonderregel</dt>
+                    <dd>{row.specialRuleLabel}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Hinweis</dt>
+                    <dd>{row.note}</dd>
+                  </div>
+                </dl>
+
+                <a class="state-mobile-detail-button" href={row.url}>
+                  Einschulung in {row.name} →
+                </a>
+              </details>
+            ))}
+          </div>
+        );
+      })}
+
+      <p class="state-table-hint">
+        * Hinweis Sommerferien: Bei den Sommerferien ist jeweils der erste und
+        letzte Ferientag angegeben.<br /><br />
+        * Hinweis Brandenburg: Stand August 2026 plant Brandenburg eine Verlegung
+        des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt der
+        30. September. Alle Termine dienen der Orientierung; verbindlich sind die
+        Angaben der zuständigen Schule oder Schulbehörde.
+      </p>
+
+      <div class="state-table-aftertext">
+        <p>
+          In den meisten Bundesländern findet die Einschulung in der ersten Woche
+          nach den Sommerferien statt.
+        </p>
+
+        <p>
+          Kinder in Sachsen oder Thüringen starten damit oft mehrere Wochen früher
+          als Kinder in Bayern oder Baden-Württemberg.
+        </p>
+
+        <p>
+          Besonders bei Geburtstagen im Juli, August oder September lohnt sich ein
+          genauer Blick – hier können wenige Tage Unterschied ein ganzes Schuljahr
+          ausmachen.
+        </p>
+      </div>
+    </div>
 
 		  <div class="content-block checklist-mini-block">
 			<p class="content-kicker">Nächster Schritt</p>
@@ -688,14 +697,14 @@ const webApplicationSchema = {
 
 		  <div class="content-block">
 			<p class="content-kicker">Begriffe einfach erklärt</p>
-		  
+
 			<h2>Wichtige Begriffe rund um die Einschulung</h2>
-		  
+
 			<p>
 			  Rund um die Einschulung tauchen viele Begriffe auf, die leicht verwechselt
 			  werden. Hier findest du die wichtigsten Erklärungen kurz und verständlich.
 			</p>
-		  
+
 			<div class="terms-grid">
 			  <article class="term-card">
 				<h3>Muss-Kind</h3>
@@ -796,14 +805,14 @@ const webApplicationSchema = {
 
 		  <div class="content-block faq-block">
 			<p class="content-kicker">Häufige Fragen</p>
-		  
+
 			<h2>FAQ zur Einschulung</h2>
-		  
+
 			<p>
 			  Hier findest du Antworten auf häufige Fragen rund um Einschulungsstichtag,
 			  Schuljahr, Kann-Kind, spätere Einschulung und die Aussagekraft des Rechners.
 			</p>
-		  
+
       <div class="faq-list">
         <article class="faq-item">
           <h3>Wann kommt mein Kind in die Schule?</h3>
@@ -1026,12 +1035,12 @@ const webApplicationSchema = {
 			Schulbehörde.
 		  </p>
 
-		  <p class="stand">Stand der Informationen: Juni 2026</p>
+		  <p class="stand">Stand der Informationen: August 2026</p>
 		</section>
 
 		<div class="content-block content-note">
 		  <h2>Wichtig: Orientierung statt verbindliche Auskunft</h2>
-	  
+
 		  <p>
 			Dieser Rechner dient als verständliche Orientierung für Eltern. Verbindliche
 			Informationen erhältst du bei der zuständigen Schule, beim Schulamt oder
@@ -1047,6 +1056,66 @@ const webApplicationSchema = {
       const stateEnrollmentDatesBySchoolYear = calculatorEnrollmentDatesBySchoolYear;
       const stateFactSheetFacts = calculatorFactSheetFacts;
       const referenceSchoolYear = currentSchoolYear;
+
+      function initOverviewYearSwitcher() {
+        const switcher = document.querySelector("[data-overview-year-switcher]");
+
+        if (!switcher) return;
+
+        const buttons = Array.from(
+          switcher.querySelectorAll("[data-overview-school-year]")
+        );
+        const tableBodies = Array.from(
+          document.querySelectorAll("[data-overview-school-year-section]")
+        );
+        const mobileCardGroups = Array.from(
+          document.querySelectorAll("[data-overview-school-year-cards]")
+        );
+        const yearTextElements = Array.from(
+          document.querySelectorAll("[data-overview-year-text]")
+        );
+        const tableWrap = document.querySelector("[data-overview-table-wrap]");
+
+        function setOverviewSchoolYear(schoolYear) {
+          const overviewYear = schoolYear.split("/")[0];
+
+          buttons.forEach((button) => {
+            const isActive = button.dataset.overviewSchoolYear === schoolYear;
+
+            button.classList.toggle("is-active", isActive);
+            button.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+
+          tableBodies.forEach((tableBody) => {
+            tableBody.hidden =
+              tableBody.dataset.overviewSchoolYearSection !== schoolYear;
+          });
+
+          mobileCardGroups.forEach((cardGroup) => {
+            cardGroup.hidden =
+              cardGroup.dataset.overviewSchoolYearCards !== schoolYear;
+          });
+
+          yearTextElements.forEach((element) => {
+            element.textContent = overviewYear;
+          });
+
+          tableWrap?.setAttribute(
+            "aria-label",
+            `Einschulung ${overviewYear} und erster Schultag nach Bundesland`
+          );
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const schoolYear = button.dataset.overviewSchoolYear;
+
+            if (!schoolYear) return;
+
+            setOverviewSchoolYear(schoolYear);
+          });
+        });
+      }
 
       function parseDateInput(value) {
         const [year, month, day] = value.split("-").map(Number);
@@ -1337,7 +1406,11 @@ const webApplicationSchema = {
     const selectedBirthYear = selectedBirthdate ? Number(selectedBirthdate.split("-")[0]) : null;
     const currentYear = new Date().getFullYear();
     const isRetrospectiveResult = Boolean(selectedBirthYear && selectedBirthYear <= currentYear - 12);
-    const resultSchoolYearStart = Number(result.meta.schoolYear.split("/")[0]);
+    const primarySchoolYear =
+      result.status === "optional" && result.meta.regularSchoolYear
+        ? result.meta.regularSchoolYear
+        : result.meta.schoolYear;
+    const resultSchoolYearStart = Number(primarySchoolYear.split("/")[0]);
     const referenceSchoolYearStart = Number(referenceSchoolYear.split("/")[0]);
     const currentActiveSchoolYearStart = referenceSchoolYearStart - 1;
     const isActiveSchoolYear = resultSchoolYearStart === currentActiveSchoolYearStart;
@@ -1346,7 +1419,7 @@ const webApplicationSchema = {
     let resultPreline = isPastSchoolYear || isActiveSchoolYear
       ? "Das berechnete"
       : "Dein Kind wird voraussichtlich im";
-    let resultHighlightText = `Schuljahr ${result.meta.schoolYear}`;
+    let resultHighlightText = `Schuljahr ${primarySchoolYear}`;
     let resultHighlightClass = "result-schoolyear";
     let resultPostline = isPastSchoolYear
       ? "liegt bereits in der Vergangenheit."
@@ -1355,9 +1428,9 @@ const webApplicationSchema = {
         : "eingeschult.";
     const resultSectionTitle = isRetrospectiveResult || isPastSchoolYear || isActiveSchoolYear ? "Einordnung" : "Warum?";
     let resultSectionText = isPastSchoolYear
-      ? `Das berechnete Schuljahr ${result.meta.schoolYear} liegt bereits in der Vergangenheit. Das Ergebnis dient daher nur noch der zeitlichen Einordnung.`
+      ? `Das berechnete Schuljahr ${primarySchoolYear} liegt bereits in der Vergangenheit. Das Ergebnis dient daher nur noch der zeitlichen Einordnung.`
       : isActiveSchoolYear
-        ? `Für ${result.meta.state} fällt dieses Geburtsdatum in das Schuljahr ${result.meta.schoolYear}; die Einschulung hat in diesem Schuljahr in der Regel bereits stattgefunden.`
+        ? `Für ${result.meta.state} fällt dieses Geburtsdatum in das Schuljahr ${primarySchoolYear}; die Einschulung hat in diesem Schuljahr in der Regel bereits stattgefunden.`
         : result.shortText;
     const nextStepTitle = isRetrospectiveResult ? "Hinweis zur Einordnung" : isPastSchoolYear || isActiveSchoolYear ? "Rückwirkende Fragen" : "Dein nächster Schritt";
     let nextStepText = isPastSchoolYear
@@ -1378,17 +1451,17 @@ const webApplicationSchema = {
         : `in ${result.meta.state}`;
 
       resultPreline = `Deine Einschulung ${stateLocationLabel} war wahrscheinlich im`;
-      resultHighlightText = `Schuljahr ${result.meta.schoolYear}`;
+      resultHighlightText = `Schuljahr ${primarySchoolYear}`;
       resultHighlightClass = "result-schoolyear";
       resultPostline = "";
       resultSectionText = `Diese Rückblick-Berechnung zeigt dir, in welchem Schuljahr deine Einschulung anhand deines Geburtsdatums und der heutigen Stichtagslogik ${stateLocationLabel} wahrscheinlich war.`;
       nextStepText = "Das Ergebnis ist eine Orientierung. Individuelle Fälle wie frühere Einschulung, Zurückstellung, Schulwechsel oder abweichende frühere Regelungen können dazu führen, dass deine tatsächliche Einschulung in einem anderen Schuljahr lag.";
     }
     const selectedEnrollmentDates = selectedStateKey
-      ? stateEnrollmentDatesBySchoolYear?.[result.meta.schoolYear]?.[selectedStateKey]
+      ? stateEnrollmentDatesBySchoolYear?.[primarySchoolYear]?.[selectedStateKey]
       : null;
-    const selectedFactSheetFacts = selectedStateKey === "saarland"
-      ? stateFactSheetFacts?.[selectedStateKey]?.[result.meta.schoolYear]
+    const selectedFactSheetFacts = selectedStateKey
+      ? stateFactSheetFacts?.[selectedStateKey]?.[primarySchoolYear]
       : null;
     const hasEnrollmentDates = Boolean(
       selectedEnrollmentDates?.enrollment && selectedEnrollmentDates?.firstSchoolDay,
@@ -1434,12 +1507,12 @@ const webApplicationSchema = {
       : "";
 
     if (!isRetrospectiveResult && !isPastSchoolYear && !isActiveSchoolYear && isFutureSchoolYear && !hasEnrollmentDates && !hasFactSheetFacts) {
-      resultSectionText = `Dein Kind wird im Jahr ${resultSchoolYearStart} sechs Jahre alt. Nach den Regeln in ${result.meta.state} fällt es voraussichtlich in das Schuljahr ${result.meta.schoolYear}.`;
-      nextStepText = `Notiere dir das voraussichtliche Schuljahr ${result.meta.schoolYear} und prüfe die Schulanmeldung, Fristen und Termine rechtzeitig bei der zuständigen Grundschule. Konkrete Einschulungstermine werden je nach Bundesland und Schule später festgelegt.`;
+      resultSectionText = `Nach den Regeln in ${result.meta.state} fällt dieses Geburtsdatum voraussichtlich in das Schuljahr ${primarySchoolYear}.`;
+      nextStepText = `Notiere dir das voraussichtliche Schuljahr ${primarySchoolYear} und prüfe die Schulanmeldung, Fristen und Termine rechtzeitig bei der zuständigen Grundschule. Konkrete Einschulungstermine werden je nach Bundesland und Schule später festgelegt.`;
     }
 
     if (!isRetrospectiveResult && !isPastSchoolYear && !isActiveSchoolYear && hasFactSheetFacts) {
-      resultSectionText = `Dein Kind wird im Jahr ${resultSchoolYearStart} sechs Jahre alt. Nach den Regeln in ${result.meta.state} fällt es voraussichtlich in das Schuljahr ${result.meta.schoolYear}. Für dieses Schuljahr sind bereits zusätzliche Rahmendaten hinterlegt.`;
+      resultSectionText = `Nach den Regeln in ${result.meta.state} fällt dieses Geburtsdatum voraussichtlich in das Schuljahr ${primarySchoolYear}. Für dieses Schuljahr sind bereits zusätzliche Rahmendaten hinterlegt.`;
       nextStepText = selectedFactSheetFacts.registration
         ? `Prüfe die Schulanmeldung rechtzeitig: ${selectedFactSheetFacts.registration.timingLabel}. Zuständig ist in der Regel: ${selectedFactSheetFacts.registration.placeLabel}.`
         : result.nextStep;
@@ -1457,10 +1530,10 @@ const webApplicationSchema = {
     const isNonDefinitiveResult = nonDefinitiveResultStatuses.has(result.status);
 
     if (!isRetrospectiveResult && !isPastSchoolYear && !isActiveSchoolYear && result.status === "optional" && result.meta.regularSchoolYear) {
-      resultPreline = `Dein Kind ist in ${result.meta.state} für das`;
-      resultHighlightText = `Schuljahr ${result.meta.schoolYear}`;
+      resultPreline = `Dein Kind wird in ${result.meta.state} regulär voraussichtlich im`;
+      resultHighlightText = `Schuljahr ${primarySchoolYear}`;
       resultHighlightClass = "result-schoolyear";
-      resultPostline = `ein Kann-Kind. Regulär schulpflichtig wird es voraussichtlich im Schuljahr ${result.meta.regularSchoolYear}.`;
+      resultPostline = `schulpflichtig. Eine frühere Einschulung im Schuljahr ${result.meta.schoolYear} kann als Kann-Kind auf Antrag geprüft werden.`;
     } else if (!isRetrospectiveResult && !isPastSchoolYear && !isActiveSchoolYear && isNonDefinitiveResult) {
       resultPreline = "";
       resultHighlightText = result.title;
@@ -1477,18 +1550,18 @@ const webApplicationSchema = {
       const plainHeadlineDate = formatHeadlineDateRange(headlineDate);
 
       if (hasEnrollmentQualifier || isDateRange) {
-        resultPreline = `Die Einschulung deines Kindes findet in ${result.meta.state}<br />im Schuljahr ${result.meta.schoolYear} voraussichtlich am`;
+        resultPreline = `Die Einschulung deines Kindes findet in ${result.meta.state}<br />im Schuljahr ${primarySchoolYear} voraussichtlich am`;
         resultHighlightText = isDateRange
           ? plainHeadlineDate
           : formatDateFactValue(plainHeadlineDate);
         resultHighlightClass = "result-schoolyear result-schoolyear-range";
         resultPostline = `statt${enrollmentQualifierText}.`;
-        resultSectionText = `Dein Kind ist in ${result.meta.state} für das Schuljahr ${result.meta.schoolYear} regulär schulpflichtig. Der konkrete Einschulungstermin liegt in diesem Schuljahr schulabhängig voraussichtlich am ${plainHeadlineDate}.`;
+        resultSectionText = `Dein Kind ist in ${result.meta.state} für das Schuljahr ${primarySchoolYear} regulär schulpflichtig. Der konkrete Einschulungstermin liegt in diesem Schuljahr schulabhängig voraussichtlich am ${plainHeadlineDate}.`;
         nextStepText = `Prüfe den genauen Einschulungstermin direkt bei der zuständigen Grundschule.`;
       } else {
         resultPreline = `Dein Kind wird in ${result.meta.state} voraussichtlich am`;
         resultHighlightText = formatDateFactValue(selectedEnrollmentDates.enrollment);
-        resultPostline = `für das Schuljahr ${result.meta.schoolYear} eingeschult.`;
+        resultPostline = `für das Schuljahr ${primarySchoolYear} eingeschult.`;
       }
     }
     const dateFactsHtml = hasEnrollmentDates && !isRetrospectiveResult
@@ -1501,6 +1574,14 @@ const webApplicationSchema = {
         <div class="result-fact result-fact-highlight">
           <span class="result-fact-label">Erster Schultag</span>
           <span class="result-fact-value">${firstSchoolDayText}</span>
+        </div>
+      `
+      : "";
+    const optionalSchoolYearFactHtml = result.status === "optional" && result.meta.regularSchoolYear && !isRetrospectiveResult
+      ? `
+        <div class="result-fact">
+          <span class="result-fact-label">Frühere Option</span>
+          <span class="result-fact-value">${result.meta.schoolYear} auf Antrag</span>
         </div>
       `
       : "";
@@ -1542,7 +1623,7 @@ const webApplicationSchema = {
         </p>
       `
       : "";
-    const factSheetSchoolYearStart = result.meta.schoolYear.split("/")[0];
+    const factSheetSchoolYearStart = primarySchoolYear.split("/")[0];
     const factSheetEnrollmentFactHtml = hasFactSheetFacts && !hasEnrollmentDates && !isRetrospectiveResult
       ? `
         <div class="result-fact result-fact-highlight">
@@ -1617,8 +1698,10 @@ const webApplicationSchema = {
 
         <div class="result-fact">
           <span class="result-fact-label">Schuljahr</span>
-          <span class="result-fact-value">${result.meta.schoolYear}</span>
+          <span class="result-fact-value">${primarySchoolYear}</span>
         </div>
+
+        ${optionalSchoolYearFactHtml}
 
         ${dateFactsHtml || factSheetEnrollmentFactHtml}
 
@@ -1936,6 +2019,7 @@ const webApplicationSchema = {
         calculateButton?.click();
       });
 
+      initOverviewYearSwitcher();
       updateCalculateButtonState();
     </script>
 </BaseLayout>
@@ -1970,29 +2054,29 @@ select {
     Arial,
     sans-serif;
 }
-  
+
 	* {
 	  box-sizing: border-box;
 	}
-  
+
 	body {
 	  margin: 0;
 	  background:
 		radial-gradient(circle at top left, rgba(255, 208, 122, 0.35), transparent 32rem),
 		linear-gradient(180deg, #fbf8f1 0%, #f2eee5 100%);
 	}
-  
+
 	.page {
 	  min-height: 100vh;
 	  padding: 32px 20px 64px;
 	}
-  
+
 	.hero {
 	  max-width: 960px;
 	  margin: 0 auto;
 	  padding: 64px 0 32px;
 	}
-  
+
 	.eyebrow {
 	  margin: 0 0 18px;
 	  color: #816126;
@@ -2001,7 +2085,7 @@ select {
 	  letter-spacing: 0.095em;
 	  text-transform: uppercase;
 	}
-  
+
 	h1 {
 	  margin: 0;
 	}
@@ -2033,7 +2117,7 @@ select {
 	.lead + .lead {
 	  margin-top: 14px;
 	}
-  
+
 	.calculator-card {
 	  display: grid;
 	  grid-template-columns: minmax(340px, 0.85fr) minmax(360px, 1fr);
@@ -2047,7 +2131,7 @@ select {
 	  box-shadow: 0 24px 80px rgba(42, 35, 21, 0.12);
 	  backdrop-filter: blur(14px);
 	}
-  
+
 	.calculator-form {
 	  display: grid;
 	  gap: 0;
@@ -2055,27 +2139,27 @@ select {
 	  max-width: 640px;
 	  align-self: start;
 	}
-  
+
 	label {
 	  display: grid;
 	  color: #293246;
 	  font-weight: 700;
 	}
-  
+
 	.form-group {
 	  display: grid;
 	}
-  
+
 	.form-group-centered {
 	  margin-bottom: 22px;
 	  text-align: center;
 	}
-  
+
 	.form-label {
 	  color: #293246;
 	  font-weight: 700;
 	}
-  
+
 	.form-label-large {
 	  display: block;
 	  margin-bottom: 12px;
@@ -2084,13 +2168,13 @@ select {
 	  letter-spacing: -0.025em;
 	  line-height: 1.15;
 	}
-  
+
 	.state-label {
 	  display: grid;
 	  gap: 10px;
 	  margin-bottom: 20px;
 	}
-  
+
 	input,
 	select {
 	  width: 100%;
@@ -2102,7 +2186,7 @@ select {
 	  color: #172033;
 	  font: inherit;
 	}
-  
+
 	input:-webkit-autofill,
 	input:-webkit-autofill:hover,
 	input:-webkit-autofill:focus,
@@ -2113,13 +2197,13 @@ select {
 	  box-shadow: 0 0 0px 1000px #fff inset;
 	  transition: background-color 9999s ease-in-out 0s;
 	}
-  
+
 	input:focus,
 	select:focus {
 	  outline: 3px solid rgba(104, 144, 240, 0.45);
 	  border-color: #6890f0;
 	}
-  
+
 	#state {
 	  min-height: 78px;
 	  padding: 0 18px;
@@ -2129,32 +2213,32 @@ select {
 	  font-weight: 900;
 	  letter-spacing: 0.01em;
 	}
-  
+
 	.date-input-group {
 	  display: grid;
 	  grid-template-columns: 0.75fr 0.75fr 1.2fr;
 	  gap: 12px;
 	}
-  
+
 	.date-field {
 	  display: grid;
 	  gap: 6px;
 	}
-  
+
 	.date-field input {
 	  text-align: center;
 	  font-size: 1.18rem;
 	  font-weight: 850;
 	  letter-spacing: 0.055em;
 	}
-  
+
 	.date-field span {
 	  color: #6c7587;
 	  font-size: 0.84rem;
 	  font-weight: 750;
 	  text-align: center;
 	}
-  
+
 	.field-error {
 	  min-height: 1.3em;
 	  margin: 8px 0 0;
@@ -2163,13 +2247,13 @@ select {
 	  font-weight: 700;
 	  line-height: 1.4;
 	}
-  
+
 	.form-actions {
 	  display: grid;
 	  gap: 18px;
 	  width: 100%;
 	}
-  
+
 	button {
 	  width: 100%;
 	  height: 56px;
@@ -2186,24 +2270,24 @@ select {
 		transform 180ms ease,
 		box-shadow 180ms ease;
 	}
-  
+
 	button:hover {
 	  background: #2a3550;
 	}
-  
+
 	button.is-ready {
 	  background: #26734d;
 	  box-shadow: 0 14px 34px rgba(38, 115, 77, 0.24);
 	}
-  
+
 	button.is-ready:hover {
 	  background: #1f633f;
 	}
-  
+
 	button:active {
 	  transform: translateY(1px);
 	}
-  
+
 	.privacy-note {
 	  margin: 0 auto;
 	  max-width: 560px;
@@ -2213,7 +2297,7 @@ select {
 	  line-height: 1.45;
 	  text-align: center;
 	}
-  
+
 	.result-box {
   display: flex;
   flex-direction: column;
@@ -2728,9 +2812,57 @@ select {
     text-decoration: none;
   }
 
-  .retrospective-link:hover {
+.retrospective-link:hover {
     background: #2a3550;
   }
+.overview-year-switcher {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+.overview-year-switcher-label {
+  margin: 0 !important;
+  color: #465266 !important;
+  font-size: 0.92rem !important;
+  font-weight: 850;
+  line-height: 1.35 !important;
+}
+
+.overview-year-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.overview-year-button {
+  width: auto !important;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(38, 115, 77, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #172033;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.overview-year-button:hover,
+.overview-year-button.is-active {
+  border-color: #26734d;
+  background: #26734d;
+  color: #fff;
+}
+
+.state-overview-table-body[hidden],
+.state-mobile-cards[hidden] {
+  display: none !important;
+}
+
 .table-wrap {
   position: relative;
   margin-top: 22px;
@@ -3130,7 +3262,7 @@ select {
 .state-table-cta-button:hover {
   background: #2a3550;
 }
-  
+
 @media (max-width: 820px) {
   .hero {
     padding-top: 32px;
@@ -3166,23 +3298,23 @@ select {
   }
 }
 
-  
+
 	@media (max-width: 520px) {
 	  .page {
 		padding: 22px 14px 42px;
 	  }
-  
+
 	  .hero {
 		padding-top: 22px;
 	  }
-  
+
 	  .eyebrow {
 		margin-bottom: 20px;
 		font-size: 0.98rem;
 		letter-spacing: 0.075em;
 		line-height: 1.35;
 	  }
-  
+
 	  .hero-title {
 		max-width: 100%;
 		font-size: clamp(2.05rem, 9.6vw, 2.85rem);
@@ -3195,7 +3327,7 @@ select {
   line-height: 1.04;
   letter-spacing: -0.052em;
 }
-  
+
 	  .lead {
 		margin-top: 22px;
 		max-width: 100%;
@@ -3206,64 +3338,64 @@ select {
 	  .lead + .lead {
 		margin-top: 12px;
 	  }
-  
+
 	  .calculator-card {
 		gap: 28px;
 		margin-top: 30px;
 		padding: 18px;
 		border-radius: 24px;
 	  }
-  
+
 	  .form-label-large {
 		margin-bottom: 10px;
 		font-size: 1.12rem;
 	  }
-  
+
 	  .form-group-centered {
 		margin-bottom: 18px;
 	  }
-  
+
 	  .date-input-group {
 		gap: 8px;
 	  }
-  
+
 	  .date-field input {
 		min-height: 58px;
 		padding: 0 8px;
 		font-size: 1.1rem;
 	  }
-  
+
 	  .date-field span {
 		font-size: 0.78rem;
 	  }
-  
+
 	  .state-label {
 		gap: 8px;
 		margin-bottom: 18px;
 	  }
-  
+
 	  #state {
 		min-height: 62px;
 		font-size: 1.08rem;
 	  }
-  
+
 	  .form-actions {
 		gap: 16px;
 	  }
-  
+
 	  button {
 		height: 56px;
 		min-height: 56px;
 		font-size: 1rem;
 	  }
-  
+
 	  .privacy-note {
 		max-width: 100%;
 		font-size: 0.82rem;
 		line-height: 1.35;
 		white-space: normal;
 	  }
-  
+
 	  .result-box {
   padding: 26px 24px;
   border-radius: 22px;
@@ -3451,6 +3583,19 @@ select {
 }
 
 @media (max-width: 520px) {
+  .overview-year-switcher {
+    max-width: none;
+  }
+
+  .overview-year-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-year-button {
+    min-height: 38px;
+    font-size: 0.88rem;
+  }
+
   .table-wrap {
     margin-top: 18px;
     max-height: 72vh;

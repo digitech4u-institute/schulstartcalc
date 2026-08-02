@@ -98,8 +98,16 @@ export type StateFactSheet = {
   sources: StateSource[];
 };
 
-const DATA_STATUS = "Stand Juni 2026";
+const DATA_STATUS = "Stand August 2026";
 const CURRENT_SCHOOL_YEAR: SchoolYear = "2026/2027";
+export const AVAILABLE_SCHOOL_YEARS = [
+  "2026/2027",
+  "2027/2028",
+  "2028/2029",
+  "2029/2030",
+] as const;
+
+export const DEFAULT_OVERVIEW_SCHOOL_YEAR: SchoolYear = "2027/2028";
 const FUTURE_DATA_NOTE =
   "Die offiziellen Einschulungs- und Schuljahrestermine für dieses Schuljahr sind noch nicht vollständig veröffentlicht. Sobald belastbare Angaben vorliegen, werden sie zentral ergänzt.";
 
@@ -168,6 +176,7 @@ function createProjectedSchoolYearFacts({
   enrollmentLabel = "Einschulungstermin wird später bekanntgegeben",
   note,
   lastVerified = "2026-06-20",
+  sourceStatus = "voraussichtlich",
   registration,
 }: {
   schoolYear: SchoolYear;
@@ -176,6 +185,7 @@ function createProjectedSchoolYearFacts({
   enrollmentLabel?: string;
   note?: string;
   lastVerified?: string;
+  sourceStatus?: SourceStatus;
   registration?: SchoolRegistrationFacts;
 }): StateSchoolYearFacts {
   return {
@@ -189,7 +199,7 @@ function createProjectedSchoolYearFacts({
       note ??
       "Die Sommerferien für dieses Schuljahr sind bereits veröffentlicht. Der erste Schultag lässt sich daraus voraussichtlich einordnen. Der konkrete Einschulungstermin für Erstklässlerinnen und Erstklässler wird später von Land, Kommune oder Schule bekanntgegeben.",
     hasConfirmedDate: false,
-    sourceStatus: "voraussichtlich",
+    sourceStatus,
     lastVerified,
     summerHolidays,
     registration: registration ?? createDefaultRegistrationFacts(schoolYear),
@@ -321,6 +331,172 @@ const summerHolidayPeriods2027: Record<StateSlug, SummerHolidayFacts> = {
     label: "Samstag, 10. Juli – Freitag, 20. August",
   },
 };
+
+const summerHolidayPeriods2028: Record<StateSlug, SummerHolidayFacts> = {
+  "baden-wuerttemberg": {
+    start: "Donnerstag, 27. Juli 2028",
+    end: "Samstag, 9. September 2028",
+    label: "Donnerstag, 27. Juli – Samstag, 9. September",
+  },
+  bayern: {
+    start: "Montag, 31. Juli 2028",
+    end: "Montag, 11. September 2028",
+    label: "Montag, 31. Juli – Montag, 11. September",
+  },
+  berlin: {
+    start: "Samstag, 1. Juli 2028",
+    end: "Samstag, 12. August 2028",
+    label: "Samstag, 1. Juli – Samstag, 12. August",
+  },
+  brandenburg: {
+    start: "Donnerstag, 29. Juni 2028",
+    end: "Samstag, 12. August 2028",
+    label: "Donnerstag, 29. Juni – Samstag, 12. August",
+  },
+  bremen: {
+    start: "Donnerstag, 20. Juli 2028",
+    end: "Mittwoch, 30. August 2028",
+    label: "Donnerstag, 20. Juli – Mittwoch, 30. August",
+  },
+  hamburg: {
+    start: "Samstag, 1. Juli 2028",
+    end: "Freitag, 11. August 2028",
+    label: "Samstag, 1. Juli – Freitag, 11. August",
+  },
+  hessen: {
+    start: "Montag, 3. Juli 2028",
+    end: "Freitag, 11. August 2028",
+    label: "Montag, 3. Juli – Freitag, 11. August",
+  },
+  "mecklenburg-vorpommern": {
+    start: "Montag, 26. Juni 2028",
+    end: "Samstag, 5. August 2028",
+    label: "Montag, 26. Juni – Samstag, 5. August",
+  },
+  niedersachsen: {
+    start: "Donnerstag, 20. Juli 2028",
+    end: "Mittwoch, 30. August 2028",
+    label: "Donnerstag, 20. Juli – Mittwoch, 30. August",
+  },
+  "nordrhein-westfalen": {
+    start: "Montag, 10. Juli 2028",
+    end: "Dienstag, 22. August 2028",
+    label: "Montag, 10. Juli – Dienstag, 22. August",
+  },
+  "rheinland-pfalz": {
+    start: "Montag, 3. Juli 2028",
+    end: "Freitag, 11. August 2028",
+    label: "Montag, 3. Juli – Freitag, 11. August",
+  },
+  saarland: {
+    start: "Montag, 3. Juli 2028",
+    end: "Freitag, 11. August 2028",
+    label: "Montag, 3. Juli – Freitag, 11. August",
+  },
+  sachsen: {
+    start: "Samstag, 22. Juli 2028",
+    end: "Freitag, 1. September 2028",
+    label: "Samstag, 22. Juli – Freitag, 1. September",
+  },
+  "sachsen-anhalt": {
+    start: "Samstag, 22. Juli 2028",
+    end: "Freitag, 1. September 2028",
+    label: "Samstag, 22. Juli – Freitag, 1. September",
+  },
+  "schleswig-holstein": {
+    start: "Samstag, 24. Juni 2028",
+    end: "Samstag, 5. August 2028",
+    label: "Samstag, 24. Juni – Samstag, 5. August",
+  },
+  thueringen: {
+    start: "Samstag, 22. Juli 2028",
+    end: "Freitag, 1. September 2028",
+    label: "Samstag, 22. Juli – Freitag, 1. September",
+  },
+};
+
+const summerHolidayPeriods2029: Record<StateSlug, SummerHolidayFacts> = {
+  "baden-wuerttemberg": {
+    start: "Donnerstag, 26. Juli 2029",
+    end: "Samstag, 8. September 2029",
+    label: "Donnerstag, 26. Juli – Samstag, 8. September",
+  },
+  bayern: {
+    start: "Montag, 30. Juli 2029",
+    end: "Montag, 10. September 2029",
+    label: "Montag, 30. Juli – Montag, 10. September",
+  },
+  berlin: {
+    start: "Sonntag, 1. Juli 2029",
+    end: "Samstag, 11. August 2029",
+    label: "Sonntag, 1. Juli – Samstag, 11. August",
+  },
+  brandenburg: {
+    start: "Donnerstag, 28. Juni 2029",
+    end: "Samstag, 11. August 2029",
+    label: "Donnerstag, 28. Juni – Samstag, 11. August",
+  },
+  bremen: {
+    start: "Donnerstag, 19. Juli 2029",
+    end: "Mittwoch, 29. August 2029",
+    label: "Donnerstag, 19. Juli – Mittwoch, 29. August",
+  },
+  hamburg: {
+    start: "Sonntag, 1. Juli 2029",
+    end: "Freitag, 10. August 2029",
+    label: "Sonntag, 1. Juli – Freitag, 10. August",
+  },
+  hessen: {
+    start: "Montag, 16. Juli 2029",
+    end: "Freitag, 24. August 2029",
+    label: "Montag, 16. Juli – Freitag, 24. August",
+  },
+  "mecklenburg-vorpommern": {
+    start: "Montag, 18. Juni 2029",
+    end: "Samstag, 28. Juli 2029",
+    label: "Montag, 18. Juni – Samstag, 28. Juli",
+  },
+  niedersachsen: {
+    start: "Donnerstag, 19. Juli 2029",
+    end: "Mittwoch, 29. August 2029",
+    label: "Donnerstag, 19. Juli – Mittwoch, 29. August",
+  },
+  "nordrhein-westfalen": {
+    start: "Montag, 2. Juli 2029",
+    end: "Dienstag, 14. August 2029",
+    label: "Montag, 2. Juli – Dienstag, 14. August",
+  },
+  "rheinland-pfalz": {
+    start: "Montag, 16. Juli 2029",
+    end: "Freitag, 24. August 2029",
+    label: "Montag, 16. Juli – Freitag, 24. August",
+  },
+  saarland: {
+    start: "Montag, 16. Juli 2029",
+    end: "Freitag, 24. August 2029",
+    label: "Montag, 16. Juli – Freitag, 24. August",
+  },
+  sachsen: {
+    start: "Samstag, 21. Juli 2029",
+    end: "Freitag, 31. August 2029",
+    label: "Samstag, 21. Juli – Freitag, 31. August",
+  },
+  "sachsen-anhalt": {
+    start: "Samstag, 21. Juli 2029",
+    end: "Freitag, 31. August 2029",
+    label: "Samstag, 21. Juli – Freitag, 31. August",
+  },
+  "schleswig-holstein": {
+    start: "Samstag, 23. Juni 2029",
+    end: "Mittwoch, 8. August 2029",
+    label: "Samstag, 23. Juni – Mittwoch, 8. August",
+  },
+  thueringen: {
+    start: "Samstag, 21. Juli 2029",
+    end: "Freitag, 31. August 2029",
+    label: "Samstag, 21. Juli – Freitag, 31. August",
+  },
+};
 const projectedFirstSchoolDayLabels2027: Record<StateSlug, string> = {
   "baden-wuerttemberg": "voraussichtlich Montag, 13. September 2027",
   bayern: "voraussichtlich Dienstag, 14. September 2027",
@@ -339,7 +515,64 @@ const projectedFirstSchoolDayLabels2027: Record<StateSlug, string> = {
   "schleswig-holstein": "voraussichtlich Montag, 16. August 2027",
   thueringen: "voraussichtlich Montag, 23. August 2027",
 };
-const unpublished2028 = createUnpublishedSchoolYear("2028/2029");
+
+const projectedFirstSchoolDayLabels2028: Record<StateSlug, string> = {
+  "baden-wuerttemberg": "voraussichtlich Montag, 11. September 2028",
+  bayern: "voraussichtlich Dienstag, 12. September 2028",
+  berlin: "voraussichtlich Montag, 14. August 2028",
+  brandenburg: "voraussichtlich Montag, 14. August 2028",
+  bremen: "voraussichtlich Donnerstag, 31. August 2028",
+  hamburg: "voraussichtlich Montag, 14. August 2028",
+  hessen: "voraussichtlich Montag, 14. August 2028",
+  "mecklenburg-vorpommern": "voraussichtlich Montag, 7. August 2028",
+  niedersachsen: "voraussichtlich Donnerstag, 31. August 2028",
+  "nordrhein-westfalen": "voraussichtlich Mittwoch, 23. August 2028",
+  "rheinland-pfalz": "voraussichtlich Montag, 14. August 2028",
+  saarland: "voraussichtlich Montag, 14. August 2028",
+  sachsen: "voraussichtlich Montag, 4. September 2028",
+  "sachsen-anhalt": "voraussichtlich Montag, 4. September 2028",
+  "schleswig-holstein": "voraussichtlich Montag, 7. August 2028",
+  thueringen: "voraussichtlich Montag, 4. September 2028",
+};
+
+const projectedFirstSchoolDayLabels2029: Record<StateSlug, string> = {
+  "baden-wuerttemberg": "voraussichtlich Montag, 10. September 2029",
+  bayern: "voraussichtlich Dienstag, 11. September 2029",
+  berlin: "voraussichtlich Montag, 13. August 2029",
+  brandenburg: "voraussichtlich Montag, 13. August 2029",
+  bremen: "voraussichtlich Donnerstag, 30. August 2029",
+  hamburg: "voraussichtlich Montag, 13. August 2029",
+  hessen: "voraussichtlich Montag, 27. August 2029",
+  "mecklenburg-vorpommern": "voraussichtlich Montag, 30. Juli 2029",
+  niedersachsen: "voraussichtlich Donnerstag, 30. August 2029",
+  "nordrhein-westfalen": "voraussichtlich Mittwoch, 15. August 2029",
+  "rheinland-pfalz": "voraussichtlich Montag, 27. August 2029",
+  saarland: "voraussichtlich Montag, 27. August 2029",
+  sachsen: "voraussichtlich Montag, 3. September 2029",
+  "sachsen-anhalt": "voraussichtlich Montag, 3. September 2029",
+  "schleswig-holstein": "voraussichtlich Donnerstag, 9. August 2029",
+  thueringen: "voraussichtlich Montag, 3. September 2029",
+};
+
+function createFutureSchoolYearFacts(
+  schoolYear: SchoolYear,
+  yearLabel: string,
+  stateName: string,
+  summerHolidays: SummerHolidayFacts,
+  firstSchoolDayLabel: string,
+): StateSchoolYearFacts {
+  return createProjectedSchoolYearFacts({
+    schoolYear,
+    summerHolidays,
+    firstSchoolDayLabel,
+    enrollmentLabel: "Einschulungstermin wird später bekanntgegeben",
+    note: summerHolidays.end
+      ? `Die Sommerferien in ${stateName} enden am ${summerHolidays.end}. ${firstSchoolDayLabel} ist der voraussichtliche erste Schultag im Schuljahr ${schoolYear}. Der konkrete Einschulungstermin wird ergänzt, sobald belastbare Angaben vorliegen.`
+      : `Die Sommerferien ${yearLabel} sind bereits langfristig veröffentlicht. Der erste Schultag lässt sich daraus voraussichtlich einordnen. Der konkrete Einschulungstermin wird ergänzt, sobald belastbare Angaben vorliegen.`,
+    sourceStatus: "voraussichtlich",
+    lastVerified: "2026-07-06",
+  });
+}
 
 export const stateFactSheets = {
   "baden-wuerttemberg": {
@@ -383,7 +616,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["baden-wuerttemberg"],
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für Baden-Württemberg sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; den konkreten Einschulungstermin legt in der Regel die zuständige Grundschule fest.",
+          "Die Sommerferien in Baden-Württemberg enden am Samstag, 11. September 2027. Der erste Schultag ist voraussichtlich Montag, 13. September 2027. Den konkreten Einschulungstermin legt in der Regel die zuständige Grundschule fest.",
         registration: createRegistrationFacts({
           timingLabel: "Einladung oder Termin durch zuständige Grundschule",
           placeLabel: "zuständige Grundschule",
@@ -391,7 +624,20 @@ export const stateFactSheets = {
             "Eltern erhalten in Baden-Württemberg in der Regel eine schriftliche Einladung von der zuständigen Grundschule. Der genaue Anmeldetermin wird häufig zusätzlich örtlich bekanntgegeben.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Baden-Württemberg",
+        summerHolidayPeriods2028["baden-wuerttemberg"],
+        projectedFirstSchoolDayLabels2028["baden-wuerttemberg"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Baden-Württemberg",
+        summerHolidayPeriods2029["baden-wuerttemberg"],
+        projectedFirstSchoolDayLabels2029["baden-wuerttemberg"],
+      ),
     },
     sources: [],
   },
@@ -441,7 +687,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.bayern,
         enrollmentLabel: "voraussichtlich Mittwoch, 15. September 2027",
         note:
-          "Für Bayern sind die Sommerferien 2027 bereits eingetragen. Schulanfängerinnen und Schulanfänger starten voraussichtlich am Tag nach dem ersten Schultag; der endgültige Termin bleibt zu prüfen, sobald die offiziellen Schuljahrestermine veröffentlicht sind.",
+          "Die Sommerferien in Bayern enden am Montag, 13. September 2027. Der erste Schultag ist voraussichtlich Dienstag, 14. September 2027. Schulanfängerinnen und Schulanfänger starten voraussichtlich am Mittwoch, 15. September 2027; der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
           timingLabel: "März 2027",
           placeLabel: "zuständige Grundschule",
@@ -449,7 +695,20 @@ export const stateFactSheets = {
             "In Bayern findet die Schuleinschreibung für die 1. Klasse jeweils im März statt. Den genauen Termin legt die Schulleitung fest.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Bayern",
+        summerHolidayPeriods2028.bayern,
+        projectedFirstSchoolDayLabels2028.bayern,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Bayern",
+        summerHolidayPeriods2029.bayern,
+        projectedFirstSchoolDayLabels2029.bayern,
+      ),
     },
     sources: [],
   },
@@ -499,7 +758,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.berlin,
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für Berlin sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; die konkrete Einschulungsfeier wird später von der zuständigen Grundschule bekanntgegeben.",
+          "Die Sommerferien in Berlin enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Die konkrete Einschulungsfeier wird später von der zuständigen Grundschule bekanntgegeben.",
         registration: createRegistrationFacts({
           timingLabel: "5. bis 16. Oktober 2026",
           placeLabel: "zuständige Grundschule laut Bezirksschulamt",
@@ -507,7 +766,20 @@ export const stateFactSheets = {
             "Für das Schuljahr 2027/2028 nennt Berlin den Anmeldezeitraum 5. bis 16. Oktober 2026. Die Anmeldung erfolgt bei der zuständigen Grundschule, die vom Bezirksschulamt mitgeteilt wird.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Berlin",
+        summerHolidayPeriods2028.berlin,
+        projectedFirstSchoolDayLabels2028.berlin,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Berlin",
+        summerHolidayPeriods2029.berlin,
+        projectedFirstSchoolDayLabels2029.berlin,
+      ),
     },
     sources: [],
   },
@@ -531,7 +803,7 @@ export const stateFactSheets = {
       allowsEarlyEnrollment: true,
       allowsDeferral: true,
       legalNote:
-        "Stand Juni 2026: Brandenburg plant eine Verlegung des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt der 30. September.",
+        "Stand August 2026: Brandenburg plant eine Verlegung des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt der 30. September.",
       ruleVersion: "2026-05",
     },
     schoolYears: {
@@ -556,7 +828,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.brandenburg,
         enrollmentLabel: "voraussichtlich Samstag, 14. August 2027",
         note:
-          "Für Brandenburg sind die Sommerferien 2027 bereits eingetragen. Die Einschulungsfeiern finden häufig am Samstag vor dem ersten Schultag statt; der endgültige Termin ist später anhand der offiziellen Angaben zu prüfen.",
+          "Die Sommerferien in Brandenburg enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Da Einschulungsfeiern häufig am Samstag vor dem ersten Schultag stattfinden, ergibt sich voraussichtlich Samstag, 14. August 2027. Der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
           timingLabel: "in der Regel ab November 2026",
           placeLabel: "digital über das Schulportal Brandenburg; persönliche Vorstellung bleibt möglich",
@@ -564,12 +836,25 @@ export const stateFactSheets = {
             "In Brandenburg ist die digitale Anmeldung zum Aufnahmeverfahren in die Grundschule in der Regel ab November des Vorjahres möglich. Der genaue Öffnungstermin wird jährlich bekanntgegeben.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Brandenburg",
+        summerHolidayPeriods2028.brandenburg,
+        projectedFirstSchoolDayLabels2028.brandenburg,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Brandenburg",
+        summerHolidayPeriods2029.brandenburg,
+        projectedFirstSchoolDayLabels2029.brandenburg,
+      ),
     },
     specialNote: {
       title: "Hinweis zur geplanten Stichtagsänderung",
       text:
-        "Stand Juni 2026 plant Brandenburg eine Verlegung des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt weiterhin der 30. September.",
+        "Stand August 2026 plant Brandenburg eine Verlegung des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt weiterhin der 30. September.",
     },
     sources: [],
   },
@@ -619,7 +904,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.bremen,
         enrollmentLabel: "voraussichtlich Samstag, 21. August 2027",
         note:
-          "Für Bremen sind die Sommerferien 2027 bereits eingetragen. Die Einschulungsfeier für Erstklässlerinnen und Erstklässler liegt voraussichtlich kurz nach dem ersten Schultag; der endgültige Termin bleibt offiziell zu prüfen.",
+          "Die Sommerferien in Bremen enden am Mittwoch, 18. August 2027. Der erste Schultag ist voraussichtlich Donnerstag, 19. August 2027. Die Einschulungsfeier für Erstklässlerinnen und Erstklässler liegt voraussichtlich am Samstag, 21. August 2027; der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
           timingLabel: "voraussichtlich Herbst 2026 nach Benachrichtigung",
           placeLabel: "zuständige Anmeldeschule oder Grundschule",
@@ -628,7 +913,20 @@ export const stateFactSheets = {
           sourceStatus: "voraussichtlich",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Bremen",
+        summerHolidayPeriods2028.bremen,
+        projectedFirstSchoolDayLabels2028.bremen,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Bremen",
+        summerHolidayPeriods2029.bremen,
+        projectedFirstSchoolDayLabels2029.bremen,
+      ),
     },
     sources: [],
   },
@@ -673,7 +971,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.hamburg,
         enrollmentLabel: "voraussichtlich schulabhängig nach dem ersten Schultag",
         note:
-          "Für Hamburg sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; die Einschulungstermine werden in Hamburg von den Schulen bekanntgegeben.",
+          "Die Sommerferien in Hamburg enden am Mittwoch, 11. August 2027. Der erste Schultag ist voraussichtlich Donnerstag, 12. August 2027. Die Einschulungstermine werden in Hamburg von den Schulen bekanntgegeben.",
         registration: createRegistrationFacts({
           timingLabel: "voraussichtlich Januar 2027",
           placeLabel: "Grundschule der Wahl; Einladung durch regional zuständige Grundschule",
@@ -681,7 +979,20 @@ export const stateFactSheets = {
             "In Hamburg erhalten Eltern rechtzeitig vor der in der Regel im Januar stattfindenden Anmelderunde ein Einladungsschreiben mit Anmeldeformblatt. Während der dreiwöchigen Anmelderunde kann eine Grundschule der Wahl angegeben werden.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Hamburg",
+        summerHolidayPeriods2028.hamburg,
+        projectedFirstSchoolDayLabels2028.hamburg,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Hamburg",
+        summerHolidayPeriods2029.hamburg,
+        projectedFirstSchoolDayLabels2029.hamburg,
+      ),
     },
     sources: [],
   },
@@ -726,7 +1037,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.hessen,
         enrollmentLabel: "voraussichtlich Dienstag, 10. August 2027",
         note:
-          "Für Hessen sind die Sommerferien 2027 bereits eingetragen. Die Einschulung liegt häufig am Dienstag nach dem ersten Schultag; den endgültigen Termin legt die zuständige Grundschule fest.",
+          "Die Sommerferien in Hessen enden am Freitag, 6. August 2027. Der erste Schultag ist voraussichtlich Montag, 9. August 2027. Die Einschulung liegt häufig am Dienstag nach dem ersten Schultag; daraus ergibt sich voraussichtlich Dienstag, 10. August 2027. Den endgültigen Termin legt die zuständige Grundschule fest.",
         registration: createRegistrationFacts({
           timingLabel: "voraussichtlich Frühjahr 2026",
           placeLabel: "zuständige Grundschule",
@@ -735,7 +1046,20 @@ export const stateFactSheets = {
           sourceStatus: "voraussichtlich",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Hessen",
+        summerHolidayPeriods2028.hessen,
+        projectedFirstSchoolDayLabels2028.hessen,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Hessen",
+        summerHolidayPeriods2029.hessen,
+        projectedFirstSchoolDayLabels2029.hessen,
+      ),
     },
     sources: [],
   },
@@ -780,7 +1104,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["mecklenburg-vorpommern"],
         enrollmentLabel: "voraussichtlich Samstag, 14. August 2027",
         note:
-          "Für Mecklenburg-Vorpommern sind die Sommerferien 2027 bereits eingetragen. Die Einschulung findet voraussichtlich am Ende der Sommerferien statt; den konkreten Ablauf legt die zuständige Grundschule fest.",
+          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Die Einschulung findet voraussichtlich am Ende der Sommerferien statt; den konkreten Ablauf legt die zuständige Grundschule fest.",
         registration: createRegistrationFacts({
           timingLabel: "bis 31. Oktober 2026",
           placeLabel: "örtlich zuständige Grundschule in staatlicher Trägerschaft",
@@ -788,7 +1112,20 @@ export const stateFactSheets = {
             "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Mecklenburg-Vorpommern",
+        summerHolidayPeriods2028["mecklenburg-vorpommern"],
+        projectedFirstSchoolDayLabels2028["mecklenburg-vorpommern"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Mecklenburg-Vorpommern",
+        summerHolidayPeriods2029["mecklenburg-vorpommern"],
+        projectedFirstSchoolDayLabels2029["mecklenburg-vorpommern"],
+      ),
     },
     sources: [],
   },
@@ -838,7 +1175,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.niedersachsen,
         enrollmentLabel: "voraussichtlich Samstag, 21. August 2027",
         note:
-          "Für Niedersachsen sind die Sommerferien 2027 bereits eingetragen. Die Einschulung liegt voraussichtlich kurz nach dem ersten Schultag; der endgültige Termin bleibt offiziell zu prüfen.",
+          "Die Sommerferien in Niedersachsen enden am Mittwoch, 18. August 2027. Der erste Schultag ist voraussichtlich Donnerstag, 19. August 2027. Die Einschulung liegt voraussichtlich am Samstag, 21. August 2027; der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
           timingLabel: "etwa 15 Monate vor der Einschulung",
           placeLabel: "zuständige Grundschule; Termin durch Schulträger oder Schule",
@@ -846,7 +1183,20 @@ export const stateFactSheets = {
             "In Niedersachsen werden Eltern etwa 15 Monate vor der Einschulung zur Anmeldung in die zuständige Grundschule eingeladen. Den genauen Termin teilt der Schulträger oder die Grundschule mit.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Niedersachsen",
+        summerHolidayPeriods2028.niedersachsen,
+        projectedFirstSchoolDayLabels2028.niedersachsen,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Niedersachsen",
+        summerHolidayPeriods2029.niedersachsen,
+        projectedFirstSchoolDayLabels2029.niedersachsen,
+      ),
     },
     sources: [],
   },
@@ -892,7 +1242,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["nordrhein-westfalen"],
         enrollmentLabel: "voraussichtlich spätestens Donnerstag, 2. September 2027",
         note:
-          "Für Nordrhein-Westfalen sind die Sommerferien 2027 bereits eingetragen. Die Einschulung findet in der Regel spätestens am zweiten Schultag nach den Sommerferien statt; der konkrete Termin ist schulabhängig.",
+          "Die Sommerferien in Nordrhein-Westfalen enden am Dienstag, 31. August 2027. Der erste Schultag ist voraussichtlich Mittwoch, 1. September 2027. Die Einschulung findet in der Regel spätestens am zweiten Schultag nach den Sommerferien statt; daraus ergibt sich voraussichtlich spätestens Donnerstag, 2. September 2027. Der konkrete Termin ist schulabhängig.",
         registration: createRegistrationFacts({
           timingLabel: "bis 15. November 2026",
           placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
@@ -900,7 +1250,20 @@ export const stateFactSheets = {
             "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Die konkreten Anmeldewege und Termine werden örtlich mitgeteilt.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Nordrhein-Westfalen",
+        summerHolidayPeriods2028["nordrhein-westfalen"],
+        projectedFirstSchoolDayLabels2028["nordrhein-westfalen"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Nordrhein-Westfalen",
+        summerHolidayPeriods2029["nordrhein-westfalen"],
+        projectedFirstSchoolDayLabels2029["nordrhein-westfalen"],
+      ),
     },
     sources: [],
   },
@@ -945,7 +1308,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["rheinland-pfalz"],
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für Rheinland-Pfalz sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; der konkrete Einschulungstermin kann je nach Schule abweichen.",
+          "Die Sommerferien in Rheinland-Pfalz enden am Freitag, 6. August 2027. Der erste Schultag ist voraussichtlich Montag, 9. August 2027. Der konkrete Einschulungstermin kann je nach Schule abweichen.",
         registration: createRegistrationFacts({
           timingLabel: "Februar 2026 für schulpflichtige Kinder; Februar 2027 für Kann-Kinder",
           placeLabel: "zuständige Grundschule; Aufforderung durch Schulträger",
@@ -953,7 +1316,20 @@ export const stateFactSheets = {
             "In Rheinland-Pfalz werden schulpflichtig werdende Kinder im Februar an der zuständigen Grundschule angemeldet. Die Eltern erhalten eine Aufforderung zur Anmeldung durch den Schulträger; Kann-Kinder werden im Februar vor der Einschulung angemeldet.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Rheinland-Pfalz",
+        summerHolidayPeriods2028["rheinland-pfalz"],
+        projectedFirstSchoolDayLabels2028["rheinland-pfalz"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Rheinland-Pfalz",
+        summerHolidayPeriods2029["rheinland-pfalz"],
+        projectedFirstSchoolDayLabels2029["rheinland-pfalz"],
+      ),
     },
     sources: [],
   },
@@ -996,7 +1372,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.saarland,
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für das Saarland sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; der konkrete Einschulungstermin kann je nach Schule abweichen.",
+          "Die Sommerferien im Saarland enden am Freitag, 6. August 2027. Der erste Schultag ist voraussichtlich Montag, 9. August 2027. Der konkrete Einschulungstermin kann je nach Schule abweichen.",
         registration: createRegistrationFacts({
           timingLabel: "Termin durch Schule oder Schulträger",
           placeLabel: "zuständige Grundschule",
@@ -1005,7 +1381,20 @@ export const stateFactSheets = {
           sourceStatus: "voraussichtlich",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Saarland",
+        summerHolidayPeriods2028.saarland,
+        projectedFirstSchoolDayLabels2028.saarland,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Saarland",
+        summerHolidayPeriods2029.saarland,
+        projectedFirstSchoolDayLabels2029.saarland,
+      ),
     },
     sources: [],
   },
@@ -1054,7 +1443,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.sachsen,
         enrollmentLabel: "Samstag, 21. August 2027",
         note:
-          "Für Sachsen ist die Schuleinführung für Samstag, 21. August 2027 vorgesehen; der erste Schultag ist voraussichtlich Montag, 23. August 2027.",
+          "Die Sommerferien in Sachsen enden am Freitag, 20. August 2027. Die Schuleinführung ist für Samstag, 21. August 2027 vorgesehen; der erste Schultag ist voraussichtlich Montag, 23. August 2027.",
         registration: createRegistrationFacts({
           timingLabel: "1. August bis 15. September 2026",
           placeLabel: "zuständige Grundschule; Ort und Zeit durch Stadt oder Gemeinde",
@@ -1062,7 +1451,20 @@ export const stateFactSheets = {
             "In Sachsen geben Städte und Gemeinden Ort und Zeit der Schulanmeldung bekannt. Die Anmeldungen sollen im Zeitraum 1. August bis 15. September im Jahr vor der Einschulung stattfinden.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Sachsen",
+        summerHolidayPeriods2028.sachsen,
+        projectedFirstSchoolDayLabels2028.sachsen,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Sachsen",
+        summerHolidayPeriods2029.sachsen,
+        projectedFirstSchoolDayLabels2029.sachsen,
+      ),
     },
     sources: [],
   },
@@ -1104,9 +1506,9 @@ export const stateFactSheets = {
         schoolYear: "2027/2028",
         summerHolidays: summerHolidayPeriods2027["sachsen-anhalt"],
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["sachsen-anhalt"],
-        enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
+        enrollmentLabel: "voraussichtlich Samstag, 21. August 2027",
         note:
-          "Für Sachsen-Anhalt sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; der konkrete Einschulungstermin wird später bekanntgegeben.",
+          "Die Sommerferien in Sachsen-Anhalt enden am Freitag, 20. August 2027. Der erste Schultag ist voraussichtlich Montag, 23. August 2027. Da Einschulungsfeiern häufig am Samstag vor dem ersten Schultag stattfinden, ergibt sich voraussichtlich Samstag, 21. August 2027. Der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
           timingLabel: "bis 1. März 2026",
           placeLabel: "zuständige Grundschule; ggf. Serviceportal Schule Sachsen-Anhalt",
@@ -1114,7 +1516,20 @@ export const stateFactSheets = {
             "Für Sachsen-Anhalt muss die Anmeldung zur Einschulung 2027/2028 bis zum 1. März 2026 an der zuständigen Grundschule erfolgen. Das Serviceportal Schule Sachsen-Anhalt kann genutzt werden, wenn der Schulträger es freigegeben hat.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Sachsen-Anhalt",
+        summerHolidayPeriods2028["sachsen-anhalt"],
+        projectedFirstSchoolDayLabels2028["sachsen-anhalt"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Sachsen-Anhalt",
+        summerHolidayPeriods2029["sachsen-anhalt"],
+        projectedFirstSchoolDayLabels2029["sachsen-anhalt"],
+      ),
     },
     sources: [],
   },
@@ -1157,7 +1572,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["schleswig-holstein"],
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für Schleswig-Holstein sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; der konkrete Einschulungstermin wird später von der zuständigen Schule bekanntgegeben.",
+          "Die Sommerferien in Schleswig-Holstein enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Der konkrete Einschulungstermin wird später von der zuständigen Schule bekanntgegeben.",
         registration: createRegistrationFacts({
           timingLabel: "Termin per Presse, Post oder zuständige Grundschule",
           placeLabel: "zuständige Grundschule im Wohnbezirk",
@@ -1165,7 +1580,20 @@ export const stateFactSheets = {
             "In Schleswig-Holstein erfahren Eltern die Termine zur Anmeldung aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Fragen zur Einschulung.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Schleswig-Holstein",
+        summerHolidayPeriods2028["schleswig-holstein"],
+        projectedFirstSchoolDayLabels2028["schleswig-holstein"],
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Schleswig-Holstein",
+        summerHolidayPeriods2029["schleswig-holstein"],
+        projectedFirstSchoolDayLabels2029["schleswig-holstein"],
+      ),
     },
     sources: [],
   },
@@ -1210,7 +1638,7 @@ export const stateFactSheets = {
         firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.thueringen,
         enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
         note:
-          "Für Thüringen sind die Sommerferien 2027 bereits eingetragen. Der erste Schultag lässt sich voraussichtlich einordnen; der konkrete Einschulungstermin wird später bekanntgegeben.",
+          "Die Sommerferien in Thüringen enden am Freitag, 20. August 2027. Der erste Schultag ist voraussichtlich Montag, 23. August 2027. Der konkrete Einschulungstermin wird später bekanntgegeben.",
         registration: createRegistrationFacts({
           timingLabel: "2. bis 10. Mai 2026",
           placeLabel: "Grundschule des Schulbezirks; ggf. vorgesehene Gemeinschaftsschule",
@@ -1218,7 +1646,20 @@ export const stateFactSheets = {
             "In Thüringen liegt der Anmeldezeitraum für die Klassenstufe 1 im Schuljahr 2027/2028 vom 2. bis 10. Mai 2026. Die Anmeldung erfolgt an der zuständigen Grundschule des Schulbezirks oder an einer vom Schulträger vorgesehenen Gemeinschaftsschule.",
         }),
       }),
-      "2028/2029": unpublished2028,
+      "2028/2029": createFutureSchoolYearFacts(
+        "2028/2029",
+        "2028",
+        "Thüringen",
+        summerHolidayPeriods2028.thueringen,
+        projectedFirstSchoolDayLabels2028.thueringen,
+      ),
+      "2029/2030": createFutureSchoolYearFacts(
+        "2029/2030",
+        "2029",
+        "Thüringen",
+        summerHolidayPeriods2029.thueringen,
+        projectedFirstSchoolDayLabels2029.thueringen,
+      ),
     },
     sources: [],
   },
