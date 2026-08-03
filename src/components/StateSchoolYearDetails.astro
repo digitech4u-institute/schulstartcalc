@@ -35,6 +35,13 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     facts.registration.timingLabel === "Termin wird später bekanntgegeben"
       ? "Der Anmeldezeitraum wird ergänzt, sobald Land, Kommune oder Schule belastbare Angaben veröffentlichen."
       : `Zur Anmeldung ist aktuell hinterlegt: ${facts.registration.timingLabel}.`;
+  const registrationSourceLink =
+    facts.registration.sourceUrl
+      ? {
+          label: facts.registration.sourceLabel || "Anmeldung ansehen",
+          url: facts.registration.sourceUrl,
+        }
+      : null;
 
   return {
     schoolYear,
@@ -45,6 +52,7 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     summerHolidaySentence,
     enrollmentSentence,
     registrationSentence,
+    registrationSourceLink,
   };
 });
 ---
@@ -76,6 +84,19 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
         {row.registrationSentence} Den konkreten Ablauf, die Uhrzeit der
         {eventLabelLower === "Schuleinführung" ? " Schuleinführung" : " Einschulungsfeier"}
         und mögliche organisatorische Hinweise legt die zuständige Grundschule fest.
+        {row.registrationSourceLink && (
+          <>
+            {" "}
+            <a
+              class="schoolyear-details-link"
+              href={row.registrationSourceLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {row.registrationSourceLink.label}
+            </a>
+          </>
+        )}
       </p>
 
       <p class="schoolyear-details-note">
@@ -166,6 +187,17 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     font-size: 1.02rem !important;
     font-weight: 560;
     line-height: 1.68 !important;
+  }
+
+  .schoolyear-details-link {
+    color: #26734d;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .schoolyear-details-link:hover {
+    color: #1f5f3f;
   }
 
   .schoolyear-details-note {

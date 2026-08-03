@@ -5,10 +5,10 @@ import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
-  "Einschulung NRW 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung NRW: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung NRW 2026: erster Schultag 2. September, Einschulung spätestens 3. September. Stichtag 30. September. Jetzt kostenlos berechnen.";
+  "Einschulung in NRW 2026, 2027, 2028 und 2029: Rechner für das Schuljahr, Stichtag 30. September, erster Schultag, Sommerferien und Termine.";
 
 const dateModified = "2026-08-02";
 
@@ -48,18 +48,26 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Wann ist die Einschulung in NRW 2026?",
+      name: "Wann ist die Einschulung in NRW 2026, 2027, 2028 und 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen Mittwoch, 2. September 2026. Die Einschulung der Erstklässlerinnen und Erstklässler findet schulabhängig spätestens am zweiten Schultag nach den Sommerferien statt – also spätestens Donnerstag, 3. September 2026. Verbindliche Informationen erhältst du bei der zuständigen Grundschule.",
+        text: "Für das Schuljahr 2026/2027 ist der erste Schultag in Nordrhein-Westfalen Mittwoch, 2. September 2026. Die Einschulung findet schulabhängig spätestens Donnerstag, 3. September 2026 statt. Für die Schuljahre 2027/2028, 2028/2029 und 2029/2030 zeigen wir die verfügbaren Ferien-, Schulstart- und Einschulungsdaten in der Schuljahresauswahl. Verbindliche Informationen erhältst du bei der zuständigen Grundschule.",
       },
     },
     {
       "@type": "Question",
-      name: "Wann beginnt die Grundschule in NRW 2026?",
+      name: "Wann beginnt die Grundschule in NRW 2026 bis 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen im Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für neue Erstklässlerinnen und Erstklässler findet die Einschulung schulabhängig spätestens am zweiten Schultag nach den Sommerferien statt.",
+        text: "Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen im Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für 2027/2028 ist voraussichtlich Mittwoch, 1. September 2027 relevant. Für spätere Schuljahre zeigt die Schuljahresauswahl die hinterlegten Daten aus der zentralen Terminbasis.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Welches Schuljahr gilt für mein Kind in Nordrhein-Westfalen?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Das hängt vom Geburtsdatum ab. Der Einschulungsrechner gleicht das Geburtsdatum mit dem Stichtag 30. September ab und zeigt das voraussichtliche Schuljahr. Bei Kindern nach dem Stichtag kann in Nordrhein-Westfalen eine vorzeitige Einschulung auf Antrag geprüft werden.",
       },
     },
     {
@@ -117,19 +125,19 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in NRW in die Schule?</h2>
 
         <p class="lead">
-          Der Einschulungsrechner zeigt
-          dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
-          Nordrhein-Westfalen gilt der Stichtag 30. September. Für das Schuljahr
-          2026/2027 ist der erste Schultag Mittwoch, 2. September 2026 – die
-          Einschulung der Erstklässlerinnen und Erstklässler findet schulabhängig
-          spätestens Donnerstag, 3. September 2026 statt.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Nordrhein-Westfalen gilt der Stichtag
+          30. September. Auf dieser Seite findest du die wichtigsten Angaben zur
+          Einschulung in NRW für 2026, 2027, 2028 und 2029: erster Schultag,
+          Sommerferien, Einschulungstermin, Anmeldung und Sonderregel.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in NRW 2026 findet schulabhängig spätestens
-          Donnerstag, 3. September 2026 statt. Der erste Schultag nach den
-          Sommerferien ist Mittwoch, 2. September 2026. Schulpflichtig werden
-          Kinder, die bis zum 30. September 2026 sechs Jahre alt werden.
+          Kurzantwort: In NRW gilt der Stichtag 30. September. Für 2026/2027 ist
+          der erste Schultag Mittwoch, 2. September 2026; die Einschulung findet
+          schulabhängig spätestens Donnerstag, 3. September 2026 statt. Für 2027
+          bis 2029 kannst du das passende Schuljahr direkt auswählen oder über den
+          Rechner anhand des Geburtsdatums bestimmen.
         </p>
 
         <StateEnrollmentCalculator
@@ -143,12 +151,12 @@ const faqSchema = {
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Nordrhein-Westfalen">
           <div class="fact-card fact-card-highlight">
-            <span>Einschulung 2026</span>
+            <span>Aktuelle Einschulung 2026</span>
             <strong>spätestens Donnerstag,<br />3. September</strong>
           </div>
 
           <div class="fact-card fact-card-highlight">
-            <span>Erster Schultag 2026</span>
+            <span>Aktueller Schulstart 2026</span>
             <strong>Mittwoch,<br />2. September</strong>
           </div>
 
@@ -208,16 +216,18 @@ const faqSchema = {
           </p>
 
           <p>
-            Wird ein Kind dagegen am 1. Oktober 2020 oder später geboren, fällt es
-            nicht mehr unter den Stichtag für das Schuljahr 2026/2027. Dann ist in
-            Nordrhein-Westfalen in der Regel das folgende Schuljahr relevant – eine
-            frühere Einschulung kann aber auf Antrag geprüft werden.
+            Wird ein Kind dagegen am 1. Oktober oder später geboren, fällt es
+            nicht mehr unter den Stichtag des jeweiligen Einschulungsjahres. Dann
+            ist in Nordrhein-Westfalen in der Regel das folgende Schuljahr relevant;
+            eine frühere Einschulung kann aber auf Antrag geprüft werden. Das gilt
+            entsprechend für die Einschulungsjahrgänge 2026, 2027, 2028 und 2029.
           </p>
 
           <p>
             Die wichtigsten Termine zum allgemeinen Schulstart und zur Einschulung
-            findest du im Terminblock oben. Verbindliche Informationen zum konkreten
-            Einschulungstermin erhältst du bei der zuständigen Grundschule.
+            findest du im Terminblock oben. Wenn der Rechner ein Schuljahr ermittelt,
+            rückt dieses Schuljahr automatisch in den Vordergrund. Ohne Berechnung
+            kannst du das gewünschte Schuljahr manuell auswählen.
           </p>
         </section>
 
@@ -232,11 +242,11 @@ const faqSchema = {
           </p>
 
           <p>
-            Praktisch bedeutet das: Für die Einschulung 2026 sind Kinder regulär
-            schulpflichtig, die bis zum Stichtag sechs Jahre alt werden. Kinder mit
-            Geburtstag ab dem 1. Oktober gehören grundsätzlich zum nächsten
-            Einschulungsjahrgang, sofern keine vorzeitige Einschulung beantragt und
-            bewilligt wird.
+            Praktisch bedeutet das: Für jede Einschulung von 2026 bis 2029 sind
+            Kinder regulär schulpflichtig, die bis zum 30. September des jeweiligen
+            Jahres sechs Jahre alt werden. Kinder mit Geburtstag ab dem 1. Oktober
+            gehören grundsätzlich zum nächsten Einschulungsjahrgang, sofern keine
+            vorzeitige Einschulung beantragt und bewilligt wird.
           </p>
         </section>
 
@@ -319,17 +329,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Nordrhein-Westfalen: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2026 bis 2029 in Nordrhein-Westfalen berechnen</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Nordrhein-Westfalen nutzen. Gib einfach das Geburtsdatum des Kindes ein.
-            Der Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner für die kommenden
+            Einschulungsjahrgänge in Nordrhein-Westfalen nutzen. Gib einfach das
+            Geburtsdatum des Kindes ein. Der Rechner zeigt dir das voraussichtliche
+            Schuljahr und verbindet das Ergebnis mit den passenden Terminen aus der
+            Übersicht.
           </p>
 
           <a class="section-cta-button" href="#nordrhein-westfalenCalculatorForm">
-            Einschulung 2027 für Nordrhein-Westfalen berechnen
+            Einschulung in Nordrhein-Westfalen berechnen
           </a>
         </section>
 
@@ -367,25 +378,37 @@ const faqSchema = {
             </article>
 
             <article class="faq-item">
-              <h3>Wann ist die Einschulung in NRW 2026?</h3>
+              <h3>Wann ist die Einschulung in NRW 2026, 2027, 2028 und 2029?</h3>
               <p>
-                Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen
-                Mittwoch, 2. September 2026. Die Einschulung der Erstklässlerinnen
-                und Erstklässler findet schulabhängig spätestens am zweiten Schultag
-                nach den Sommerferien statt – also spätestens Donnerstag,
-                3. September 2026. Verbindliche Informationen erhältst du bei der
+                Für das Schuljahr 2026/2027 ist der erste Schultag in
+                Nordrhein-Westfalen Mittwoch, 2. September 2026. Die Einschulung
+                findet schulabhängig spätestens Donnerstag, 3. September 2026 statt.
+                Für die Schuljahre 2027/2028, 2028/2029 und 2029/2030 zeigen wir
+                die verfügbaren Ferien-, Schulstart- und Einschulungsdaten in der
+                Schuljahresauswahl. Verbindliche Informationen erhältst du bei der
                 zuständigen Grundschule.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3>Wann beginnt die Grundschule in NRW 2026?</h3>
+              <h3>Wann beginnt die Grundschule in NRW 2026 bis 2029?</h3>
               <p>
                 Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen im
-                Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für neue
-                Erstklässlerinnen und Erstklässler findet die Einschulung
-                schulabhängig spätestens am zweiten Schultag nach den Sommerferien
-                statt.
+                Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für 2027/2028 ist
+                voraussichtlich Mittwoch, 1. September 2027 relevant. Für spätere
+                Schuljahre zeigt die Schuljahresauswahl die hinterlegten Daten aus
+                der zentralen Terminbasis.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Welches Schuljahr gilt für mein Kind in Nordrhein-Westfalen?</h3>
+              <p>
+                Das hängt vom Geburtsdatum ab. Der Einschulungsrechner gleicht das
+                Geburtsdatum mit dem Stichtag 30. September ab und zeigt das
+                voraussichtliche Schuljahr. Bei Kindern nach dem Stichtag kann in
+                Nordrhein-Westfalen eine vorzeitige Einschulung auf Antrag geprüft
+                werden.
               </p>
             </article>
 

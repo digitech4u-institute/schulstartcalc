@@ -66,6 +66,8 @@ export type SchoolRegistrationFacts = {
   note: string;
   sourceStatus: SourceStatus;
   lastVerified: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
 };
 
 export type StateSchoolYearFacts = {
@@ -118,12 +120,16 @@ function createRegistrationFacts({
   note,
   sourceStatus = "offiziell bestätigt",
   lastVerified = "2026-06-21",
+  sourceLabel,
+  sourceUrl,
 }: {
   timingLabel: string;
   placeLabel: string;
   note: string;
   sourceStatus?: SourceStatus;
   lastVerified?: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
 }): SchoolRegistrationFacts {
   return {
     timingLabel,
@@ -131,6 +137,8 @@ function createRegistrationFacts({
     note,
     sourceStatus,
     lastVerified,
+    sourceLabel,
+    sourceUrl,
   };
 }
 
@@ -560,6 +568,9 @@ function createFutureSchoolYearFacts(
   stateName: string,
   summerHolidays: SummerHolidayFacts,
   firstSchoolDayLabel: string,
+  options: {
+    registration?: SchoolRegistrationFacts;
+  } = {},
 ): StateSchoolYearFacts {
   return createProjectedSchoolYearFacts({
     schoolYear,
@@ -571,6 +582,7 @@ function createFutureSchoolYearFacts(
       : `Die Sommerferien ${yearLabel} sind bereits langfristig veröffentlicht. Der erste Schultag lässt sich daraus voraussichtlich einordnen. Der konkrete Einschulungstermin wird ergänzt, sobald belastbare Angaben vorliegen.`,
     sourceStatus: "voraussichtlich",
     lastVerified: "2026-07-06",
+    registration: options.registration,
   });
 }
 
@@ -1248,6 +1260,8 @@ export const stateFactSheets = {
           placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
           note:
             "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Die konkreten Anmeldewege und Termine werden örtlich mitgeteilt.",
+          sourceLabel: "Anmeldung zur Grundschule",
+          sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
         }),
       }),
       "2028/2029": createFutureSchoolYearFacts(
@@ -1256,6 +1270,16 @@ export const stateFactSheets = {
         "Nordrhein-Westfalen",
         summerHolidayPeriods2028["nordrhein-westfalen"],
         projectedFirstSchoolDayLabels2028["nordrhein-westfalen"],
+        {
+          registration: createRegistrationFacts({
+            timingLabel: "bis 15. November 2027",
+            placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
+            note:
+              "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2028/2029 ergibt sich daraus die Anmeldung bis 15. November 2027.",
+            sourceLabel: "Anmeldung zur Grundschule",
+            sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
+          }),
+        },
       ),
       "2029/2030": createFutureSchoolYearFacts(
         "2029/2030",
@@ -1263,6 +1287,16 @@ export const stateFactSheets = {
         "Nordrhein-Westfalen",
         summerHolidayPeriods2029["nordrhein-westfalen"],
         projectedFirstSchoolDayLabels2029["nordrhein-westfalen"],
+        {
+          registration: createRegistrationFacts({
+            timingLabel: "bis 15. November 2028",
+            placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
+            note:
+              "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2029/2030 ergibt sich daraus die Anmeldung bis 15. November 2028.",
+            sourceLabel: "Anmeldung zur Grundschule",
+            sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
+          }),
+        },
       ),
     },
     sources: [],

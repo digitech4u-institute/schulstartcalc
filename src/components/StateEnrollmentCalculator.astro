@@ -2,6 +2,7 @@
 ---
 import { enrollmentRules } from "../data/enrollmentRules";
 import { enrollmentDatesBySchoolYear } from "../data/enrollmentDatesBySchoolYear";
+import { getStateFactSheet } from "../data/stateFactSheet";
 interface Props {
   stateName: string;
   stateSlug: string;
@@ -25,6 +26,8 @@ const currentSchoolYear = "2026/2027";
 const currentEnrollmentDates = enrollmentDatesBySchoolYear[currentSchoolYear];
 const currentStateRule = enrollmentRules[normalizedSlug];
 const currentStateDates = currentEnrollmentDates?.[normalizedSlug];
+const currentFactSheet = getStateFactSheet(normalizedSlug as any);
+const calculatorFactSheetSchoolYears = currentFactSheet.schoolYears;
 const calculatorStateRule = currentStateRule
   ? {
       name: stateName,
@@ -159,10 +162,12 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
   resultKicker,
   calculatorStateRule,
   calculatorEnrollmentDatesBySchoolYear,
+  calculatorFactSheetSchoolYears,
   currentSchoolYear,
 }}>
   const stateRuleFromData = calculatorStateRule;
   const enrollmentDatesBySchoolYearFromData = calculatorEnrollmentDatesBySchoolYear;
+  const stateFactSheetSchoolYears = calculatorFactSheetSchoolYears;
   const referenceSchoolYear = currentSchoolYear;
   const form = document.getElementById(`${normalizedSlug}CalculatorForm`);
   const birthDayInput = document.getElementById(`${normalizedSlug}CalcDay`);
@@ -355,6 +360,30 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       month: "long",
       year: "numeric",
     }).format(date);
+  }
+
+  function formatResultCardValue(value) {
+    if (!value) return "";
+
+    return value
+      .replace(/ – /g, " –<br />")
+      .replace(/^voraussichtlich\s+/i, "voraussichtlich ");
+  }
+
+  function formatResultFirstSchoolDayValue(value, yearStart) {
+    if (!value) return "";
+
+    const withoutYear = value.replace(new RegExp(`\\s+${yearStart}$`), "");
+
+    return withoutYear.replace(/^voraussichtlich\s+/i, "voraussichtlich<br />");
+  }
+
+  function hasSpecificRegistrationFact(registration) {
+    return Boolean(
+      registration?.timingLabel &&
+      registration.timingLabel !== "Termin wird später bekanntgegeben" &&
+      registration.sourceStatus !== "noch nicht veröffentlicht"
+    );
   }
 
   function isDateBetweenMMDD(month, day, from, to) {
@@ -1592,6 +1621,11 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     }
 
     result = normalizeStandardOptionalResult(result);
+    const selectedFactSheetFacts = stateFactSheetSchoolYears?.[result.schoolYear];
+    const hasSelectedFactSheetFacts = Boolean(
+      selectedFactSheetFacts?.enrollmentLabel &&
+      selectedFactSheetFacts?.firstSchoolDayLabel
+    );
 
     let dateDetails = `
       <p class="state-calculator-note">
@@ -2115,6 +2149,59 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       `;
     }
 
+    if (hasSelectedFactSheetFacts && result.statusTone !== "retrospective") {
+      const resultSchoolYearStart = result.schoolYear.split("/")[0];
+      const eventLabel =
+        normalizedSlug === "sachsen" || normalizedSlug === "thueringen"
+          ? "Schuleinführung"
+          : "Einschulung";
+      const registrationIsSpecific = hasSpecificRegistrationFact(
+        selectedFactSheetFacts.registration
+      );
+      const registrationCardHtml = registrationIsSpecific
+        ? `
+          <div class="state-result-card state-result-card-wide">
+            <span>Anmeldung</span>
+            <strong>${formatResultCardValue(selectedFactSheetFacts.registration.timingLabel)}</strong>
+            ${selectedFactSheetFacts.registration.sourceUrl ? `
+              <a class="state-result-card-link" href="${selectedFactSheetFacts.registration.sourceUrl}" target="_blank" rel="noopener noreferrer">
+                ${selectedFactSheetFacts.registration.sourceLabel || "Anmeldung ansehen"}
+              </a>
+            ` : ""}
+          </div>
+        `
+        : "";
+      const registrationNote = registrationIsSpecific
+        ? ` Die Schulanmeldung ist aktuell mit ${selectedFactSheetFacts.registration.timingLabel} hinterlegt; zuständig ist in der Regel: ${selectedFactSheetFacts.registration.placeLabel}.`
+        : "";
+
+      dateDetails = `
+        <div class="state-result-grid state-result-grid-priority" aria-label="${eventLabel} ${stateName} ${result.schoolYear}">
+          <div class="state-result-card state-result-card-wide">
+            <span>${eventLabel} ${resultSchoolYearStart}</span>
+            <strong>${formatResultCardValue(selectedFactSheetFacts.enrollmentLabel)}</strong>
+          </div>
+
+          <div class="state-result-card state-result-card-wide">
+            <span>Erster Schultag ${resultSchoolYearStart}</span>
+            <strong>${formatResultFirstSchoolDayValue(selectedFactSheetFacts.firstSchoolDayLabel, resultSchoolYearStart)}</strong>
+          </div>
+
+          <div class="state-result-card state-result-card-wide">
+            <span>Sommerferien ${resultSchoolYearStart}</span>
+            <strong>${formatResultCardValue(selectedFactSheetFacts.summerHolidays.label)}</strong>
+          </div>
+
+          ${registrationCardHtml}
+        </div>
+        <p class="state-calculator-note">
+          Diese Angaben stammen aus der zentralen Terminbasis für das Schuljahr
+          ${result.schoolYear}.${registrationNote} Verbindliche Details zum
+          konkreten Ablauf legt die zuständige Grundschule fest.
+        </p>
+      `;
+    }
+
     const schoolYearTimeState = getCalculatedSchoolYearTimeState(result);
     const schoolYearAlreadyStarted = schoolYearTimeState.hasStarted;
     const schoolYearIsActive = schoolYearTimeState.isActive;
@@ -2181,9 +2268,9 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
           : "Voraussichtliches Schuljahr";
     const earlierSchoolYearOptionHtml = hasEarlierSchoolYearOption
       ? `
-        <div class="state-result-summary">
+        <div class="state-result-summary state-result-summary-compact">
           <span>Frühere Option</span>
-          <strong>${result.optionalSchoolYear} auf Antrag</strong>
+          <strong>${result.optionalSchoolYear}<br />auf Antrag</strong>
         </div>
       `
       : "";
@@ -2702,6 +2789,27 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     letter-spacing: -0.04em;
   }
 
+  :global(.state-result-summary-compact strong) {
+    font-size: clamp(1.42rem, 2.1vw, 1.82rem);
+    line-height: 1.04;
+  }
+
+  :global(.state-result-card-link) {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 12px;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  :global(.state-result-card-link:hover) {
+    color: #1f5f3f;
+  }
+
   :global(.state-result-explanation-box),
   :global(.state-result-warning-box) {
     padding: 18px 20px;
@@ -2786,6 +2894,10 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     font-size: clamp(0.96rem, 1.1vw, 1.02rem);
     font-weight: 500;
     line-height: 1.62;
+  }
+
+  :global(body.has-state-calculator-result .quick-facts-master) {
+    display: none !important;
   }
 
   :global(.state-calculator-note-muted) {

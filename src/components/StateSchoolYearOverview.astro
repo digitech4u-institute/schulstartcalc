@@ -25,6 +25,9 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     usesFallbackEnrollment && facts.sourceStatus !== "offiziell bestätigt"
       ? "Der genaue Einschulungstermin wird ergänzt, sobald belastbare Angaben vorliegen. Die Ferien- und Schultagsdaten helfen bereits bei der zeitlichen Einordnung."
       : facts.note;
+  const hasSpecificRegistration =
+    facts.registration.timingLabel !== "Termin wird später bekanntgegeben" &&
+    facts.registration.sourceStatus !== "noch nicht veröffentlicht";
 
   return {
     schoolYear,
@@ -33,7 +36,9 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     enrollmentQualifier: facts.enrollmentQualifier,
     firstSchoolDayLabel: facts.firstSchoolDayLabel,
     summerHolidaysLabel,
-    registrationLabel: facts.registration.timingLabel,
+    registrationLabel: hasSpecificRegistration ? facts.registration.timingLabel : null,
+    registrationSourceLabel: facts.registration.sourceLabel,
+    registrationSourceUrl: facts.registration.sourceUrl,
     note,
     sourceStatus: facts.sourceStatus,
   };
@@ -53,8 +58,9 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
 
   <p class="schoolyear-overview-intro">
     Für {factSheet.name} findest du hier die wichtigsten Angaben aus der zentralen
-    Datenbasis: Sommerferien, Einschulung, erster Schultag, Anmeldung und Datenstatus.
-    So kannst du die Schuljahre 2026/2027 bis 2029/2030 besser einordnen.
+    Datenbasis: Sommerferien, Einschulung, erster Schultag, Datenstatus und
+    Anmeldefristen, soweit sie bereits belastbar hinterlegt sind. So kannst du die
+    Schuljahre 2026/2027 bis 2029/2030 besser einordnen.
   </p>
 
   <div
@@ -124,10 +130,24 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
             <dd>{row.firstSchoolDayLabel}</dd>
           </div>
 
-          <div>
-            <dt>Anmeldung</dt>
-            <dd>{row.registrationLabel}</dd>
-          </div>
+          {row.registrationLabel && (
+            <div>
+              <dt>Anmeldung</dt>
+              <dd>
+                {row.registrationLabel}
+                {row.registrationSourceUrl && (
+                  <a
+                    class="schoolyear-overview-fact-link"
+                    href={row.registrationSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {row.registrationSourceLabel || "Anmeldung ansehen"}
+                  </a>
+                )}
+              </dd>
+            </div>
+          )}
         </dl>
 
         <p>{row.note}</p>
@@ -406,6 +426,22 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     color: #5b6576;
     font-size: 0.88rem;
     font-weight: 760;
+  }
+
+  .schoolyear-overview-fact-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 6px;
+    color: #26734d;
+    font-size: 0.88rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .schoolyear-overview-fact-link:hover {
+    color: #1f5f3f;
   }
 
   .schoolyear-overview-card p {
