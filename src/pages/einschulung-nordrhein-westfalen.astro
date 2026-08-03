@@ -10,7 +10,7 @@ const pageTitle =
 const pageDescription =
   "Einschulung in NRW 2026, 2027, 2028 und 2029: Rechner für das Schuljahr, Stichtag 30. September, erster Schultag, Sommerferien und Termine.";
 
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-03";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-nordrhein-westfalen/";
 
@@ -51,7 +51,7 @@ const faqSchema = {
       name: "Wann ist die Einschulung in NRW 2026, 2027, 2028 und 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Für das Schuljahr 2026/2027 ist der erste Schultag in Nordrhein-Westfalen Mittwoch, 2. September 2026. Die Einschulung findet schulabhängig spätestens Donnerstag, 3. September 2026 statt. Für die Schuljahre 2027/2028, 2028/2029 und 2029/2030 zeigen wir die verfügbaren Ferien-, Schulstart- und Einschulungsdaten in der Schuljahresauswahl. Verbindliche Informationen erhältst du bei der zuständigen Grundschule.",
+        text: "Für Nordrhein-Westfalen sind die Sommerferien bis zum Schuljahr 2029/2030 amtlich veröffentlicht. Die Einschulung findet spätestens am zweiten Schultag nach den Sommerferien statt: 2026 spätestens Donnerstag, 3. September 2026, 2027 spätestens Donnerstag, 2. September 2027, 2028 spätestens Donnerstag, 24. August 2028 und 2029 spätestens Donnerstag, 16. August 2029. Der konkrete Termin und Ablauf bleiben schulabhängig.",
       },
     },
     {
@@ -59,7 +59,7 @@ const faqSchema = {
       name: "Wann beginnt die Grundschule in NRW 2026 bis 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen im Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für 2027/2028 ist voraussichtlich Mittwoch, 1. September 2027 relevant. Für spätere Schuljahre zeigt die Schuljahresauswahl die hinterlegten Daten aus der zentralen Terminbasis.",
+        text: "Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen 2026 Mittwoch, 2. September 2026, 2027 Mittwoch, 1. September 2027, 2028 Mittwoch, 23. August 2028 und 2029 Mittwoch, 15. August 2029.",
       },
     },
     {
@@ -135,9 +135,10 @@ const faqSchema = {
         <p class="answer-box">
           Kurzantwort: In NRW gilt der Stichtag 30. September. Für 2026/2027 ist
           der erste Schultag Mittwoch, 2. September 2026; die Einschulung findet
-          schulabhängig spätestens Donnerstag, 3. September 2026 statt. Für 2027
-          bis 2029 kannst du das passende Schuljahr direkt auswählen oder über den
-          Rechner anhand des Geburtsdatums bestimmen.
+          schulabhängig spätestens Donnerstag, 3. September 2026 statt. Auch für
+          2027, 2028 und 2029 sind die Sommerferien und der erste Schultag bereits
+          amtlich hinterlegt; die Einschulung liegt jeweils spätestens am zweiten
+          Schultag nach den Sommerferien.
         </p>
 
         <StateEnrollmentCalculator
@@ -380,24 +381,23 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann ist die Einschulung in NRW 2026, 2027, 2028 und 2029?</h3>
               <p>
-                Für das Schuljahr 2026/2027 ist der erste Schultag in
-                Nordrhein-Westfalen Mittwoch, 2. September 2026. Die Einschulung
-                findet schulabhängig spätestens Donnerstag, 3. September 2026 statt.
-                Für die Schuljahre 2027/2028, 2028/2029 und 2029/2030 zeigen wir
-                die verfügbaren Ferien-, Schulstart- und Einschulungsdaten in der
-                Schuljahresauswahl. Verbindliche Informationen erhältst du bei der
-                zuständigen Grundschule.
+                Für Nordrhein-Westfalen sind die Sommerferien bis zum Schuljahr
+                2029/2030 amtlich veröffentlicht. Die Einschulung findet spätestens
+                am zweiten Schultag nach den Sommerferien statt: 2026 spätestens
+                Donnerstag, 3. September 2026, 2027 spätestens Donnerstag,
+                2. September 2027, 2028 spätestens Donnerstag, 24. August 2028 und
+                2029 spätestens Donnerstag, 16. August 2029. Der konkrete Termin
+                und Ablauf bleiben schulabhängig.
               </p>
             </article>
 
             <article class="faq-item">
               <h3>Wann beginnt die Grundschule in NRW 2026 bis 2029?</h3>
               <p>
-                Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen im
-                Schuljahr 2026/2027 Mittwoch, 2. September 2026. Für 2027/2028 ist
-                voraussichtlich Mittwoch, 1. September 2027 relevant. Für spätere
-                Schuljahre zeigt die Schuljahresauswahl die hinterlegten Daten aus
-                der zentralen Terminbasis.
+                Der erste Schultag nach den Sommerferien ist in Nordrhein-Westfalen
+                2026 Mittwoch, 2. September 2026, 2027 Mittwoch, 1. September
+                2027, 2028 Mittwoch, 23. August 2028 und 2029 Mittwoch,
+                15. August 2029.
               </p>
             </article>
 
@@ -483,7 +483,7 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 2</p>
               <a
                 class="source-link"
-                href="https://www.schulministerium.nrw/themen/schulsystem/schulformen/grundschule/anmeldung-zur-grundschule"
+                href="https://www.schulministerium.nrw/anmeldung-zur-grundschule"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -495,11 +495,11 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 3</p>
               <a
                 class="source-link"
-                href="https://www.schulministerium.nrw/service/ferienordnung-fuer-nordrhein-westfalen-fuer-die-schuljahre-bis-202930"
+                href="https://bass.schule.nrw/Stichwort/Ebene5?Ebene1=B&Ebene2=BE&Ebene3=Bewegliche+Ferientage&Ebene4=Ferienordnung+NRW"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ministerium für Schule und Bildung NRW: Ferienordnung bis 2029/30
+                BASS NRW: Ferienordnung bis 2029/30
               </a>
             </div>
           </div>

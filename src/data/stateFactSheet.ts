@@ -1181,36 +1181,79 @@ export const stateFactSheets = {
           label: "Donnerstag, 2. Juli – Mittwoch, 12. August",
         },
       }),
-      "2027/2028": createProjectedSchoolYearFacts({
+      "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027.niedersachsen,
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.niedersachsen,
-        enrollmentLabel: "voraussichtlich Samstag, 21. August 2027",
+        enrollment: "Samstag, 21. August 2027",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Donnerstag, 19. August 2027",
         note:
-          "Die Sommerferien in Niedersachsen enden am Mittwoch, 18. August 2027. Der erste Schultag ist voraussichtlich Donnerstag, 19. August 2027. Die Einschulung liegt voraussichtlich am Samstag, 21. August 2027; der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
+          "Die Sommerferien in Niedersachsen enden am Mittwoch, 18. August 2027. Der erste Schultag nach den Sommerferien ist Donnerstag, 19. August 2027. Die Einschulung der Erstklässlerinnen und Erstklässler ist offiziell für Samstag, 21. August 2027 genannt.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2027.niedersachsen,
         registration: createRegistrationFacts({
           timingLabel: "etwa 15 Monate vor der Einschulung",
           placeLabel: "zuständige Grundschule; Termin durch Schulträger oder Schule",
           note:
             "In Niedersachsen werden Eltern etwa 15 Monate vor der Einschulung zur Anmeldung in die zuständige Grundschule eingeladen. Den genauen Termin teilt der Schulträger oder die Grundschule mit.",
+          sourceLabel: "Vor der Einschulung",
+          sourceUrl: "https://www.mk.niedersachsen.de/startseite/schule/unsere_schulen/allgemein_bildende_schulen/grundschule/vor_der_einschulung/vor-der-schule-149343.html",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Niedersachsen",
-        summerHolidayPeriods2028.niedersachsen,
-        projectedFirstSchoolDayLabels2028.niedersachsen,
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Niedersachsen",
-        summerHolidayPeriods2029.niedersachsen,
-        projectedFirstSchoolDayLabels2029.niedersachsen,
-      ),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: "Samstag, 2. September 2028",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Donnerstag, 31. August 2028",
+        note:
+          "Die Sommerferien in Niedersachsen enden am Mittwoch, 30. August 2028. Der erste Schultag nach den Sommerferien ist Donnerstag, 31. August 2028. Die Einschulung der Erstklässlerinnen und Erstklässler ist offiziell für Samstag, 2. September 2028 genannt.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2028.niedersachsen,
+        registration: createRegistrationFacts({
+          timingLabel: "etwa 15 Monate vor der Einschulung",
+          placeLabel: "zuständige Grundschule; Termin durch Schulträger oder Schule",
+          note:
+            "In Niedersachsen werden Eltern etwa 15 Monate vor der Einschulung zur Anmeldung in die zuständige Grundschule eingeladen. Den genauen Termin teilt der Schulträger oder die Grundschule mit.",
+          sourceLabel: "Vor der Einschulung",
+          sourceUrl: "https://www.mk.niedersachsen.de/startseite/schule/unsere_schulen/allgemein_bildende_schulen/grundschule/vor_der_einschulung/vor-der-schule-149343.html",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: "Samstag, 1. September 2029",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Donnerstag, 30. August 2029",
+        note:
+          "Die Sommerferien in Niedersachsen enden am Mittwoch, 29. August 2029. Der erste Schultag nach den Sommerferien ist Donnerstag, 30. August 2029. Die Einschulung der Erstklässlerinnen und Erstklässler ist offiziell für Samstag, 1. September 2029 genannt.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2029.niedersachsen,
+        registration: createRegistrationFacts({
+          timingLabel: "etwa 15 Monate vor der Einschulung",
+          placeLabel: "zuständige Grundschule; Termin durch Schulträger oder Schule",
+          note:
+            "In Niedersachsen werden Eltern etwa 15 Monate vor der Einschulung zur Anmeldung in die zuständige Grundschule eingeladen. Den genauen Termin teilt der Schulträger oder die Grundschule mit.",
+          sourceLabel: "Vor der Einschulung",
+          sourceUrl: "https://www.mk.niedersachsen.de/startseite/schule/unsere_schulen/allgemein_bildende_schulen/grundschule/vor_der_einschulung/vor-der-schule-149343.html",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Niedersächsische Ferienordnung 2024/2025 bis 2029/2030",
+        url: "https://voris.wolterskluwer-online.de/browse/document/64f127ad-df93-37fc-bc33-1607363a4202",
+        type: "ferien",
+      },
+      {
+        label: "Niedersächsisches Kultusministerium: Vor der Einschulung",
+        url: "https://www.mk.niedersachsen.de/startseite/schule/unsere_schulen/allgemein_bildende_schulen/grundschule/vor_der_einschulung/vor-der-schule-149343.html",
+        type: "ministerium",
+      },
+    ],
   },
   "nordrhein-westfalen": {
     slug: "nordrhein-westfalen",
@@ -1248,13 +1291,17 @@ export const stateFactSheets = {
           label: "Montag, 20. Juli – Dienstag, 1. September",
         },
       }),
-      "2027/2028": createProjectedSchoolYearFacts({
+      "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027["nordrhein-westfalen"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["nordrhein-westfalen"],
-        enrollmentLabel: "voraussichtlich spätestens Donnerstag, 2. September 2027",
+        enrollment: "spätestens Donnerstag, 2. September 2027",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Mittwoch, 1. September 2027",
         note:
-          "Die Sommerferien in Nordrhein-Westfalen enden am Dienstag, 31. August 2027. Der erste Schultag ist voraussichtlich Mittwoch, 1. September 2027. Die Einschulung findet in der Regel spätestens am zweiten Schultag nach den Sommerferien statt; daraus ergibt sich voraussichtlich spätestens Donnerstag, 2. September 2027. Der konkrete Termin ist schulabhängig.",
+          "Die Sommerferien in Nordrhein-Westfalen enden am Dienstag, 31. August 2027. Der erste Schultag nach den Sommerferien ist Mittwoch, 1. September 2027. Die Einschulung findet in Nordrhein-Westfalen spätestens am zweiten Schultag nach den Sommerferien statt; der konkrete Termin und Ablauf sind schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2027["nordrhein-westfalen"],
         registration: createRegistrationFacts({
           timingLabel: "bis 15. November 2026",
           placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
@@ -1264,42 +1311,64 @@ export const stateFactSheets = {
           sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Nordrhein-Westfalen",
-        summerHolidayPeriods2028["nordrhein-westfalen"],
-        projectedFirstSchoolDayLabels2028["nordrhein-westfalen"],
-        {
-          registration: createRegistrationFacts({
-            timingLabel: "bis 15. November 2027",
-            placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
-            note:
-              "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2028/2029 ergibt sich daraus die Anmeldung bis 15. November 2027.",
-            sourceLabel: "Anmeldung zur Grundschule",
-            sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
-          }),
-        },
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Nordrhein-Westfalen",
-        summerHolidayPeriods2029["nordrhein-westfalen"],
-        projectedFirstSchoolDayLabels2029["nordrhein-westfalen"],
-        {
-          registration: createRegistrationFacts({
-            timingLabel: "bis 15. November 2028",
-            placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
-            note:
-              "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2029/2030 ergibt sich daraus die Anmeldung bis 15. November 2028.",
-            sourceLabel: "Anmeldung zur Grundschule",
-            sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
-          }),
-        },
-      ),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: "spätestens Donnerstag, 24. August 2028",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Mittwoch, 23. August 2028",
+        note:
+          "Die Sommerferien in Nordrhein-Westfalen enden am Dienstag, 22. August 2028. Der erste Schultag nach den Sommerferien ist Mittwoch, 23. August 2028. Die Einschulung findet in Nordrhein-Westfalen spätestens am zweiten Schultag nach den Sommerferien statt; der konkrete Termin und Ablauf sind schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2028["nordrhein-westfalen"],
+        registration: createRegistrationFacts({
+          timingLabel: "bis 15. November 2027",
+          placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
+          note:
+            "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2028/2029 ergibt sich daraus die Anmeldung bis 15. November 2027.",
+          sourceLabel: "Anmeldung zur Grundschule",
+          sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: "spätestens Donnerstag, 16. August 2029",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Mittwoch, 15. August 2029",
+        note:
+          "Die Sommerferien in Nordrhein-Westfalen enden am Dienstag, 14. August 2029. Der erste Schultag nach den Sommerferien ist Mittwoch, 15. August 2029. Die Einschulung findet in Nordrhein-Westfalen spätestens am zweiten Schultag nach den Sommerferien statt; der konkrete Termin und Ablauf sind schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-03",
+        summerHolidays: summerHolidayPeriods2029["nordrhein-westfalen"],
+        registration: createRegistrationFacts({
+          timingLabel: "bis 15. November 2028",
+          placeLabel: "Grundschule; genaue Hinweise durch Kommune oder Schule",
+          note:
+            "In Nordrhein-Westfalen müssen Kinder, die im folgenden Jahr schulpflichtig werden, bis zum 15. November angemeldet sein. Für das Schuljahr 2029/2030 ergibt sich daraus die Anmeldung bis 15. November 2028.",
+          sourceLabel: "Anmeldung zur Grundschule",
+          sourceUrl: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Ministerium für Schule und Bildung NRW: Wann wird mein Kind schulpflichtig?",
+        url: "https://www.schulministerium.nrw/wann-wird-mein-kind-schulpflichtig",
+        type: "ministerium",
+      },
+      {
+        label: "BASS NRW: Ferienordnung für die Schuljahre 2026/2027 bis 2029/2030",
+        url: "https://bass.schule.nrw/Stichwort/Ebene5?Ebene1=B&Ebene2=BE&Ebene3=Bewegliche+Ferientage&Ebene4=Ferienordnung+NRW",
+        type: "ferien",
+      },
+      {
+        label: "Ministerium für Schule und Bildung NRW: Anmeldung zur Grundschule",
+        url: "https://www.schulministerium.nrw/anmeldung-zur-grundschule",
+        type: "ministerium",
+      },
+    ],
   },
   "rheinland-pfalz": {
     slug: "rheinland-pfalz",

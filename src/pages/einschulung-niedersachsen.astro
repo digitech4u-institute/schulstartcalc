@@ -5,13 +5,13 @@ import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
-  "Einschulung Niedersachsen 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Niedersachsen: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Niedersachsen 2026: Einschulung voraussichtlich 15. August, erster Schultag 13. August. Stichtag 30. September. Jetzt kostenlos berechnen.";
+  "Einschulung in Niedersachsen 2026, 2027, 2028 und 2029: Rechner, Stichtag 30. September, Flexibilisierung, Einschulungstermine und Anmeldung.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-niedersachsen/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-03";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -47,18 +47,26 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Wann ist die Einschulung in Niedersachsen 2026?",
+      name: "Wann ist die Einschulung in Niedersachsen 2026, 2027, 2028 und 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Niedersachsen enden 2026 am Mittwoch, 12. August 2026. Der erste reguläre Schultag ist Donnerstag, 13. August 2026. Die Einschulung findet in der Regel am Sonnabend nach dem ersten Schultag statt – für 2026 also voraussichtlich Samstag, 15. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Die Einschulung der Erstklässlerinnen und Erstklässler ist in Niedersachsen offiziell genannt: 2026 am Samstag, 15. August 2026, 2027 am Samstag, 21. August 2027, 2028 am Samstag, 2. September 2028 und 2029 am Samstag, 1. September 2029. Den konkreten Ablauf legt die zuständige Grundschule fest.",
       },
     },
     {
       "@type": "Question",
-      name: "Wann beginnt die Grundschule in Niedersachsen 2026?",
+      name: "Wann beginnt die Grundschule in Niedersachsen 2026 bis 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Niedersachsen Donnerstag, 13. August 2026. Die Einschulung ist voraussichtlich für Samstag, 15. August 2026 vorgesehen. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Niedersachsen Donnerstag, 13. August 2026. Für 2027, 2028 und 2029 zeigt die Schuljahresauswahl die hinterlegten Termine aus der zentralen Datenbasis, darunter den ersten Schultag nach den Sommerferien und den offiziell genannten Einschulungstermin.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Welches Schuljahr gilt für mein Kind in Niedersachsen?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Das hängt vom Geburtsdatum ab. In Niedersachsen gilt der Stichtag 30. September. Der Rechner ordnet das Geburtsdatum dem voraussichtlichen Schuljahr zu und berücksichtigt die besondere Flexibilisierung für Kinder, die zwischen dem 1. Juli und dem 30. September sechs Jahre alt werden.",
       },
     },
     {
@@ -124,18 +132,20 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in Niedersachsen in die Schule?</h2>
 
         <p class="lead">
-          Der Einschulungsrechner
-          zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
-          Niedersachsen gilt der Stichtag 30. September. Für das Schuljahr 2026/2027
-          ist die Einschulung voraussichtlich für Samstag, 15. August 2026 vorgesehen –
-          der erste Schultag ist Donnerstag, 13. August 2026.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Niedersachsen gilt der Stichtag
+          30. September. Zusätzlich gibt es die besondere Flexibilisierung für
+          Kinder, die zwischen dem 1. Juli und dem 30. September sechs Jahre alt
+          werden. Auf dieser Seite findest du die Einschulungstermine,
+          Sommerferien, ersten Schultage und Hinweise zur Anmeldung für 2026, 2027,
+          2028 und 2029.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Niedersachsen 2026 ist voraussichtlich für
-          Samstag, 15. August 2026 vorgesehen. Der erste reguläre Schultag ist
-          Donnerstag, 13. August 2026. Schulpflichtig werden Kinder, die bis zum
-          30. September 2026 sechs Jahre alt werden.
+          Kurzantwort: Die Einschulung in Niedersachsen ist für die Schuljahre bis
+          2029/2030 offiziell terminiert: 2026 am 15. August, 2027 am 21. August,
+          2028 am 2. September und 2029 am 1. September. Welches Schuljahr für dein
+          Kind gilt, berechnet der Rechner anhand des Geburtsdatums.
         </p>
 
         <StateEnrollmentCalculator
@@ -149,12 +159,12 @@ const faqSchema = {
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Niedersachsen">
           <div class="fact-card fact-card-highlight">
-            <span>Einschulung 2026</span>
+            <span>Aktuelle Einschulung 2026</span>
             <strong>Samstag,<br />15. August</strong>
           </div>
 
           <div class="fact-card fact-card-highlight">
-            <span>Erster Schultag 2026</span>
+            <span>Aktueller Schulstart 2026</span>
             <strong>Donnerstag,<br />13. August</strong>
           </div>
 
@@ -220,11 +230,11 @@ const faqSchema = {
           </p>
 
           <p>
-            Wird ein Kind dagegen am 1. Oktober 2020 oder später geboren, fällt es
-            nicht mehr unter den regulären Stichtag für das Schuljahr 2026/2027. Eine
-            frühere Einschulung kann auf Antrag der Erziehungsberechtigten geprüft
-            werden, wenn der Entwicklungsstand eine erfolgreiche Mitarbeit im ersten
-            Schuljahrgang erwarten lässt.
+            Wird ein Kind dagegen am 1. Oktober oder später geboren, fällt es
+            nicht mehr unter den regulären Stichtag des jeweiligen
+            Einschulungsjahres. Eine frühere Einschulung kann auf Antrag der
+            Erziehungsberechtigten geprüft werden, wenn der Entwicklungsstand eine
+            erfolgreiche Mitarbeit im ersten Schuljahrgang erwarten lässt.
           </p>
         </section>
 
@@ -239,11 +249,11 @@ const faqSchema = {
           </p>
 
           <p>
-            Praktisch bedeutet das: Für die Einschulung 2026 sind Kinder regulär
-            schulpflichtig, die bis zum 30. September 2026 sechs Jahre alt werden.
-            Kinder mit Geburtstag ab dem 1. Oktober gehören grundsätzlich zum
-            nächsten Einschulungsjahrgang, sofern keine vorzeitige Einschulung
-            beantragt und bewilligt wird.
+            Praktisch bedeutet das: Für jede Einschulung von 2026 bis 2029 sind
+            Kinder regulär schulpflichtig, die bis zum 30. September des jeweiligen
+            Jahres sechs Jahre alt werden. Kinder mit Geburtstag ab dem 1. Oktober
+            gehören grundsätzlich zum nächsten Einschulungsjahrgang, sofern keine
+            vorzeitige Einschulung beantragt und bewilligt wird.
           </p>
         </section>
 
@@ -340,17 +350,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Niedersachsen: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2026 bis 2029 in Niedersachsen berechnen</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Niedersachsen nutzen. Gib einfach das Geburtsdatum des Kindes ein. Der
-            Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner für die kommenden
+            Einschulungsjahrgänge in Niedersachsen nutzen. Gib einfach das
+            Geburtsdatum des Kindes ein. Der Rechner zeigt dir das voraussichtliche
+            Schuljahr und verbindet das Ergebnis mit den passenden Terminen aus der
+            zentralen Übersicht.
           </p>
 
           <a class="section-cta-button" href="#niedersachsenCalculatorForm">
-            Einschulung 2027 für Niedersachsen berechnen
+            Einschulung in Niedersachsen berechnen
           </a>
         </section>
 
@@ -387,24 +398,35 @@ const faqSchema = {
             </article>
 
             <article class="faq-item">
-              <h3>Wann ist die Einschulung in Niedersachsen 2026?</h3>
+              <h3>Wann ist die Einschulung in Niedersachsen 2026, 2027, 2028 und 2029?</h3>
               <p>
-                Die Sommerferien in Niedersachsen enden 2026 am Mittwoch,
-                12. August 2026. Der erste reguläre Schultag ist Donnerstag,
-                13. August 2026. Die Einschulung findet in der Regel am Sonnabend
-                nach dem ersten Schultag statt – für 2026 also voraussichtlich
-                Samstag, 15. August 2026. Den konkreten Ablauf legt die zuständige
-                Grundschule fest.
+                Die Einschulung der Erstklässlerinnen und Erstklässler ist in
+                Niedersachsen offiziell genannt: 2026 am Samstag, 15. August 2026,
+                2027 am Samstag, 21. August 2027, 2028 am Samstag, 2. September
+                2028 und 2029 am Samstag, 1. September 2029. Den konkreten Ablauf
+                legt die zuständige Grundschule fest.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3>Wann beginnt die Grundschule in Niedersachsen 2026?</h3>
+              <h3>Wann beginnt die Grundschule in Niedersachsen 2026 bis 2029?</h3>
               <p>
                 Der erste reguläre Schultag im Schuljahr 2026/2027 ist in
-                Niedersachsen Donnerstag, 13. August 2026. Die Einschulung ist
-                voraussichtlich für Samstag, 15. August 2026 vorgesehen. Den
-                konkreten Ablauf legt die zuständige Grundschule fest.
+                Niedersachsen Donnerstag, 13. August 2026. Für 2027, 2028 und
+                2029 zeigt die Schuljahresauswahl die hinterlegten Termine aus der
+                zentralen Datenbasis, darunter den ersten Schultag nach den
+                Sommerferien und den offiziell genannten Einschulungstermin.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Welches Schuljahr gilt für mein Kind in Niedersachsen?</h3>
+              <p>
+                Das hängt vom Geburtsdatum ab. In Niedersachsen gilt der Stichtag
+                30. September. Der Rechner ordnet das Geburtsdatum dem
+                voraussichtlichen Schuljahr zu und berücksichtigt die besondere
+                Flexibilisierung für Kinder, die zwischen dem 1. Juli und dem
+                30. September sechs Jahre alt werden.
               </p>
             </article>
 
@@ -488,11 +510,11 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 2</p>
               <a
                 class="source-link"
-                href="https://www.mk.niedersachsen.de/startseite/leichte_sprache/ferien/ferien-223892.html"
+                href="https://voris.wolterskluwer-online.de/browse/document/64f127ad-df93-37fc-bc33-1607363a4202"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Niedersächsisches Kultusministerium: Ferien 2026
+                NI-VORIS: Ferienordnung 2024/2025 bis 2029/2030
               </a>
             </div>
 
