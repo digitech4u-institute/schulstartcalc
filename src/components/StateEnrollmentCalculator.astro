@@ -1,7 +1,6 @@
 
 ---
 import { enrollmentRules } from "../data/enrollmentRules";
-import { enrollmentDatesBySchoolYear } from "../data/enrollmentDatesBySchoolYear";
 import { getStateFactSheet } from "../data/stateFactSheet";
 interface Props {
   stateName: string;
@@ -23,9 +22,7 @@ const {
 
 const normalizedSlug = stateSlug.toLowerCase();
 const currentSchoolYear = "2026/2027";
-const currentEnrollmentDates = enrollmentDatesBySchoolYear[currentSchoolYear];
 const currentStateRule = enrollmentRules[normalizedSlug];
-const currentStateDates = currentEnrollmentDates?.[normalizedSlug];
 const currentFactSheet = getStateFactSheet(normalizedSlug as any);
 const calculatorFactSheetSchoolYears = currentFactSheet.schoolYears;
 const calculatorStateRule = currentStateRule
@@ -39,18 +36,16 @@ const calculatorStateRule = currentStateRule
     }
   : null;
 const calculatorEnrollmentDatesBySchoolYear = Object.fromEntries(
-  Object.entries(enrollmentDatesBySchoolYear).map(([schoolYear, datesByState]) => [
+  Object.entries(calculatorFactSheetSchoolYears).map(([schoolYear, facts]) => [
     schoolYear,
-    datesByState?.[normalizedSlug]
-      ? {
-          enrollment: datesByState[normalizedSlug].enrollment,
-          enrollmentQualifier: datesByState[normalizedSlug].enrollmentQualifier,
-          firstSchoolDay: datesByState[normalizedSlug].firstSchoolDay,
-          note: datesByState[normalizedSlug].note,
-          hasConfirmedDate: datesByState[normalizedSlug].hasConfirmedDate,
-          sourceStatus: datesByState[normalizedSlug].sourceStatus,
-        }
-      : null,
+    {
+      enrollment: facts.enrollment,
+      enrollmentQualifier: facts.enrollmentQualifier,
+      firstSchoolDay: facts.firstSchoolDay,
+      note: facts.note,
+      hasConfirmedDate: facts.hasConfirmedDate,
+      sourceStatus: facts.sourceStatus,
+    },
   ]),
 );
 const formId = `${normalizedSlug}CalculatorForm`;

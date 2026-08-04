@@ -608,50 +608,110 @@ export const stateFactSheets = {
     schoolYears: {
       "2026/2027": createSchoolYearFacts({
         schoolYear: "2026/2027",
-        enrollment: "Samstag, 19. September 2026",
-        enrollmentQualifier: "schulabhängig",
+        enrollment: null,
+        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2026",
+        enrollmentQualifier: null,
         firstSchoolDay: "Montag, 14. September 2026",
         note:
-          "Der genaue Einschulungstermin wird von der jeweiligen Grundschule festgelegt; Samstag, 19. September 2026 dient als Orientierung.",
-        hasConfirmedDate: true,
+          "Der erste reguläre Schultag ist Montag, 14. September 2026. Den konkreten Einschulungstermin und den Ablauf der Einschulungsfeier legt in Baden-Württemberg die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
         sourceStatus: "offiziell bestätigt",
-        lastVerified: "2026-05-17",
+        lastVerified: "2026-08-04",
         summerHolidays: {
           start: "Donnerstag, 30. Juli 2026",
           end: "Samstag, 12. September 2026",
           label: "Donnerstag, 30. Juli – Samstag, 12. September",
         },
-      }),
-      "2027/2028": createProjectedSchoolYearFacts({
-        schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027["baden-wuerttemberg"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["baden-wuerttemberg"],
-        enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
-        note:
-          "Die Sommerferien in Baden-Württemberg enden am Samstag, 11. September 2027. Der erste Schultag ist voraussichtlich Montag, 13. September 2027. Den konkreten Einschulungstermin legt in der Regel die zuständige Grundschule fest.",
         registration: createRegistrationFacts({
-          timingLabel: "Einladung oder Termin durch zuständige Grundschule",
+          timingLabel: "Termin durch zuständige Grundschule",
           placeLabel: "zuständige Grundschule",
           note:
-            "Eltern erhalten in Baden-Württemberg in der Regel eine schriftliche Einladung von der zuständigen Grundschule. Der genaue Anmeldetermin wird häufig zusätzlich örtlich bekanntgegeben.",
+            "In Baden-Württemberg informiert die zuständige Grundschule über Anmeldung, Stichtagsflexibilisierung und konkrete Termine. Kinder nach dem Stichtag können durch Anmeldung schulpflichtig werden, sofern die gesetzlichen Voraussetzungen erfüllt sind.",
+          sourceLabel: "Einschulungsstichtag",
+          sourceUrl: "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Baden-Württemberg",
-        summerHolidayPeriods2028["baden-wuerttemberg"],
-        projectedFirstSchoolDayLabels2028["baden-wuerttemberg"],
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Baden-Württemberg",
-        summerHolidayPeriods2029["baden-wuerttemberg"],
-        projectedFirstSchoolDayLabels2029["baden-wuerttemberg"],
-      ),
+      "2027/2028": createSchoolYearFacts({
+        schoolYear: "2027/2028",
+        enrollment: null,
+        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2027",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 13. September 2027",
+        note:
+          "Die Sommerferien in Baden-Württemberg enden am Samstag, 11. September 2027. Der erste reguläre Schultag ist Montag, 13. September 2027. Den konkreten Einschulungstermin für Erstklässlerinnen und Erstklässler legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2027["baden-wuerttemberg"],
+        registration: createRegistrationFacts({
+          timingLabel: "Termin durch zuständige Grundschule",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "Eltern erhalten in Baden-Württemberg die konkrete Information zur Schulanmeldung von der zuständigen Grundschule. Bei Kindern nach dem Stichtag ist die Anmeldung zugleich der zentrale Schritt zur Stichtagsflexibilisierung.",
+          sourceLabel: "Einschulungsstichtag",
+          sourceUrl: "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag",
+        }),
+      }),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: null,
+        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2028",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 11. September 2028",
+        note:
+          "Die Sommerferien in Baden-Württemberg enden am Samstag, 9. September 2028. Der erste reguläre Schultag ist Montag, 11. September 2028. Der Einschulungstermin wird schulintern organisiert und von der zuständigen Grundschule mitgeteilt.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2028["baden-wuerttemberg"],
+        registration: createRegistrationFacts({
+          timingLabel: "Termin durch zuständige Grundschule",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "Die Schulanmeldung und die Beratung zur Stichtagsflexibilisierung laufen über die zuständige Grundschule. Belastbare schulbezogene Termine werden örtlich mitgeteilt.",
+          sourceLabel: "Einschulungsstichtag",
+          sourceUrl: "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: null,
+        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2029",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 10. September 2029",
+        note:
+          "Die Sommerferien in Baden-Württemberg enden am Samstag, 8. September 2029. Der erste reguläre Schultag ist Montag, 10. September 2029. Den konkreten Einschulungstermin und die Uhrzeit legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2029["baden-wuerttemberg"],
+        registration: createRegistrationFacts({
+          timingLabel: "Termin durch zuständige Grundschule",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "Die Anmeldung erfolgt bei der zuständigen Grundschule. Besonders bei Kindern nach dem Stichtag sollten Eltern frühzeitig klären, ob die Stichtagsflexibilisierung genutzt werden soll.",
+          sourceLabel: "Einschulungsstichtag",
+          sourceUrl: "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Ministerium für Kultus Baden-Württemberg: Einschulungsstichtag",
+        url: "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag",
+        type: "ministerium",
+      },
+      {
+        label: "Ministerium für Kultus Baden-Württemberg: Ferientermine",
+        url: "https://km.baden-wuerttemberg.de/de/service/ferien",
+        type: "ferien",
+      },
+      {
+        label: "Ministerium für Kultus Baden-Württemberg: Schulanfang",
+        url: "https://km.baden-wuerttemberg.de/de/schule/grundschule/schulanfang",
+        type: "ministerium",
+      },
+    ],
   },
   bayern: {
     slug: "bayern",
@@ -1722,46 +1782,97 @@ export const stateFactSheets = {
         enrollment: "Samstag, 15. August 2026",
         enrollmentQualifier: null,
         firstSchoolDay: "Montag, 17. August 2026",
-        note: "Den konkreten Ablauf der Einschulung legt die zuständige Grundschule fest.",
+        note:
+          "Das Ministerium für Bildung Sachsen-Anhalt nennt den 15. August 2026 als Tag der Einschulung und den 17. August 2026 als Unterrichtsbeginn. Den konkreten Ablauf vor Ort legt die zuständige Grundschule fest.",
         hasConfirmedDate: true,
         sourceStatus: "offiziell bestätigt",
-        lastVerified: "2026-05-17",
+        lastVerified: "2026-08-04",
         summerHolidays: {
           start: "Samstag, 4. Juli 2026",
           end: "Freitag, 14. August 2026",
           label: "Samstag, 4. Juli – Freitag, 14. August",
         },
+        registration: createRegistrationFacts({
+          timingLabel: "bis 1. März des Vorjahres",
+          placeLabel: "zuständige Grundschule; ggf. Serviceportal Schule Sachsen-Anhalt",
+          note:
+            "In Sachsen-Anhalt erfolgt die Anmeldung schulpflichtig werdender Kinder grundsätzlich bis zum 1. März des Vorjahres. Das Serviceportal Schule kann genutzt werden, wenn der zuständige Schulträger diesen Weg freigegeben hat.",
+          sourceLabel: "Serviceportal Schule",
+          sourceUrl: "https://sps.bms-lsa.de/",
+        }),
       }),
       "2027/2028": createProjectedSchoolYearFacts({
         schoolYear: "2027/2028",
         summerHolidays: summerHolidayPeriods2027["sachsen-anhalt"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["sachsen-anhalt"],
+        firstSchoolDayLabel: "Montag, 23. August 2027",
         enrollmentLabel: "voraussichtlich Samstag, 21. August 2027",
         note:
-          "Die Sommerferien in Sachsen-Anhalt enden am Freitag, 20. August 2027. Der erste Schultag ist voraussichtlich Montag, 23. August 2027. Da Einschulungsfeiern häufig am Samstag vor dem ersten Schultag stattfinden, ergibt sich voraussichtlich Samstag, 21. August 2027. Der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
+          "Die Sommerferien in Sachsen-Anhalt enden am Freitag, 20. August 2027. Der erste Schultag ist Montag, 23. August 2027. Die Einschulung wird voraussichtlich am Samstag davor stattfinden; der konkrete Einschulungstermin bleibt durch Land oder Schule zu bestätigen.",
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
         registration: createRegistrationFacts({
           timingLabel: "bis 1. März 2026",
           placeLabel: "zuständige Grundschule; ggf. Serviceportal Schule Sachsen-Anhalt",
           note:
             "Für Sachsen-Anhalt muss die Anmeldung zur Einschulung 2027/2028 bis zum 1. März 2026 an der zuständigen Grundschule erfolgen. Das Serviceportal Schule Sachsen-Anhalt kann genutzt werden, wenn der Schulträger es freigegeben hat.",
+          sourceLabel: "Serviceportal Schule",
+          sourceUrl: "https://sps.bms-lsa.de/",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Sachsen-Anhalt",
-        summerHolidayPeriods2028["sachsen-anhalt"],
-        projectedFirstSchoolDayLabels2028["sachsen-anhalt"],
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Sachsen-Anhalt",
-        summerHolidayPeriods2029["sachsen-anhalt"],
-        projectedFirstSchoolDayLabels2029["sachsen-anhalt"],
-      ),
+      "2028/2029": createProjectedSchoolYearFacts({
+        schoolYear: "2028/2029",
+        summerHolidays: summerHolidayPeriods2028["sachsen-anhalt"],
+        firstSchoolDayLabel: "Montag, 4. September 2028",
+        enrollmentLabel: "voraussichtlich Samstag, 2. September 2028",
+        note:
+          "Die Sommerferien in Sachsen-Anhalt enden am Freitag, 1. September 2028. Der erste Schultag ist Montag, 4. September 2028. Der Einschulungstermin wird ergänzt, sobald das Land oder die zuständige Schule ihn bestätigt.",
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        registration: createRegistrationFacts({
+          timingLabel: "bis 1. März 2027",
+          placeLabel: "zuständige Grundschule; ggf. Serviceportal Schule Sachsen-Anhalt",
+          note:
+            "Die gesetzliche Anmeldefrist in Sachsen-Anhalt liegt grundsätzlich beim 1. März des Vorjahres. Für das Schuljahr 2028/2029 ist daher der 1. März 2027 als Orientierung relevant; verbindliche Hinweise gibt die zuständige Grundschule oder der Schulträger.",
+          sourceLabel: "Serviceportal Schule",
+          sourceUrl: "https://sps.bms-lsa.de/",
+        }),
+      }),
+      "2029/2030": createProjectedSchoolYearFacts({
+        schoolYear: "2029/2030",
+        summerHolidays: summerHolidayPeriods2029["sachsen-anhalt"],
+        firstSchoolDayLabel: "Montag, 3. September 2029",
+        enrollmentLabel: "voraussichtlich Samstag, 1. September 2029",
+        note:
+          "Die Sommerferien in Sachsen-Anhalt enden am Freitag, 31. August 2029. Der erste Schultag ist Montag, 3. September 2029. Der konkrete Einschulungstermin bleibt anhand offizieller Schuljahrestermine zu prüfen.",
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        registration: createRegistrationFacts({
+          timingLabel: "bis 1. März 2028",
+          placeLabel: "zuständige Grundschule; ggf. Serviceportal Schule Sachsen-Anhalt",
+          note:
+            "Für das Schuljahr 2029/2030 ist nach der allgemeinen Anmelderegel in Sachsen-Anhalt der 1. März 2028 als Orientierung für die Anmeldung relevant. Ob die Online-Anmeldung im Serviceportal freigeschaltet ist, hängt vom Schulträger ab.",
+          sourceLabel: "Serviceportal Schule",
+          sourceUrl: "https://sps.bms-lsa.de/",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Ministerium für Bildung Sachsen-Anhalt: Einschulung und Anmeldung 2027/2028",
+        url: "https://presse.sachsen-anhalt.de/bildungsministerium/2026/01/23/einschulung-zum-schuljahr-2027-2028-kinder-bis-zum-1-maerz-2026-ueber-das-serviceportal-schule-anmelden",
+        type: "ministerium",
+      },
+      {
+        label: "Kultusministerkonferenz: Ferientermine der Länder",
+        url: "https://www.kmk.org/service/ferien.html",
+        type: "ferien",
+      },
+      {
+        label: "Serviceportal Schule Sachsen-Anhalt",
+        url: "https://sps.bms-lsa.de/",
+        type: "schulportal",
+      },
+    ],
   },
   "schleswig-holstein": {
     slug: "schleswig-holstein",

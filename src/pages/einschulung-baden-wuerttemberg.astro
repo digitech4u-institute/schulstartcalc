@@ -5,13 +5,13 @@ import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
-  "Einschulung Baden-Württemberg 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Baden-Württemberg: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Baden-Württemberg 2026: erster Schultag 14. September, Einschulung schulabhängig. Stichtag 30. Juni. Jetzt kostenlos berechnen.";
+  "Einschulung in Baden-Württemberg: Rechner, Stichtag 30. Juni, Stichtagsflexibilisierung, Schulstart 2026 und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-baden-wuerttemberg/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-04";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +50,15 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Baden-Württemberg 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Baden-Württemberg enden 2026 am Samstag, 12. September 2026. Der erste reguläre Schultag ist Montag, 14. September 2026. Die Einschulung der ersten Klassen wird von der zuständigen Grundschule festgelegt. Den konkreten Termin und Ablauf teilt die Schule mit.",
+        text: "Die Sommerferien in Baden-Württemberg enden 2026 am Samstag, 12. September 2026. Der erste reguläre Schultag ist Montag, 14. September 2026. Die Einschulung der ersten Klassen ist schulabhängig; den konkreten Termin, die Uhrzeit und den Ablauf teilt die zuständige Grundschule mit.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann ist die Einschulung in Baden-Württemberg 2027, 2028 und 2029?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für 2027, 2028 und 2029 sind die Sommerferien in Baden-Württemberg langfristig veröffentlicht. Der erste reguläre Schultag ist 2027 Montag, 13. September, 2028 Montag, 11. September und 2029 Montag, 10. September. Die Einschulung der Erstklässlerinnen und Erstklässler bleibt schulabhängig.",
       },
     },
     {
@@ -82,7 +90,7 @@ const faqSchema = {
       name: "Wie läuft die Schulanmeldung in Baden-Württemberg ab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die zuständige Grundschule informiert die Eltern über Anmeldung, Termine, Unterlagen und den weiteren Ablauf. Bei Fragen zur Stichtagsflexibilisierung, vorzeitigen Einschulung, Zurückstellung oder individuellen Entscheidungen solltest du frühzeitig Kontakt mit der zuständigen Grundschule aufnehmen.",
+        text: "Die zuständige Grundschule informiert Eltern über Anmeldung, Termine, Unterlagen und den weiteren Ablauf. Besonders wichtig ist in Baden-Württemberg die Stichtagsflexibilisierung: Bei Kindern nach dem 30. Juni kann die Schulpflicht durch die Anmeldung an der zuständigen Grundschule ausgelöst werden.",
       },
     },
     {
@@ -124,19 +132,19 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in Baden-Württemberg in die Schule?</h2>
 
         <p class="lead">
-          Der
-          Einschulungsrechner zeigt dir anhand des Geburtsdatums das voraussichtliche
-          Schuljahr. In Baden-Württemberg gilt der Stichtag 30. Juni. Für das
-          Schuljahr 2026/2027 ist der erste reguläre Schultag Montag,
-          14. September 2026 – die Einschulung der ersten Klassen legt die
-          zuständige Grundschule fest.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Baden-Württemberg gilt der Stichtag
+          30. Juni. Besonders wichtig ist die Stichtagsflexibilisierung: Für Kinder
+          nach dem Stichtag kann die Anmeldung an der zuständigen Grundschule selbst
+          der entscheidende Schritt zur Schulpflicht sein.
         </p>
 
         <p class="answer-box">
           Kurzantwort: Der erste reguläre Schultag in Baden-Württemberg 2026 ist
-          Montag, 14. September 2026. Die Einschulung der ersten Klassen wird von der
-          zuständigen Grundschule festgelegt. Schulpflichtig werden Kinder, die bis
-          zum 30. Juni 2026 sechs Jahre alt werden.
+          Montag, 14. September 2026. Die Einschulung der ersten Klassen ist
+          schulabhängig und wird von der zuständigen Grundschule mitgeteilt.
+          Schulpflichtig werden Kinder, die bis zum 30. Juni 2026 sechs Jahre alt
+          werden.
         </p>
 
         <div id="badenWuerttembergCalculatorForm">
@@ -224,6 +232,8 @@ const faqSchema = {
             mehr unter den regulären Stichtag für das Schuljahr 2026/2027. In
             Baden-Württemberg können Eltern die Schulpflicht für Kinder im flexiblen
             Zeitraum durch die Anmeldung an der zuständigen Grundschule auslösen.
+            Genau diese Besonderheit macht Baden-Württemberg bei der Planung anders
+            als viele Bundesländer mit einer klassischen Kann-Kind-Frist.
           </p>
         </section>
 
@@ -292,6 +302,13 @@ const faqSchema = {
             Grundschule aufnehmen.
           </p>
 
+          <p>
+            Einen landesweit einheitlichen Online-Termin wie in manchen anderen
+            Bundesländern gibt es für die Grundschulanmeldung nicht. Entscheidend ist
+            der Schulbezirk beziehungsweise die zuständige Grundschule. Das ist auch
+            für Familien wichtig, die die Stichtagsflexibilisierung nutzen möchten.
+          </p>
+
           <ol class="process-list">
             <li>Informationen der zuständigen Grundschule beachten</li>
             <li>Kind anmelden oder Beratung zur Stichtagsflexibilisierung einholen</li>
@@ -334,17 +351,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Baden-Württemberg: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Baden-Württemberg: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Baden-Württemberg nutzen. Gib einfach das Geburtsdatum deines Kindes
-            ein. Der Rechner zeigt dir sämtliche relevanten Daten für das
-            voraussichtliche Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 und 2029 in Baden-Württemberg nutzen. Die Sommerferien und der
+            erste reguläre Schultag sind für diese Jahre bereits in der zentralen
+            Terminbasis hinterlegt. Der konkrete Einschulungstermin bleibt dagegen
+            schulabhängig.
           </p>
 
           <a class="section-cta-button" href="#badenWuerttembergCalculatorForm">
-            Einschulung 2027 für Baden-Württemberg berechnen
+            Einschulung in Baden-Württemberg berechnen
           </a>
         </section>
 
@@ -385,9 +403,19 @@ const faqSchema = {
               <p>
                 Die Sommerferien in Baden-Württemberg enden 2026 am Samstag,
                 12. September 2026. Der erste reguläre Schultag ist Montag,
-                14. September 2026. Die Einschulung der ersten Klassen wird von der
-                zuständigen Grundschule festgelegt. Den konkreten Termin und Ablauf
-                teilt die Schule mit.
+                14. September 2026. Die Einschulung der ersten Klassen ist
+                schulabhängig. Den konkreten Termin, die Uhrzeit und den Ablauf teilt
+                die zuständige Grundschule mit.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Wann ist die Einschulung in Baden-Württemberg 2027, 2028 und 2029?</h3>
+              <p>
+                Der erste reguläre Schultag ist 2027 Montag, 13. September, 2028
+                Montag, 11. September und 2029 Montag, 10. September. Die
+                Einschulung der Erstklässlerinnen und Erstklässler wird in
+                Baden-Württemberg von der jeweiligen Grundschule organisiert.
               </p>
             </article>
 

@@ -5,13 +5,13 @@ import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
-  "Einschulung Sachsen-Anhalt 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Sachsen-Anhalt: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Sachsen-Anhalt 2026: Einschulung voraussichtlich 15. August, erster Schultag 17. August. Stichtag 30. Juni. Jetzt kostenlos berechnen.";
+  "Einschulung in Sachsen-Anhalt: Rechner, Stichtag 30. Juni, Serviceportal Schule, Anmeldung bis 1. März und Termine 2026 bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-sachsen-anhalt/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-04";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +50,15 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Sachsen-Anhalt 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Für das Schuljahr 2026/2027 enden die Sommerferien in Sachsen-Anhalt am Freitag, 14. August 2026. Die Einschulung ist voraussichtlich für Samstag, 15. August 2026 vorgesehen. Der erste reguläre Schultag ist Montag, 17. August 2026. Einzelne organisatorische Details legt die zuständige Grundschule fest.",
+        text: "Für das Schuljahr 2026/2027 nennt das Ministerium für Bildung Sachsen-Anhalt Samstag, 15. August 2026 als Tag der Einschulung. Der Unterricht beginnt am Montag, 17. August 2026. Einzelne organisatorische Details legt die zuständige Grundschule fest.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann ist die Einschulung in Sachsen-Anhalt 2027, 2028 und 2029?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für 2027, 2028 und 2029 sind die Sommerferien in Sachsen-Anhalt bereits hinterlegt. Daraus ergeben sich als voraussichtliche Einschulungstage Samstag, 21. August 2027, Samstag, 2. September 2028 und Samstag, 1. September 2029. Die endgültigen Termine bleiben anhand offizieller Schuljahrestermine zu prüfen.",
       },
     },
     {
@@ -74,7 +82,7 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Sachsen-Anhalt statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Schulanmeldung erfolgt in Sachsen-Anhalt in der Regel bis zum 1. März des Vorjahres über das Serviceportal Schule Sachsen-Anhalt. Die zuständige Grundschule, der Schulträger oder das Serviceportal informieren über den konkreten Termin und die erforderlichen Unterlagen.",
+        text: "Die Schulanmeldung erfolgt in Sachsen-Anhalt grundsätzlich bis zum 1. März des Vorjahres. Für das Schuljahr 2027/2028 musste die Anmeldung bis zum 1. März 2026 erfolgen. Das Serviceportal Schule Sachsen-Anhalt kann genutzt werden, wenn der jeweilige Schulträger diesen Service freigegeben hat.",
       },
     },
     {
@@ -116,18 +124,19 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in Sachsen-Anhalt in die Schule?</h2>
 
         <p class="lead">
-          Der Einschulungsrechner
-          zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
-          Sachsen-Anhalt gilt der Stichtag 30. Juni. Für das Schuljahr 2026/2027 ist
-          die Einschulung voraussichtlich für Samstag, 15. August 2026 vorgesehen –
-          der erste Schultag ist Montag, 17. August 2026.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Sachsen-Anhalt gilt der Stichtag 30. Juni.
+          Für 2026 ist der Tag der Einschulung offiziell mit Samstag,
+          15. August 2026 hinterlegt. Wichtig für Eltern ist außerdem die
+          Schulanmeldung: Sie erfolgt grundsätzlich bis zum 1. März des Vorjahres,
+          je nach Schulträger auch über das Serviceportal Schule Sachsen-Anhalt.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Sachsen-Anhalt 2026 ist voraussichtlich
-          für Samstag, 15. August 2026 vorgesehen. Der erste Schultag ist Montag,
-          17. August 2026. Schulpflichtig werden Kinder, die bis zum 30. Juni 2026
-          sechs Jahre alt werden.
+          Kurzantwort: Die Einschulung in Sachsen-Anhalt 2026 ist Samstag,
+          15. August 2026. Der erste Schultag ist Montag, 17. August 2026.
+          Schulpflichtig werden Kinder, die bis zum 30. Juni 2026 sechs Jahre alt
+          werden; die Anmeldung erfolgt in der Regel bis zum 1. März des Vorjahres.
         </p>
 
         <div id="sachsenAnhaltCalculatorForm">
@@ -264,6 +273,13 @@ const faqSchema = {
             informieren über den konkreten Termin und die erforderlichen Unterlagen.
           </p>
 
+          <p>
+            Für das Schuljahr 2027/2028 hat das Bildungsministerium die Frist
+            konkret benannt: Die Anmeldung musste bis zum 1. März 2026 erfolgen.
+            Das Serviceportal ermittelt die zuständige Grundschule anhand der Adresse,
+            sofern der jeweilige Schulträger die digitale Anmeldung freigegeben hat.
+          </p>
+
           <ol class="process-list">
             <li>Hinweise von Schule, Schulträger oder Serviceportal prüfen</li>
             <li>Kind fristgerecht bis zum 1. März des Vorjahres anmelden</li>
@@ -311,17 +327,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Sachsen-Anhalt: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Sachsen-Anhalt: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Sachsen-Anhalt nutzen. Gib einfach das Geburtsdatum deines Kindes ein.
-            Der Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 und 2029 in Sachsen-Anhalt nutzen. Die Ferien- und Schultagsdaten
+            sind bereits in der zentralen Datenbasis hinterlegt. Die künftigen
+            Einschulungstage werden als voraussichtliche Einordnung angezeigt, bis
+            das Land die konkreten Schuljahrestermine bestätigt.
           </p>
 
           <a class="section-cta-button" href="#sachsenAnhaltCalculatorForm">
-            Einschulung 2027 für Sachsen-Anhalt berechnen
+            Einschulung in Sachsen-Anhalt berechnen
           </a>
         </section>
 
@@ -363,10 +380,21 @@ const faqSchema = {
               <h3>Wann ist die Einschulung in Sachsen-Anhalt 2026?</h3>
               <p>
                 Für das Schuljahr 2026/2027 enden die Sommerferien in Sachsen-Anhalt
-                am Freitag, 14. August 2026. Die Einschulung ist voraussichtlich für
-                Samstag, 15. August 2026 vorgesehen. Der erste reguläre Schultag ist
-                Montag, 17. August 2026. Einzelne organisatorische Details legt die
+                am Freitag, 14. August 2026. Der Tag der Einschulung ist offiziell
+                Samstag, 15. August 2026. Der erste reguläre Schultag ist Montag,
+                17. August 2026. Einzelne organisatorische Details legt die
                 zuständige Grundschule fest.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Wann ist die Einschulung in Sachsen-Anhalt 2027, 2028 und 2029?</h3>
+              <p>
+                Für 2027 ergibt sich nach aktueller Einordnung Samstag,
+                21. August 2027, für 2028 Samstag, 2. September 2028 und für 2029
+                Samstag, 1. September 2029. Diese künftigen Einschulungstage bleiben
+                zu prüfen, sobald das Land die konkreten Schuljahrestermine
+                veröffentlicht.
               </p>
             </article>
 
@@ -394,11 +422,11 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann findet die Schulanmeldung in Sachsen-Anhalt statt?</h3>
               <p>
-                Die Schulanmeldung erfolgt in Sachsen-Anhalt in der Regel bis zum
-                1. März des Vorjahres über das Serviceportal Schule Sachsen-Anhalt.
-                Die zuständige Grundschule, der Schulträger oder das Serviceportal
-                informieren über den konkreten Termin und die erforderlichen
-                Unterlagen.
+                Die Schulanmeldung erfolgt in Sachsen-Anhalt grundsätzlich bis zum
+                1. März des Vorjahres. Das Serviceportal Schule Sachsen-Anhalt kann
+                genutzt werden, wenn der zuständige Schulträger diesen Service
+                freigegeben hat. Für 2027/2028 war die Anmeldung bis zum
+                1. März 2026 vorgesehen.
               </p>
             </article>
 
@@ -436,11 +464,11 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 1</p>
               <a
                 class="source-link"
-                href="https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Publikationen/schulgesetz.pdf"
+                href="https://presse.sachsen-anhalt.de/bildungsministerium/2026/01/23/einschulung-zum-schuljahr-2027-2028-kinder-bis-zum-1-maerz-2026-ueber-das-serviceportal-schule-anmelden"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ministerium für Bildung Sachsen-Anhalt: Schulgesetz des Landes Sachsen-Anhalt
+                Ministerium für Bildung Sachsen-Anhalt: Einschulung und Anmeldung 2027/2028
               </a>
             </div>
 
@@ -448,11 +476,11 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 2</p>
               <a
                 class="source-link"
-                href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2025_26.pdf"
+                href="https://www.kmk.org/service/ferien.html"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Kultusministerkonferenz: Ferientermine Schuljahr 2025/2026
+                Kultusministerkonferenz: Ferientermine der Länder
               </a>
             </div>
 
@@ -460,11 +488,11 @@ const faqSchema = {
               <p class="source-kicker">Offizielle Quelle 3</p>
               <a
                 class="source-link"
-                href="https://presse.sachsen-anhalt.de/bildungsministerium/2026/01/23/einschulung-zum-schuljahr-2027-2028-kinder-bis-zum-1-maerz-2026-ueber-das-serviceportal-schule-anmelden"
+                href="https://sps.bms-lsa.de/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ministerium für Bildung Sachsen-Anhalt: Schulanmeldung über das Serviceportal Schule
+                Serviceportal Schule Sachsen-Anhalt
               </a>
             </div>
           </div>
