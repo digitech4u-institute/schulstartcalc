@@ -692,37 +692,98 @@ export const stateFactSheets = {
           end: "Montag, 14. September 2026",
           label: "Montag, 3. August – Montag, 14. September",
         },
+        registration: createRegistrationFacts({
+          timingLabel: "März 2026",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "In Bayern findet die Schuleinschreibung für die 1. Klasse jeweils im März statt. Den genauen Termin legt die Schulleitung fest.",
+          sourceLabel: "Schulanmeldungen",
+          sourceUrl: "https://www.km.bayern.de/termine/schulanmeldungen",
+        }),
       }),
-      "2027/2028": createProjectedSchoolYearFacts({
+      "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027.bayern,
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.bayern,
-        enrollmentLabel: "voraussichtlich Mittwoch, 15. September 2027",
+        enrollment: "Mittwoch, 15. September 2027",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Dienstag, 14. September 2027",
         note:
-          "Die Sommerferien in Bayern enden am Montag, 13. September 2027. Der erste Schultag ist voraussichtlich Dienstag, 14. September 2027. Schulanfängerinnen und Schulanfänger starten voraussichtlich am Mittwoch, 15. September 2027; der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
+          "Die Sommerferien in Bayern enden am Montag, 13. September 2027. Der erste Schultag ist Dienstag, 14. September 2027. Schulanfängerinnen und Schulanfänger starten nach aktueller Einordnung am Mittwoch, 15. September 2027; den konkreten Ablauf legt die zuständige Grundschule fest.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2027.bayern,
         registration: createRegistrationFacts({
           timingLabel: "März 2027",
           placeLabel: "zuständige Grundschule",
           note:
             "In Bayern findet die Schuleinschreibung für die 1. Klasse jeweils im März statt. Den genauen Termin legt die Schulleitung fest.",
+          sourceLabel: "Schulanmeldungen",
+          sourceUrl: "https://www.km.bayern.de/termine/schulanmeldungen",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Bayern",
-        summerHolidayPeriods2028.bayern,
-        projectedFirstSchoolDayLabels2028.bayern,
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Bayern",
-        summerHolidayPeriods2029.bayern,
-        projectedFirstSchoolDayLabels2029.bayern,
-      ),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: "Mittwoch, 13. September 2028",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Dienstag, 12. September 2028",
+        note:
+          "Die Sommerferien in Bayern enden am Montag, 11. September 2028. Der erste Schultag ist Dienstag, 12. September 2028. Schulanfängerinnen und Schulanfänger starten nach aktueller Einordnung am Mittwoch, 13. September 2028; den konkreten Ablauf legt die zuständige Grundschule fest.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2028.bayern,
+        registration: createRegistrationFacts({
+          timingLabel: "März 2028",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "In Bayern findet die Schuleinschreibung für die 1. Klasse jeweils im März statt. Für das Schuljahr 2028/2029 ist daher die Schuleinschreibung im März 2028 relevant; den genauen Termin legt die Schulleitung fest.",
+          sourceLabel: "Schulanmeldungen",
+          sourceUrl: "https://www.km.bayern.de/termine/schulanmeldungen",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: "Mittwoch, 12. September 2029",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Dienstag, 11. September 2029",
+        note:
+          "Die Sommerferien in Bayern enden am Montag, 10. September 2029. Der erste Schultag ist Dienstag, 11. September 2029. Schulanfängerinnen und Schulanfänger starten nach aktueller Einordnung am Mittwoch, 12. September 2029; den konkreten Ablauf legt die zuständige Grundschule fest.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2029.bayern,
+        registration: createRegistrationFacts({
+          timingLabel: "März 2029",
+          placeLabel: "zuständige Grundschule",
+          note:
+            "In Bayern findet die Schuleinschreibung für die 1. Klasse jeweils im März statt. Für das Schuljahr 2029/2030 ist daher die Schuleinschreibung im März 2029 relevant; den genauen Termin legt die Schulleitung fest.",
+          sourceLabel: "Schulanmeldungen",
+          sourceUrl: "https://www.km.bayern.de/termine/schulanmeldungen",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Bayerisches Kultusministerium: Einschulung und Schulwegsicherheit",
+        url: "https://www.km.bayern.de/lernen/schularten/grundschule/einschulung-und-schulwegsicherheit",
+        type: "ministerium",
+      },
+      {
+        label: "Bayerisches Kultusministerium: Ferien und Feiertage",
+        url: "https://www.km.bayern.de/termine/ferien-und-feiertage",
+        type: "ferien",
+      },
+      {
+        label: "Bayerisches Kultusministerium: Schulanmeldungen",
+        url: "https://www.km.bayern.de/termine/schulanmeldungen",
+        type: "ministerium",
+      },
+      {
+        label: "BayernPortal: Grundschule, Anmeldung und Schulpflicht",
+        url: "https://www.bayernportal.de/dokumente/leistung/13885875650",
+        type: "ministerium",
+      },
+    ],
   },
   berlin: {
     slug: "berlin",
@@ -833,42 +894,108 @@ export const stateFactSheets = {
           end: "Samstag, 22. August 2026",
           label: "Donnerstag, 9. Juli – Samstag, 22. August",
         },
-      }),
-      "2027/2028": createProjectedSchoolYearFacts({
-        schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027.brandenburg,
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027.brandenburg,
-        enrollmentLabel: "voraussichtlich Samstag, 14. August 2027",
-        note:
-          "Die Sommerferien in Brandenburg enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Da Einschulungsfeiern häufig am Samstag vor dem ersten Schultag stattfinden, ergibt sich voraussichtlich Samstag, 14. August 2027. Der endgültige Termin bleibt anhand offizieller Landes- oder Schulangaben zu prüfen.",
         registration: createRegistrationFacts({
-          timingLabel: "in der Regel ab November 2026",
-          placeLabel: "digital über das Schulportal Brandenburg; persönliche Vorstellung bleibt möglich",
+          timingLabel: "bis 27. Februar 2026",
+          placeLabel: "örtlich zuständige Grundschule",
           note:
-            "In Brandenburg ist die digitale Anmeldung zum Aufnahmeverfahren in die Grundschule in der Regel ab November des Vorjahres möglich. Der genaue Öffnungstermin wird jährlich bekanntgegeben.",
+            "Für das Schuljahr 2026/2027 mussten schulpflichtige Kinder in Brandenburg bis zum 27. Februar 2026 an der zuständigen Grundschule angemeldet werden.",
+          sourceLabel: "Anmeldung an Schulen",
+          sourceUrl: "https://mbjs.brandenburg.de/bildung/weitere-themen/anmeldung-an-schulen.html",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Brandenburg",
-        summerHolidayPeriods2028.brandenburg,
-        projectedFirstSchoolDayLabels2028.brandenburg,
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Brandenburg",
-        summerHolidayPeriods2029.brandenburg,
-        projectedFirstSchoolDayLabels2029.brandenburg,
-      ),
+      "2027/2028": createSchoolYearFacts({
+        schoolYear: "2027/2028",
+        enrollment: "Samstag, 14. August 2027",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 16. August 2027",
+        note:
+          "Die Sommerferien in Brandenburg enden am Samstag, 14. August 2027. Der erste Schultag ist Montag, 16. August 2027. Einschulungsveranstaltungen werden in Brandenburg in der Regel am Samstag vor dem ersten Schultag durchgeführt; daraus ergibt sich Samstag, 14. August 2027. Der konkrete Ablauf bleibt schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2027.brandenburg,
+        registration: createRegistrationFacts({
+          timingLabel: "1. Oktober 2026 bis 26. Februar 2027",
+          placeLabel: "örtlich zuständige Grundschule; digitale Anmeldung im Schulportal möglich",
+          note:
+            "Der MBJS-Schuljahreskalender nennt für die Anmeldung an den Grundschulen zum Schuljahr 2027/2028 den Zeitraum 1. Oktober 2026 bis 26. Februar 2027. Zusätzlich bleibt die persönliche Vorstellung des Kindes in der Schule erforderlich.",
+          sourceLabel: "Anmeldung an Schulen",
+          sourceUrl: "https://mbjs.brandenburg.de/bildung/weitere-themen/anmeldung-an-schulen.html",
+        }),
+      }),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: "Samstag, 12. August 2028",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 14. August 2028",
+        note:
+          "Die Sommerferien in Brandenburg enden am Samstag, 12. August 2028. Der erste Schultag ist Montag, 14. August 2028. Einschulungsveranstaltungen werden in Brandenburg in der Regel am Samstag vor dem ersten Schultag durchgeführt; daraus ergibt sich Samstag, 12. August 2028. Der konkrete Ablauf bleibt schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2028.brandenburg,
+        registration: createRegistrationFacts({
+          timingLabel: "in der Regel ab November 2027; regionale Fristen beachten",
+          placeLabel: "örtlich zuständige Grundschule; digitale Anmeldung im Schulportal möglich",
+          note:
+            "In Brandenburg wird der Anmeldezeitraum regional vom Schulträger bekannt gemacht. Die digitale Anmeldung ist in der Regel ab November des Vorjahres möglich; die persönliche Vorstellung des Kindes in der Schule bleibt erforderlich.",
+          sourceLabel: "Vor der Einschulung",
+          sourceUrl: "https://mbjs.brandenburg.de/bildung/allgemeinbildende-schulen/grundschule/vor-der-einschulung.html",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: "Samstag, 11. August 2029",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 13. August 2029",
+        note:
+          "Die Sommerferien in Brandenburg enden am Samstag, 11. August 2029. Der erste Schultag ist Montag, 13. August 2029. Einschulungsveranstaltungen werden in Brandenburg in der Regel am Samstag vor dem ersten Schultag durchgeführt; daraus ergibt sich Samstag, 11. August 2029. Der konkrete Ablauf bleibt schulabhängig.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-04",
+        summerHolidays: summerHolidayPeriods2029.brandenburg,
+        registration: createRegistrationFacts({
+          timingLabel: "in der Regel ab November 2028; regionale Fristen beachten",
+          placeLabel: "örtlich zuständige Grundschule; digitale Anmeldung im Schulportal möglich",
+          note:
+            "In Brandenburg wird der Anmeldezeitraum regional vom Schulträger bekannt gemacht. Die digitale Anmeldung ist in der Regel ab November des Vorjahres möglich; die persönliche Vorstellung des Kindes in der Schule bleibt erforderlich.",
+          sourceLabel: "Vor der Einschulung",
+          sourceUrl: "https://mbjs.brandenburg.de/bildung/allgemeinbildende-schulen/grundschule/vor-der-einschulung.html",
+        }),
+      }),
     },
     specialNote: {
       title: "Hinweis zur geplanten Stichtagsänderung",
       text:
         "Stand August 2026 plant Brandenburg eine Verlegung des Stichtags auf den 30. Juni. Bis zur gesetzlichen Umsetzung gilt weiterhin der 30. September.",
     },
-    sources: [],
+    sources: [
+      {
+        label: "MBJS Brandenburg: Anmeldung an Schulen",
+        url: "https://mbjs.brandenburg.de/bildung/weitere-themen/anmeldung-an-schulen.html",
+        type: "ministerium",
+      },
+      {
+        label: "MBJS Brandenburg: Vor der Einschulung",
+        url: "https://mbjs.brandenburg.de/bildung/allgemeinbildende-schulen/grundschule/vor-der-einschulung.html",
+        type: "ministerium",
+      },
+      {
+        label: "MBJS Brandenburg Fachportal: Schuljahreskalender",
+        url: "https://mbjs-fachportal.brandenburg.de/bildung/infos-fuer-schulen/schuljahreskalender.html",
+        type: "ministerium",
+      },
+      {
+        label: "Schulportal Brandenburg: Aufnahmeverfahren an Grundschulen",
+        url: "https://schulportal.brandenburg.de/formulare-und-antraege/ue-1-verfahren",
+        type: "ministerium",
+      },
+      {
+        label: "Koalitionsvertrag Brandenburg 2024-2029",
+        url: "https://www.brandenburg.de/media/bb1.a.3780.de/191024_Koalitionsvertrag_Endfassung.pdf",
+        type: "ministerium",
+      },
+    ],
   },
   bremen: {
     slug: "bremen",

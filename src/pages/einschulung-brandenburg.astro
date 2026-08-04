@@ -5,13 +5,13 @@ import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
 
 const pageTitle =
-  "Einschulung Brandenburg 2026 & 2027: 22. August, Stichtag & Rechner";
+  "Einschulung Brandenburg: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Brandenburg 2026: Feier am 22. August, erster Schultag am 24. August. Stichtag 30. September. Jetzt kostenlos berechnen.";
+  "Einschulung in Brandenburg 2026, 2027, 2028 und 2029: Rechner, Stichtag 30. September, Ü1-Anmeldung, Kann-Kind-Regel und Termine.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-brandenburg/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-04";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -47,10 +47,18 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Wann ist die Einschulung in Brandenburg 2026?",
+      name: "Wann ist die Einschulung in Brandenburg 2026, 2027, 2028 und 2029?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste Schultag im Schuljahr 2026/2027 ist in Brandenburg Montag, 24. August 2026. Die Einschulungsfeiern werden in der Regel am Samstag vor dem ersten Schultag durchgeführt, also voraussichtlich am Samstag, 22. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "In Brandenburg finden Einschulungsveranstaltungen in der Regel am Samstag vor dem ersten Schultag statt. Für 2026 ist das Samstag, 22. August 2026. Für 2027 ergibt sich Samstag, 14. August 2027, für 2028 Samstag, 12. August 2028 und für 2029 Samstag, 11. August 2029. Der konkrete Ablauf wird von der zuständigen Grundschule mitgeteilt.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann beginnt die Grundschule in Brandenburg 2026 bis 2029?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Der erste Schultag nach den Sommerferien ist in Brandenburg 2026 Montag, 24. August 2026, 2027 Montag, 16. August 2027, 2028 Montag, 14. August 2028 und 2029 Montag, 13. August 2029.",
       },
     },
     {
@@ -74,7 +82,7 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Brandenburg statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Anmeldung erfolgt in Brandenburg bei der zuständigen Grundschule. Für das Schuljahr 2026/2027 musste die Anmeldung nach Angaben des MBJS bis zum 27. Februar 2026 erfolgen. Die Frist für das Schuljahr 2027/2028 wird vom MBJS rechtzeitig bekanntgegeben.",
+        text: "Die Anmeldung erfolgt in Brandenburg im Ü1-Verfahren bei der örtlich zuständigen Grundschule. Für 2027/2028 nennt der MBJS-Schuljahreskalender den Zeitraum 1. Oktober 2026 bis 26. Februar 2027. Trotz digitaler Anmeldung muss das Kind persönlich in der Schule vorgestellt werden.",
       },
     },
     {
@@ -98,7 +106,7 @@ const faqSchema = {
       name: "Wie läuft die Einschulungsfeier in Brandenburg 2026 ab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Einschulungsfeier in Brandenburg 2026 ist voraussichtlich am Samstag, 22. August 2026. Meist begrüßen Schulleitung und Lehrkräfte die neuen Erstklässlerinnen und Erstklässler. Anschließend gehen die Kinder häufig für eine kurze erste Unterrichtseinheit in den Klassenraum. Den genauen Ablauf legt die jeweilige Schule fest.",
+        text: "Die Einschulungsfeier in Brandenburg 2026 ist in der Regel am Samstag, 22. August 2026. Meist begrüßen Schulleitung und Lehrkräfte die neuen Erstklässlerinnen und Erstklässler. Anschließend gehen die Kinder häufig für eine kurze erste Unterrichtseinheit in den Klassenraum. Den genauen Ablauf legt die jeweilige Schule fest.",
       },
     },
     {
@@ -140,18 +148,20 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in Brandenburg in die Schule?</h2>
 
         <p class="lead">
-          Gib das Geburtsdatum ein
-          und berechne das voraussichtliche Schuljahr. In Brandenburg gilt derzeit
-          der Stichtag 30. September. Für das Schuljahr 2026/2027 ist die
-          Einschulungsfeier voraussichtlich für Samstag, 22. August 2026 vorgesehen –
-          der erste Schultag ist Montag, 24. August 2026.
+          Gib das Geburtsdatum ein und berechne das voraussichtliche Schuljahr.
+          In Brandenburg gilt derzeit der Stichtag 30. September. Wichtig sind
+          außerdem das Ü1-Aufnahmeverfahren, die persönliche Vorstellung des Kindes
+          in der Grundschule und die besondere Kann-Kind-Regel für Kinder mit
+          Geburtstag zwischen dem 1. Oktober und dem 31. Dezember.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung für das Schuljahr 2026/2027 in Brandenburg
-          ist voraussichtlich für Samstag, 22. August 2026 vorgesehen. Der erste
-          Schultag ist Montag, 24. August 2026. Schulpflichtig werden Kinder, die
-          bis zum 30. September 2026 sechs Jahre alt werden.
+          Kurzantwort: In Brandenburg finden Einschulungsveranstaltungen in der
+          Regel am Samstag vor dem ersten Schultag statt. Für 2026 ist das
+          Samstag, 22. August 2026; für 2027, 2028 und 2029 zeigt die
+          Schuljahresauswahl die bestätigten Rahmendaten. Schulpflichtig werden
+          Kinder, die bis zum 30. September des jeweiligen Jahres sechs Jahre alt
+          werden.
         </p>
 
         <div id="brandenburgCalculatorForm">
@@ -167,12 +177,12 @@ const faqSchema = {
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Brandenburg">
           <div class="fact-card fact-card-highlight">
-            <span>Einschulung 2026</span>
+            <span>Aktuelle Einschulung 2026</span>
             <strong>Samstag,<br />22. August</strong>
           </div>
 
           <div class="fact-card fact-card-highlight">
-            <span>Erster Schultag 2026</span>
+            <span>Aktueller Schulstart 2026</span>
             <strong>Montag,<br />24. August</strong>
           </div>
 
@@ -272,6 +282,13 @@ const faqSchema = {
             sollte direkt bei der Wohnortgemeinde oder der nächstgelegenen
             Grundschule nachfragen.
           </p>
+
+          <p>
+            Für spätere Schuljahre ist zusätzlich wichtig: Brandenburg plant eine
+            Verlegung des Stichtags auf den 30. Juni. Stand August 2026 ist diese
+            Änderung noch nicht gesetzlich umgesetzt. Der Rechner arbeitet deshalb
+            weiterhin mit der aktuell geltenden Regelung zum 30. September.
+          </p>
         </section>
 
         <section>
@@ -314,10 +331,18 @@ const faqSchema = {
           <h2>Schulanmeldung Brandenburg: Ablauf und Fristen</h2>
 
           <p>
-            Die Anmeldung erfolgt bei der zuständigen Grundschule. Für das Schuljahr
-            2026/2027 musste die Anmeldung nach Angaben des MBJS bis zum 27. Februar
-            2026 erfolgen. Die Frist für das Schuljahr 2027/2028 wird vom MBJS
-            rechtzeitig bekanntgegeben.
+            Die Anmeldung erfolgt bei der örtlich zuständigen Grundschule im
+            sogenannten Ü1-Verfahren. Für das Schuljahr 2027/2028 ist die digitale
+            Anmeldung im Schulportal Brandenburg ab 1. November 2026 möglich.
+            Zusätzlich gilt der regional öffentlich bekannt gemachte
+            Anmeldezeitraum des Schulträgers.
+          </p>
+
+          <p>
+            Wichtig: Auch bei digitaler Anmeldung muss das Kind persönlich in der
+            Schule vorgestellt werden. Wenn Eltern ihr Kind an einer Ersatzschule
+            anmelden möchten, entbindet das nicht von der Pflicht zur Anmeldung am
+            Schulaufnahmeverfahren der örtlich zuständigen Schule.
           </p>
 
           <p>
@@ -419,13 +444,15 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Brandenburg: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2026 bis 2029 in Brandenburg berechnen</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Brandenburg nutzen. Gib einfach das Geburtsdatum deines Kindes ein.
-            Der Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr nach der aktuell geltenden Regelung.
+            Ja. Du kannst den Einschulungsrechner für die kommenden
+            Einschulungsjahrgänge in Brandenburg nutzen. Gib einfach das
+            Geburtsdatum deines Kindes ein. Der Rechner zeigt dir das
+            voraussichtliche Schuljahr nach der aktuell geltenden Regelung und
+            verbindet das Ergebnis mit den passenden Terminen aus der zentralen
+            Übersicht.
           </p>
 
           <p>
@@ -438,7 +465,7 @@ const faqSchema = {
           </p>
 
           <a class="section-cta-button" href="#brandenburgCalculatorForm">
-            Einschulung 2027 für Brandenburg berechnen
+            Einschulung in Brandenburg berechnen
           </a>
         </section>
 
@@ -487,13 +514,23 @@ const faqSchema = {
             </article>
 
             <article class="faq-item">
-              <h3>Wann ist die Einschulung in Brandenburg 2026?</h3>
+              <h3>Wann ist die Einschulung in Brandenburg 2026, 2027, 2028 und 2029?</h3>
               <p>
-                Der erste Schultag im Schuljahr 2026/2027 ist in Brandenburg
-                Montag, 24. August 2026. Die Einschulungsfeiern werden in der Regel
-                am Samstag vor dem ersten Schultag durchgeführt, also voraussichtlich
-                am Samstag, 22. August 2026. Den konkreten Ablauf legt die zuständige
-                Grundschule fest.
+                In Brandenburg finden Einschulungsveranstaltungen in der Regel am
+                Samstag vor dem ersten Schultag statt. Für 2026 ist das Samstag,
+                22. August 2026. Für 2027 ergibt sich Samstag, 14. August 2027,
+                für 2028 Samstag, 12. August 2028 und für 2029 Samstag,
+                11. August 2029. Der
+                konkrete Ablauf wird von der zuständigen Grundschule mitgeteilt.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Wann beginnt die Grundschule in Brandenburg 2026 bis 2029?</h3>
+              <p>
+                Der erste Schultag nach den Sommerferien ist in Brandenburg 2026
+                Montag, 24. August 2026, 2027 Montag, 16. August 2027, 2028
+                Montag, 14. August 2028 und 2029 Montag, 13. August 2029.
               </p>
             </article>
 
@@ -523,10 +560,11 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann findet die Schulanmeldung in Brandenburg statt?</h3>
               <p>
-                Die Anmeldung erfolgt in Brandenburg bei der zuständigen Grundschule.
-                Für das Schuljahr 2026/2027 musste die Anmeldung nach Angaben des
-                MBJS bis zum 27. Februar 2026 erfolgen. Die Frist für das Schuljahr
-                2027/2028 wird vom MBJS rechtzeitig bekanntgegeben.
+                Die Anmeldung erfolgt in Brandenburg im Ü1-Verfahren bei der örtlich
+                zuständigen Grundschule. Für 2027/2028 nennt der
+                MBJS-Schuljahreskalender den Zeitraum 1. Oktober 2026 bis
+                26. Februar 2027. Trotz digitaler Anmeldung muss das Kind
+                persönlich in der Schule vorgestellt werden.
               </p>
             </article>
 
@@ -555,7 +593,7 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wie läuft die Einschulungsfeier in Brandenburg 2026 ab?</h3>
               <p>
-                Die Einschulungsfeier in Brandenburg 2026 ist voraussichtlich am
+                Die Einschulungsfeier in Brandenburg 2026 ist in der Regel am
                 Samstag, 22. August 2026. Meist begrüßen Schulleitung und Lehrkräfte
                 die neuen Erstklässlerinnen und Erstklässler. Anschließend gehen die
                 Kinder häufig für eine kurze erste Unterrichtseinheit in den Klassenraum.
@@ -621,6 +659,30 @@ const faqSchema = {
 
             <div class="source-item">
               <p class="source-kicker">Offizielle Quelle 3</p>
+              <a
+                class="source-link"
+                href="https://mbjs-fachportal.brandenburg.de/bildung/infos-fuer-schulen/schuljahreskalender.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                MBJS Brandenburg Fachportal: Schuljahreskalender
+              </a>
+            </div>
+
+            <div class="source-item">
+              <p class="source-kicker">Offizielle Quelle 4</p>
+              <a
+                class="source-link"
+                href="https://schulportal.brandenburg.de/formulare-und-antraege/ue-1-verfahren"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Schulportal Brandenburg: Aufnahmeverfahren an Grundschulen
+              </a>
+            </div>
+
+            <div class="source-item">
+              <p class="source-kicker">Offizielle Quelle 5</p>
               <a
                 class="source-link"
                 href="https://www.brandenburg.de/media/bb1.a.3780.de/191024_Koalitionsvertrag_Endfassung.pdf"

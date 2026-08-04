@@ -36,6 +36,8 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     enrollmentQualifier: facts.enrollmentQualifier,
     firstSchoolDayLabel: facts.firstSchoolDayLabel,
     summerHolidaysLabel,
+    summerHolidaysStart: facts.summerHolidays.start,
+    summerHolidaysEnd: facts.summerHolidays.end,
     registrationLabel: hasSpecificRegistration ? facts.registration.timingLabel : null,
     registrationSourceLabel: facts.registration.sourceLabel,
     registrationSourceUrl: facts.registration.sourceUrl,
@@ -53,7 +55,8 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
 >
   <p class="schoolyear-overview-kicker">Schuljahre 2026/2027 bis 2029/2030</p>
   <h2 id={`${factSheet.slug}-schoolyear-overview-title`}>
-    Einschulung in {factSheet.name}: Termine für 2026 | 2027 | 2028 | 2029
+    <span>Einschulung in {factSheet.name}:</span>
+    <span>Termine für 2026 | 2027 | 2028 | 2029</span>
   </h2>
 
   <p class="schoolyear-overview-intro">
@@ -112,7 +115,16 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
         <dl class="schoolyear-overview-facts">
           <div>
             <dt>Sommerferien {row.yearStart}</dt>
-            <dd>{row.summerHolidaysLabel}</dd>
+            <dd class="schoolyear-overview-date-range">
+              {row.summerHolidaysStart && row.summerHolidaysEnd ? (
+                <>
+                  <span>{row.summerHolidaysStart} –</span>
+                  <span>{row.summerHolidaysEnd}</span>
+                </>
+              ) : (
+                row.summerHolidaysLabel
+              )}
+            </dd>
           </div>
 
           <div>
@@ -120,7 +132,9 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
             <dd>
               {row.enrollmentLabel}
               {row.enrollmentQualifier && (
-                <span>({row.enrollmentQualifier})</span>
+                <span class="schoolyear-overview-fact-qualifier">
+                  ({row.enrollmentQualifier})
+                </span>
               )}
             </dd>
           </div>
@@ -133,8 +147,10 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
           {row.registrationLabel && (
             <div>
               <dt>Anmeldung</dt>
-              <dd>
-                {row.registrationLabel}
+              <dd class="schoolyear-overview-registration">
+                <span class="schoolyear-overview-registration-label">
+                  {row.registrationLabel}
+                </span>
                 {row.registrationSourceUrl && (
                   <a
                     class="schoolyear-overview-fact-link"
@@ -264,6 +280,10 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     font-weight: 950 !important;
     line-height: 1.12 !important;
     letter-spacing: -0.04em !important;
+  }
+
+  .schoolyear-overview h2 span {
+    display: block;
   }
 
   .schoolyear-overview-intro {
@@ -420,7 +440,12 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
     overflow-wrap: anywhere;
   }
 
-  .schoolyear-overview-facts dd span {
+  .schoolyear-overview-date-range span,
+  .schoolyear-overview-registration-label {
+    display: block;
+  }
+
+  .schoolyear-overview-fact-qualifier {
     display: block;
     margin-top: 2px;
     color: #5b6576;
