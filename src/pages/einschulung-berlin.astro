@@ -3,15 +3,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Berlin 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Berlin: Rechner, Anmeldung & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Berlin 2026: Einschulungsfeier voraussichtlich 29. August, erster Schultag 31. August. Stichtag 30. September. Jetzt kostenlos berechnen.";
+  "Einschulung in Berlin: Rechner, Stichtag 30. September, Schulanmeldung 2027 vom 5. bis 16. Oktober 2026, zuständige Grundschule und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-berlin/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-05";
+const berlinFactSheet = getStateFactSheet("berlin");
+const berlinRegistrationUrl =
+  berlinFactSheet.schoolYears["2027/2028"].registration.sourceUrl ??
+  "https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/anmeldung/";
+const berlinSchoolFinderUrl =
+  berlinFactSheet.sources.find((source) => source.label.includes("Umkreissuche"))?.url ??
+  "https://www.bildung.berlin.de/Umkreissuche/";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +58,23 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Berlin 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Berlin enden 2026 am Freitag, 28. August 2026. Die Einschulungsfeier ist voraussichtlich Samstag, 29. August 2026. Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger ist voraussichtlich Montag, 31. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Die Sommerferien in Berlin enden 2026 am Samstag, 22. August 2026. Die Einschulungsfeier ist Samstag, 29. August 2026. Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger ist Montag, 31. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann ist die Einschulung in Berlin 2027?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für das Schuljahr 2027/2028 nennt Berlin die Einschulungsfeier am Samstag, 21. August 2027. Der reguläre Unterricht beginnt am Montag, 23. August 2027. Die Anmeldung findet vom 5. bis 16. Oktober 2026 in der zuständigen Grundschule statt.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Warum liegt in Berlin Zeit zwischen Ferienende und Einschulung?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In Berlin ist das offizielle Sommerferienende nicht automatisch der erste Schultag für Schulanfängerinnen und Schulanfänger. Für 2026 enden die Sommerferien am Samstag, 22. August 2026. Die Einschulungsfeier ist für Samstag, 29. August 2026 vorgesehen; der reguläre Unterricht für Erstklässlerinnen und Erstklässler beginnt am Montag, 31. August 2026. Eltern sollten für die Urlaubsplanung deshalb zwischen allgemeinem Ferienende und Start der ersten Klasse unterscheiden.",
       },
     },
     {
@@ -58,7 +82,7 @@ const faqSchema = {
       name: "Wann beginnt die Grundschule in Berlin 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger ist in Berlin voraussichtlich Montag, 31. August 2026. Die Einschulungsfeier ist voraussichtlich Samstag, 29. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger ist in Berlin Montag, 31. August 2026. Die Einschulungsfeier ist Samstag, 29. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
       },
     },
     {
@@ -82,7 +106,7 @@ const faqSchema = {
       name: "Wie läuft die Schulanmeldung in Berlin ab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Anmeldung erfolgt in Berlin in der Regel an der zuständigen Grundschule. Für schulpflichtige Kinder ist die Anmeldung verpflichtend. Die Anmeldung für das Schuljahr 2027/2028 findet nach Angaben der Senatsverwaltung vom 5. Oktober bis 16. Oktober 2026 statt; für andere Jahrgänge veröffentlicht Berlin die jeweiligen Termine gesondert.",
+        text: "Die Anmeldung erfolgt in Berlin an der zuständigen Grundschule. Für schulpflichtige Kinder ist die Anmeldung verpflichtend. Für das Schuljahr 2027/2028 nennt die Senatsverwaltung den Zeitraum 5. bis 16. Oktober 2026. Welche Schule zuständig ist, teilt das Bezirksschulamt mit; zusätzlich hilft die Berliner Umkreissuche bei der Orientierung.",
       },
     },
     {
@@ -127,15 +151,27 @@ const faqSchema = {
           Der Einschulungsrechner
           zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
           Berlin gilt der Stichtag 30. September. Für das Schuljahr 2026/2027 ist
-          die Einschulungsfeier voraussichtlich für Samstag, 29. August 2026
-          vorgesehen – der erste Schultag ist Montag, 31. August 2026.
+          die Einschulungsfeier für Samstag, 29. August 2026 vorgesehen – der
+          erste Schultag ist Montag, 31. August 2026. Für das Schuljahr 2027/2028
+          nennt Berlin bereits den Anmeldezeitraum vom 5. bis 16. Oktober 2026.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Berlin 2026 ist voraussichtlich für
-          Samstag, 29. August 2026 vorgesehen. Der erste reguläre Schultag ist
-          Montag, 31. August 2026. Schulpflichtig werden Kinder, die bis zum
-          30. September 2026 sechs Jahre alt werden.
+          Kurzantwort: Die Einschulung in Berlin 2026 ist Samstag,
+          29. August 2026. Der erste reguläre Schultag ist Montag,
+          31. August 2026. Schulpflichtig werden Kinder, die bis zum
+          30. September 2026 sechs Jahre alt werden. Die Anmeldung für 2027/2028
+          läuft vom 5. bis 16. Oktober 2026 an der zuständigen Grundschule.
+        </p>
+
+        <p class="planning-note">
+          Wichtig für die Urlaubsplanung: Das offizielle Sommerferienende ist in
+          Berlin nicht automatisch der Start der ersten Klasse. 2026 enden die
+          Sommerferien am Samstag, 22. August. Die Einschulungsfeier ist erst am
+          Samstag, 29. August; der reguläre Unterricht für Erstklässlerinnen und
+          Erstklässler beginnt am Montag, 31. August. Berlin spricht in diesem
+          Zusammenhang von der Schulanfangsphase, deren konkreten Ablauf die
+          zuständige Grundschule organisiert.
         </p>
 
         <div id="berlinCalculatorForm">
@@ -181,7 +217,15 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Anmeldung</span>
-            <strong>zuständige<br />Grundschule</strong>
+            <strong>5. bis 16.<br />Oktober 2026</strong>
+            <a
+              class="fact-card-link"
+              href={berlinRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schul-Anmeldung in Berlin
+            </a>
           </div>
         </div>
 
@@ -202,6 +246,39 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="berlin" />
 
         <StateSchoolYearDetails stateSlug="berlin" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Nächster Schritt nach der Berechnung</p>
+          <h2>Schulanmeldung in Berlin: zuständige Grundschule finden</h2>
+
+          <p>
+            Wenn der Rechner das passende Schuljahr zeigt, ist in Berlin die
+            zuständige Grundschule der nächste wichtige Punkt. Für das Schuljahr
+            2027/2028 findet die Anmeldung vom 5. bis 16. Oktober 2026 statt.
+            Die Schule wird in der Regel vom Bezirksschulamt mitgeteilt; zur
+            Orientierung kannst du zusätzlich die Berliner Umkreissuche nutzen.
+          </p>
+
+          <div class="registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={berlinRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schul-Anmeldung in Berlin
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={berlinSchoolFinderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grundschule in Berlin finden
+            </a>
+          </div>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Berlin?</h2>
 
@@ -278,7 +355,27 @@ const faqSchema = {
 
           <ol class="process-list">
             <li>Informationen der Senatsverwaltung, des Schulamts oder der Grundschule beachten</li>
-            <li>Kind an der zuständigen Grundschule anmelden</li>
+            <li>
+              Kind an der zuständigen Grundschule anmelden
+              <div class="registration-actions process-registration-actions">
+                <a
+                  class="next-step-button next-step-button-primary"
+                  href={berlinSchoolFinderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Grundschule in Berlin finden
+                </a>
+                <a
+                  class="next-step-button next-step-button-secondary"
+                  href={berlinRegistrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Schul-Anmeldung in Berlin
+                </a>
+              </div>
+            </li>
             <li>Erforderliche Unterlagen wie Personalpapiere und Geburtsurkunde bereithalten</li>
             <li>Schulärztliche Untersuchung und weitere Hinweise der Schule beachten</li>
           </ol>
@@ -319,16 +416,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Berlin: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung in Berlin 2027, 2028 und 2029 einordnen</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Berlin nutzen. Gib einfach das Geburtsdatum deines Kindes ein. Der Rechner
-            zeigt dir sämtliche relevanten Daten für das voraussichtliche Schuljahr.
+            Für die kommenden Berliner Einschulungsjahre kannst du das Geburtsdatum
+            deines Kindes direkt im Rechner prüfen. So siehst du, welchem Schuljahr
+            dein Kind voraussichtlich zugeordnet wird, welcher Stichtag gilt und
+            welche zentral hinterlegten Termine zur Einschulung und Schulanmeldung
+            bereits verfügbar sind.
           </p>
 
           <a class="section-cta-button" href="#berlinCalculatorForm">
-            Einschulung 2027 für Berlin berechnen
+            Einschulung für Berlin berechnen
           </a>
         </section>
 
@@ -369,11 +468,35 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann ist die Einschulung in Berlin 2026?</h3>
               <p>
-                Die Sommerferien in Berlin enden 2026 am Freitag, 28. August 2026.
-                Die Einschulungsfeier ist voraussichtlich für Samstag, 29. August 2026
-                vorgesehen. Der erste reguläre Schultag für Schulanfängerinnen und
-                Schulanfänger ist voraussichtlich Montag, 31. August 2026. Den
-                konkreten Ablauf legt die zuständige Grundschule fest.
+                Die Sommerferien in Berlin enden 2026 am Samstag, 22. August 2026.
+                Die Einschulungsfeier ist für Samstag, 29. August 2026 vorgesehen.
+                Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger
+                ist Montag, 31. August 2026. Den konkreten Ablauf legt die zuständige
+                Grundschule fest.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Wann ist die Einschulung in Berlin 2027?</h3>
+              <p>
+                Für das Schuljahr 2027/2028 nennt die Berliner Senatsverwaltung die
+                Einschulungsfeier am Samstag, 21. August 2027. Der reguläre Unterricht
+                beginnt am Montag, 23. August 2027. Die Anmeldung findet vom 5. bis
+                16. Oktober 2026 an der zuständigen Grundschule statt.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Warum liegt in Berlin Zeit zwischen Ferienende und Einschulung?</h3>
+              <p>
+                Das offizielle Sommerferienende ist in Berlin nicht automatisch der
+                erste Schultag für Schulanfängerinnen und Schulanfänger. 2026 enden
+                die Sommerferien am Samstag, 22. August 2026. Die Einschulungsfeier
+                ist für Samstag, 29. August 2026 vorgesehen; der reguläre Unterricht
+                für Erstklässlerinnen und Erstklässler beginnt am Montag,
+                31. August 2026. Für die Urlaubsplanung sollten Eltern deshalb
+                zwischen allgemeinem Ferienende und Start der ersten Klasse
+                unterscheiden.
               </p>
             </article>
 
@@ -381,9 +504,9 @@ const faqSchema = {
               <h3>Wann beginnt die Grundschule in Berlin 2026?</h3>
               <p>
                 Der erste reguläre Schultag für Schulanfängerinnen und Schulanfänger
-                ist in Berlin voraussichtlich Montag, 31. August 2026. Die
-                Einschulungsfeier ist voraussichtlich für Samstag, 29. August 2026
-                vorgesehen. Den konkreten Ablauf legt die zuständige Grundschule fest.
+                ist in Berlin Montag, 31. August 2026. Die Einschulungsfeier ist für
+                Samstag, 29. August 2026 vorgesehen. Den konkreten Ablauf legt die
+                zuständige Grundschule fest.
               </p>
             </article>
 
@@ -414,9 +537,10 @@ const faqSchema = {
               <p>
                 Die Anmeldung erfolgt in Berlin in der Regel an der zuständigen
                 Grundschule. Für schulpflichtige Kinder ist die Anmeldung verpflichtend.
-                Die genauen Termine veröffentlicht die Berliner Senatsverwaltung,
-                das Schulamt oder die zuständige Grundschule für den jeweiligen
-                Jahrgang.
+                Für das Schuljahr 2027/2028 nennt die Senatsverwaltung den Zeitraum
+                5. bis 16. Oktober 2026. Welche Schule zuständig ist, teilt das
+                Bezirksschulamt mit; zusätzlich hilft die Berliner Umkreissuche bei
+                der Orientierung.
               </p>
             </article>
 
@@ -453,41 +577,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Berlin">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/anmeldung/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Berlin.de: Anmeldung zum Schulanfang
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                KMK: Ferientermine Schuljahr 2026/2027
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.schulgesetz-berlin.de/berlin/schulgesetz/teil-iv-schulpflicht/sect-42-beginn-und-dauer-der-allgemeinen-schulpflicht.php"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Schulgesetz Berlin: Beginn und Dauer der allgemeinen Schulpflicht
-              </a>
-            </div>
+            {berlinFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -600,6 +702,15 @@ const faqSchema = {
     line-height: 1.5;
   }
 
+  .planning-note {
+    max-width: 780px;
+    margin: 18px 0 0;
+    color: #465266;
+    font-size: clamp(1rem, 1.18vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.62;
+  }
+
   .quick-facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -641,6 +752,20 @@ const faqSchema = {
     font-weight: 950;
     line-height: 1.12;
     letter-spacing: -0.035em;
+  }
+
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
   }
 
   .ad-slot {
@@ -705,12 +830,39 @@ const faqSchema = {
   .example-box,
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box,
   .retrospective-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .registration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .process-registration-actions {
+    margin-top: 14px;
   }
 
   .section-cta-button {
@@ -823,6 +975,16 @@ const faqSchema = {
   .next-step-button-secondary {
     background: linear-gradient(135deg, #74d58b, #1f9b4a);
     color: #ffffff;
+  }
+
+  .registration-actions .next-step-button {
+    flex: 0 1 390px;
+    width: auto;
+    max-width: 390px;
+    min-height: 50px;
+    padding: 13px 18px;
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
   .faq-list {
@@ -956,6 +1118,11 @@ const faqSchema = {
       line-height: 1.5;
     }
 
+    .planning-note {
+      font-size: 1rem;
+      line-height: 1.58;
+    }
+
     .fact-card {
       min-height: 102px;
       padding: 18px 22px;
@@ -995,6 +1162,7 @@ const faqSchema = {
     .example-box,
     .source-note,
     .seo-explanation-box,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;
@@ -1019,6 +1187,11 @@ const faqSchema = {
       grid-template-columns: 1fr;
     }
 
+    .registration-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
     .next-step-button {
       width: 100%;
       max-width: 100%;
@@ -1028,6 +1201,12 @@ const faqSchema = {
       letter-spacing: -0.02em;
       overflow-wrap: normal;
       word-break: normal;
+      white-space: normal;
+    }
+
+    .registration-actions .next-step-button {
+      width: 100%;
+      max-width: 100%;
       white-space: normal;
     }
 

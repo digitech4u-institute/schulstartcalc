@@ -357,10 +357,14 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     }).format(date);
   }
 
-  function formatResultCardValue(value) {
+  function formatResultCardValue(value, yearStart) {
     if (!value) return "";
 
-    return value
+    const withoutHeadingYear = yearStart
+      ? value.replace(new RegExp(`\\s+${yearStart}$`), "")
+      : value;
+
+    return withoutHeadingYear
       .replace(/ – /g, " –<br />")
       .replace(/^voraussichtlich\s+/i, "voraussichtlich ");
   }
@@ -1872,7 +1876,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
         <div class="state-result-grid state-result-grid-priority" aria-label="Einschulungstermin ${stateName}">
           <div class="state-result-card state-result-card-wide">
             <span>Einschulung 2026</span>
-            <strong>Dienstag,<br />11. August 2026</strong>
+            <strong>Dienstag,<br />11. August</strong>
           </div>
           <div class="state-result-card state-result-card-wide">
             <span>Erster Schultag</span>
@@ -1883,7 +1887,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
           Für ${stateName} enden die Sommerferien 2026 am Freitag,
           7. August 2026. Der erste Schultag ist Montag, 10. August 2026.
           Die Einschulung der Erstklässlerinnen und Erstklässler liegt meist am
-          Dienstag danach, also voraussichtlich Dienstag, 11. August 2026.
+          Dienstag danach, also Dienstag, 11. August 2026.
           Den konkreten Ablauf legt die zuständige Grundschule fest.
         </p>
       `;
@@ -2174,7 +2178,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
         <div class="state-result-grid state-result-grid-priority" aria-label="${eventLabel} ${stateName} ${result.schoolYear}">
           <div class="state-result-card state-result-card-wide">
             <span>${eventLabel} ${resultSchoolYearStart}</span>
-            <strong>${formatResultCardValue(selectedFactSheetFacts.enrollmentLabel)}</strong>
+            <strong>${formatResultCardValue(selectedFactSheetFacts.enrollmentLabel, resultSchoolYearStart)}</strong>
           </div>
 
           <div class="state-result-card state-result-card-wide">

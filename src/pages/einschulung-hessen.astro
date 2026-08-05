@@ -3,15 +3,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Hessen 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Hessen: Rechner, Anmeldung & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Wann ist die Einschulung in Hessen 2026 oder 2027? Hier findest du Stichtag 1. Juli, Schulpflicht, Kann-Kind-Regelung, Anmeldung und den kostenlosen Einschulungsrechner.";
+  "Einschulung in Hessen: Rechner, Stichtag 1. Juli, Schulanmeldung, Vorlaufkurs, flexibler Schulanfang und offizielle Schulstart-Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-hessen/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-05";
+const hessenFactSheet = getStateFactSheet("hessen");
+const hessenRegistrationUrl =
+  hessenFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://kultus.hessen.de/schulsystem/schulformen-und-bildungsgaenge/grundschule/grundschule";
+const hessenSchoolDistrictsUrl = "https://schulaemter.hessen.de/schulbesuch/schulangebot";
+const hessenGestattungUrl =
+  "https://schulaemter.hessen.de/schulbesuch/schulbezirke/antrag-auf-gestattung-grundschule";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +58,7 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Hessen 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Hessen enden 2026 am Freitag, 7. August 2026. Der erste Schultag ist Montag, 10. August 2026. Die Einschulung der Erstklässlerinnen und Erstklässler liegt meist am Dienstag danach, also voraussichtlich am 11. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Die Sommerferien in Hessen enden 2026 am Freitag, 7. August 2026. Der erste allgemeine Schultag ist Montag, 10. August 2026. Die Einschulung der Erstklässlerinnen und Erstklässler liegt in Hessen meist am Dienstag nach dem ersten Schultag, also am Dienstag, 11. August 2026. Den konkreten Ablauf und die Uhrzeit legt die zuständige Grundschule fest.",
       },
     },
     {
@@ -58,7 +66,7 @@ const faqSchema = {
       name: "Wann beginnt die Grundschule in Hessen 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste Schultag im Schuljahr 2026/2027 ist in Hessen Montag, 10. August 2026. Die Einschulung der Erstklässlerinnen und Erstklässler ist voraussichtlich für Dienstag, 11. August 2026 vorgesehen. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Der erste allgemeine Schultag im Schuljahr 2026/2027 ist in Hessen Montag, 10. August 2026. Die Einschulung der Erstklässlerinnen und Erstklässler liegt in Hessen meist am Dienstag danach, also am Dienstag, 11. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
       },
     },
     {
@@ -98,7 +106,23 @@ const faqSchema = {
       name: "Wie läuft die Schulanmeldung in Hessen ab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Anmeldung erfolgt in Hessen meist im März oder April des Jahres vor der Einschulung. Die zuständige Grundschule lädt die Eltern schriftlich ein und informiert über Termin, Unterlagen und Ablauf. Bei der Anmeldung können auch die deutschen Sprachkenntnisse des Kindes festgestellt werden.",
+        text: "Die Anmeldung erfolgt in Hessen im März oder April des Jahres vor dem Beginn der Schulpflicht. Die zuständige Grundschule im Wohnbezirk informiert die Eltern schriftlich und lädt zur Anmeldung ein. In der Regel führt die Schulleitung mit den Eltern und dem Kind ein Gespräch. Dabei können die deutschen Sprachkenntnisse festgestellt werden; bei Bedarf beginnen Vorlaufkurse bereits ein Schuljahr vor der Einschulung. Im Einschulungsjahr folgen außerdem die schulärztliche Untersuchung und meist ein Kennenlerntag.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Was bedeutet flexibler Schulanfang in Hessen?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Beim flexiblen Schulanfang fassen teilnehmende hessische Grundschulen die Jahrgangsstufen 1 und 2 zu einer pädagogischen Einheit zusammen. Kinder lernen in alters- und entwicklungsgemischten Gruppen und können diese Einheit je nach Entwicklung in einem, zwei oder drei Schuljahren durchlaufen. Ein drittes Jahr im flexiblen Schulanfang wird nicht auf die Schullaufbahn angerechnet.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Kann mein Kind in Hessen eine andere Grundschule besuchen?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Grundsätzlich wird ein Kind in Hessen der Grundschule zugeordnet, die dem Wohnort am nächsten liegt. Wenn ein wichtiger Grund vorliegt, können Eltern einen Gestattungsantrag stellen. Der Antrag läuft über die zuständige Grundschule an das Staatliche Schulamt, das unter anderem Kapazität und Begründung prüft.",
       },
     },
     {
@@ -134,16 +158,21 @@ const faqSchema = {
         <p class="lead">
           Der Einschulungsrechner zeigt
           dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In Hessen gilt
-          der Stichtag 1. Juli. Für das Schuljahr 2026/2027 ist die Einschulung
-          voraussichtlich für Dienstag, 11. August 2026 vorgesehen – der erste
-          Schultag ist Montag, 10. August 2026.
+          der Stichtag 1. Juli. Der allgemeine erste Schultag nach den Sommerferien
+          ist durch die offiziellen hessischen Ferientermine ableitbar; die
+          Einschulung der Erstklässlerinnen und Erstklässler liegt in Hessen meist
+          am Dienstag danach. Besonders wichtig ist die frühe Schulanmeldung im
+          März oder April des Vorjahres, weil dort auch Sprachförderung,
+          schulärztliche Untersuchung und weitere Schritte vorbereitet werden.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Hessen 2026 ist voraussichtlich für
-          Dienstag, 11. August 2026 vorgesehen. Der erste Schultag ist Montag,
-          10. August 2026. Schulpflichtig werden Kinder, die bis einschließlich
-          1. Juli 2020 geboren sind.
+          Kurzantwort: Der erste allgemeine Schultag in Hessen 2026 ist Montag,
+          10. August 2026. Die Einschulung der Erstklässlerinnen und Erstklässler
+          liegt in Hessen meist am Dienstag danach, also am Dienstag, 11. August
+          2026. Schulpflichtig werden Kinder, die bis einschließlich
+          1. Juli 2020 geboren sind. Die zuständige Grundschule informiert Eltern
+          schriftlich über die verpflichtende Anmeldung.
         </p>
 
         <StateEnrollmentCalculator
@@ -188,6 +217,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>März/April<br />im Vorjahr</strong>
+            <a
+              class="fact-card-link"
+              href={hessenRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulanmeldung Hessen
+            </a>
           </div>
         </div>
 
@@ -208,6 +245,38 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="hessen" />
 
         <StateSchoolYearDetails stateSlug="hessen" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Hessen-spezifisch</p>
+          <h2>Schulanmeldung in Hessen: früh, persönlich und mit Blick auf Förderung</h2>
+
+          <p>
+            Wenn der Rechner das voraussichtliche Schuljahr zeigt, ist in Hessen die
+            zuständige Grundschule im Wohnbezirk die wichtigste Anlaufstelle. Sie
+            informiert die Eltern schriftlich und lädt im März oder April des Jahres
+            vor Beginn der Schulpflicht zur Anmeldung ein. Das ist bewusst früh:
+            Beim Anmeldegespräch kann die Schule gemeinsam mit Eltern und Kind
+            klären, welche Unterstützung bis zum Schulstart sinnvoll ist.
+          </p>
+
+          <p>
+            In Hessen können dabei die deutschen Sprachkenntnisse festgestellt
+            werden. Wenn ein Kind zusätzliche Sprachförderung braucht, beginnen
+            Vorlaufkurse bereits ein Schuljahr vor der Einschulung. Im Jahr der
+            Einschulung folgen außerdem die Schuleingangsuntersuchung durch das
+            Gesundheitsamt und meist ein Kennenlerntag an der Schule.
+          </p>
+
+          <a
+            class="section-cta-button"
+            href={hessenRegistrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Schulanmeldung Hessen ansehen
+          </a>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Hessen?</h2>
 
@@ -292,14 +361,88 @@ const faqSchema = {
             Die Anmeldung erfolgt in Hessen in den Monaten März oder April des Jahres
             vor Beginn der Schulpflicht. Die Eltern werden von der für den Wohnbezirk
             zuständigen Grundschule schriftlich informiert und zur Anmeldung gebeten.
+            Meist führt die Schulleiterin oder der Schulleiter mit den Eltern und
+            gemeinsam mit dem Kind ein Gespräch zur Anmeldung. Die genaue Form kann
+            sich je nach Schule unterscheiden, weil die Schulen ihr Aufnahmeverfahren
+            an ihr eigenes Schulprogramm und die Kinder im Einzugsgebiet anpassen.
           </p>
 
           <ol class="process-list">
             <li>Information der zuständigen Grundschule zum Anmeldetermin beachten</li>
             <li>Kind an der zuständigen Grundschule anmelden</li>
-            <li>Feststellung der deutschen Sprachkenntnisse einplanen</li>
-            <li>Schulärztliche Untersuchung und weitere Hinweise der Schule wahrnehmen</li>
+            <li>Geburtsschein oder Familienstammbuch zum Termin mitbringen</li>
+            <li>Gespräch mit der Schulleitung und dem Kind einplanen</li>
+            <li>Feststellung der deutschen Sprachkenntnisse ernst nehmen</li>
+            <li>Bei Bedarf Vorlaufkurs, Schuleingangsuntersuchung und Kennenlerntag beachten</li>
           </ol>
+
+          <div class="registration-actions hessen-registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={hessenRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulanmeldung Hessen
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={hessenSchoolDistrictsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulamtsbezirke Hessen
+            </a>
+          </div>
+        </section>
+
+        <section class="hessen-specials-box">
+          <h2>Was ist in Hessen besonders wichtig?</h2>
+
+          <div class="hessen-specials-grid">
+            <article class="hessen-special-item">
+              <h3>Vorlaufkurs bei Sprachförderbedarf</h3>
+              <p>
+                Bei der frühen Anmeldung kann auffallen, dass ein Kind noch
+                Unterstützung in Deutsch braucht. Dann kann ein Vorlaufkurs helfen,
+                damit das Kind mit besseren Sprachgrundlagen in die Grundschule
+                startet. Diese Kurse beginnen bereits zwölf Monate vor der Einschulung.
+              </p>
+            </article>
+
+            <article class="hessen-special-item">
+              <h3>Flexibler Schulanfang</h3>
+              <p>
+                Einige hessische Grundschulen verbinden Klasse 1 und 2 zu einer
+                pädagogischen Einheit. Kinder lernen dort in alters- und
+                entwicklungsgemischten Gruppen und können diese Phase je nach
+                Lernentwicklung in einem, zwei oder drei Schuljahren durchlaufen.
+              </p>
+            </article>
+
+            <article class="hessen-special-item">
+              <h3>Kita, Schule und Gesundheitsamt</h3>
+              <p>
+                In Hessen wird der Übergang nicht nur am Einschulungstag gedacht.
+                Kita und Grundschule arbeiten oft zusammen; dazu kommen die
+                Schuleingangsuntersuchung und häufig ein Kennenlerntag kurz vor dem
+                neuen Schuljahr.
+              </p>
+            </article>
+
+            <article class="hessen-special-item">
+              <h3>Schulbezirk und Gestattungsantrag</h3>
+              <p>
+                Zuständig ist grundsätzlich die Grundschule im Wohnbezirk. Eine
+                andere Grundschule kommt nur bei wichtigem Grund in Betracht. Dann
+                stellen Eltern den
+                <a href={hessenGestattungUrl} target="_blank" rel="noopener noreferrer">
+                  Antrag auf Gestattung
+                </a>
+                über die zuständige Grundschule an das Staatliche Schulamt.
+              </p>
+            </article>
+          </div>
         </section>
 
         <section class="next-steps-box">
@@ -347,16 +490,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Hessen: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung in Hessen 2027, 2028 und 2029 einordnen</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Hessen nutzen. Gib einfach das Geburtsdatum des Kindes ein. Der Rechner
-            zeigt dir sämtliche relevanten Daten für das voraussichtliche Schuljahr.
+            Du kannst den Einschulungsrechner auch für die kommenden hessischen
+            Einschulungsjahre nutzen. Gib einfach das Geburtsdatum des Kindes ein.
+            Der Rechner zeigt dir das passende Schuljahr, den Stichtag, den
+            offiziell ableitbaren ersten Schultag nach den Sommerferien und die
+            zentral hinterlegten Hinweise zur Schulanmeldung.
           </p>
 
           <a class="section-cta-button" href="#hessenCalculatorForm">
-            Einschulung 2027 für Hessen berechnen
+            Einschulung in Hessen berechnen
           </a>
         </section>
 
@@ -398,10 +543,10 @@ const faqSchema = {
               <h3>Wann ist die Einschulung in Hessen 2026?</h3>
               <p>
                 Die Sommerferien in Hessen enden 2026 am Freitag, 7. August 2026.
-                Der erste Schultag ist Montag, 10. August 2026. Die Einschulung der
-                Erstklässlerinnen und Erstklässler liegt meist am Dienstag danach,
-                also voraussichtlich am 11. August 2026. Den konkreten Ablauf legt
-                die zuständige Grundschule fest.
+                Der erste allgemeine Schultag ist Montag, 10. August 2026. Die
+                Einschulung der Erstklässlerinnen und Erstklässler liegt in Hessen
+                meist am Dienstag danach, also am Dienstag, 11. August 2026. Den
+                konkreten Ablauf und die Uhrzeit legt die zuständige Grundschule fest.
               </p>
             </article>
 
@@ -410,8 +555,9 @@ const faqSchema = {
               <p>
                 Der erste Schultag im Schuljahr 2026/2027 ist in Hessen Montag,
                 10. August 2026. Die Einschulung der Erstklässlerinnen und
-                Erstklässler ist voraussichtlich für Dienstag, 11. August 2026
-                vorgesehen. Den konkreten Ablauf legt die zuständige Grundschule fest.
+                Erstklässler liegt meist am Dienstag danach, also am Dienstag,
+                11. August 2026. Den konkreten Ablauf legt die zuständige
+                Grundschule fest.
               </p>
             </article>
 
@@ -465,11 +611,39 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wie läuft die Schulanmeldung in Hessen ab?</h3>
               <p>
-                Die Anmeldung erfolgt in Hessen meist im März oder April des Jahres
-                vor der Einschulung. Die zuständige Grundschule lädt die Eltern
-                schriftlich ein und informiert über Termin, Unterlagen und Ablauf.
-                Bei der Anmeldung können auch die deutschen Sprachkenntnisse des Kindes
-                festgestellt werden.
+                Die Anmeldung erfolgt in Hessen im März oder April des Jahres vor
+                Beginn der Schulpflicht. Die zuständige Grundschule im Wohnbezirk
+                lädt die Eltern schriftlich ein und informiert über Termin,
+                Unterlagen und Ablauf. In der Regel gibt es ein Gespräch mit Eltern
+                und Kind. Dabei können die deutschen Sprachkenntnisse festgestellt
+                werden; bei Bedarf beginnen Vorlaufkurse bereits ein Schuljahr vor
+                der Einschulung.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Was bedeutet flexibler Schulanfang in Hessen?</h3>
+              <p>
+                Beim flexiblen Schulanfang bilden Klasse 1 und 2 an teilnehmenden
+                hessischen Grundschulen eine pädagogische Einheit. Die Kinder lernen
+                in alters- und entwicklungsgemischten Gruppen und können diese Phase
+                je nach Lernentwicklung in einem, zwei oder drei Schuljahren
+                durchlaufen.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Kann mein Kind in Hessen eine andere Grundschule besuchen?</h3>
+              <p>
+                Grundsätzlich ist die Grundschule im Wohnbezirk zuständig. Wenn ein
+                wichtiger Grund vorliegt, können Eltern einen Gestattungsantrag
+                stellen. Der Antrag wird über die zuständige Grundschule an das
+                Staatliche Schulamt weitergeleitet. Die Staatlichen Schulämter
+                stellen dafür
+                <a href={hessenGestattungUrl} target="_blank" rel="noopener noreferrer">
+                  Hinweise und Formulare zur Gestattung
+                </a>
+                bereit.
               </p>
             </article>
 
@@ -494,41 +668,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Hessen">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://kultus.hessen.de/schulsystem/schulformen-und-bildungsgaenge/grundschule/grundschule"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hessisches Ministerium für Kultus, Bildung und Chancen: Einschulung
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://kultus.hessen.de/schulsystem/ferien/ferientermine"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hessisches Ministerium für Kultus, Bildung und Chancen: Ferientermine
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.rv.hessenrecht.hessen.de/bshe/document/jlr-SchulGHE2022pP58"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hessisches Schulgesetz: § 58 – Beginn der Vollzeitschulpflicht
-              </a>
-            </div>
+            {hessenFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -610,7 +762,7 @@ const faqSchema = {
   }
 
   .hero-question {
-    max-width: 760px;
+    max-width: 900px;
     margin: 18px 0 0;
     color: #172033;
     font-size: 1.7rem;
@@ -619,13 +771,8 @@ const faqSchema = {
     letter-spacing: 0;
   }
 
-  .headline-line-year,
-  .headline-line-state {
-    white-space: nowrap;
-  }
-
   .lead {
-    max-width: 760px;
+    max-width: 900px;
     margin: 24px 0 0;
     color: #465266;
     font-size: clamp(1.08rem, 1.55vw, 1.2rem);
@@ -634,7 +781,7 @@ const faqSchema = {
   }
 
   .answer-box {
-    max-width: 760px;
+    max-width: 900px;
     margin: 20px 0 0;
     padding: 18px 20px;
     border: 1px solid rgba(129, 97, 38, 0.18);
@@ -687,6 +834,20 @@ const faqSchema = {
     font-weight: 950;
     line-height: 1.12;
     letter-spacing: -0.035em;
+  }
+
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
   }
 
   .ad-slot {
@@ -750,11 +911,27 @@ const faqSchema = {
 
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .retrospective-box {
@@ -780,6 +957,49 @@ const faqSchema = {
     font-weight: 950;
   }
 
+  .registration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .registration-actions .next-step-button {
+    flex: 0 1 300px;
+    width: auto;
+    max-width: 300px;
+    white-space: nowrap;
+  }
+
+  .hessen-specials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-top: 22px;
+  }
+
+  .hessen-special-item {
+    padding-top: 18px;
+    border-top: 2px solid rgba(31, 155, 74, 0.16);
+  }
+
+  .hessen-special-item p {
+    margin-top: 10px;
+  }
+
+  .hessen-special-item a,
+  .faq-item a {
+    color: #26734d;
+    font-weight: 850;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .hessen-special-item a:hover,
+  .faq-item a:hover {
+    color: #1f5f3f;
+  }
 
   .retrospective-kicker {
     margin: 0 0 8px;
@@ -1056,6 +1276,22 @@ const faqSchema = {
       line-height: 1.58;
     }
 
+    .registration-actions,
+    .hessen-specials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .registration-actions {
+      display: grid;
+      gap: 12px;
+    }
+
+    .registration-actions .next-step-button {
+      width: 100%;
+      max-width: 100%;
+      white-space: normal;
+    }
+
     .next-steps-actions {
       grid-template-columns: 1fr;
     }
@@ -1089,6 +1325,7 @@ const faqSchema = {
 
     .source-note,
     .seo-explanation-box,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;
