@@ -1033,9 +1033,9 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     let nextStepText =
       "Informiere dich frühzeitig bei der zuständigen Grundschule über Anmeldung, Unterlagen und konkrete Termine.";
 
-    const afterJulyFirst = month > 7 || (month === 7 && day > 1);
+    const onOrAfterJulyFirst = month > 7 || (month === 7 && day >= 1);
 
-    if (afterJulyFirst) {
+    if (onOrAfterJulyFirst) {
       statusLabel = "Vorzeitige Einschulung auf Antrag möglich";
       statusTone = "optional";
       nextStepTitle = "Wichtig für dich";
@@ -1050,13 +1050,13 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
     let resultHeadline =
       `Dein Kind wird in Hamburg voraussichtlich im Schuljahr ${schoolYear} regulär eingeschult.`;
     let explanation =
-      `Dein Kind wird in Hamburg regulär schulpflichtig, weil es bis zum 1. Juli ${cutoffYear} das sechste Lebensjahr vollendet hat und damit für das Schuljahr ${schoolYear} schulpflichtig ist.`;
+      `Dein Kind wird in Hamburg regulär schulpflichtig, weil es vor dem 1. Juli ${cutoffYear} das sechste Lebensjahr vollendet hat und damit für das Schuljahr ${schoolYear} schulpflichtig ist.`;
 
-    if (afterJulyFirst) {
+    if (onOrAfterJulyFirst) {
       resultHeadline =
         `Dein Kind ist in Hamburg nicht automatisch regulär schulpflichtig. Eine Einschulung im Schuljahr ${schoolYear} kann auf Antrag geprüft werden.`;
       explanation =
-        `Dein Kind vollendet das sechste Lebensjahr nach dem 1. Juli ${cutoffYear}. Deshalb ist es in Hamburg für das Schuljahr ${schoolYear} nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.`;
+        `Dein Kind vollendet das sechste Lebensjahr am 1. Juli ${cutoffYear} oder später. Deshalb ist es in Hamburg für das Schuljahr ${schoolYear} nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.`;
     }
 
     return {
@@ -2214,7 +2214,6 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       dateDetails = "";
     } else if (result.statusTone !== "retrospective" && schoolYearIsActive) {
       displayedHeadline = `Das berechnete Schuljahr <span class="result-date-nowrap">${result.schoolYear}</span> ist in ${stateName} das laufende Schuljahr.`;
-      dateDetails = "";
     }
 
     const displayedStatusTone = result.statusTone === "retrospective" ? "retrospective" : schoolYearAlreadyStarted ? "following" : result.statusTone;
@@ -2270,7 +2269,7 @@ const inputNamePrefix = `${normalizedSlug}_calc_part`;
       `
       : "";
 
-    const schoolYearStartedWarning = schoolYearAlreadyStarted && result.statusTone !== "retrospective"
+    const schoolYearStartedWarning = schoolYearIsCompleted && result.statusTone !== "retrospective"
       ? `
         <div class="state-result-warning-box">
           <strong>Wichtiger Hinweis</strong>

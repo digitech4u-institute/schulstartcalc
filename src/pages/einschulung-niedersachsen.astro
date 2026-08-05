@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
   "Einschulung Niedersachsen: Rechner, Stichtag & Termine 2026 bis 2029";
@@ -12,6 +13,10 @@ const pageDescription =
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-niedersachsen/";
 const dateModified = "2026-08-03";
+const niedersachsenFactSheet = getStateFactSheet("niedersachsen");
+const niedersachsenRegistrationUrl =
+  niedersachsenFactSheet.schoolYears["2027/2028"].registration.sourceUrl ??
+  "https://www.mk.niedersachsen.de/startseite/schule/unsere_schulen/allgemein_bildende_schulen/grundschule/vor_der_einschulung/vor-der-schule-149343.html";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -190,6 +195,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>ca. 15 Monate<br />vor Einschulung</strong>
+            <a
+              class="fact-card-link"
+              href={niedersachsenRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vor der Einschulung
+            </a>
           </div>
         </div>
 
@@ -682,6 +695,22 @@ const faqSchema = {
     font-weight: 950;
     line-height: 1.12;
     letter-spacing: -0.035em;
+  }
+
+  .fact-card-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 2px;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
   }
 
   .ad-slot {

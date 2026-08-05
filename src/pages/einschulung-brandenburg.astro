@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
   "Einschulung Brandenburg: Rechner, Stichtag & Termine 2026 bis 2029";
@@ -12,6 +13,10 @@ const pageDescription =
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-brandenburg/";
 const dateModified = "2026-08-04";
+const brandenburgFactSheet = getStateFactSheet("brandenburg");
+const brandenburgRegistrationUrl =
+  brandenburgFactSheet.schoolYears["2027/2028"].registration.sourceUrl ??
+  "https://mbjs.brandenburg.de/bildung/weitere-themen/anmeldung-an-schulen.html";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -208,6 +213,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>zuständige<br />Grundschule</strong>
+            <a
+              class="fact-card-link"
+              href={brandenburgRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung an Schulen
+            </a>
           </div>
         </div>
         {showContentAd ? (
@@ -865,6 +878,22 @@ const faqSchema = {
     font-weight: 950;
     line-height: 1.12;
     letter-spacing: -0.03em;
+  }
+
+  .fact-card-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 2px;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
   }
 
   .ad-slot {

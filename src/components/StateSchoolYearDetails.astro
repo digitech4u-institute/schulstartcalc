@@ -11,6 +11,8 @@ interface Props {
 
 const { stateSlug } = Astro.props;
 const factSheet = getStateFactSheet(stateSlug);
+const removeYear = (value: string | null | undefined, year: string) =>
+  value ? value.replace(new RegExp(`\\s${year}(?!/)`, "g"), "") : value;
 const eventLabelLower =
   factSheet.slug === "sachsen" || factSheet.slug === "thueringen"
     ? "Schuleinführung"
@@ -23,13 +25,13 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
   const hasSummerHolidayRange =
     Boolean(facts.summerHolidays.start) && Boolean(facts.summerHolidays.end);
   const summerHolidaySentence = hasSummerHolidayRange
-    ? `Die Sommerferien ${yearStart} ${locationLabel} liegen vom ${facts.summerHolidays.start} bis ${facts.summerHolidays.end}.`
-    : `Die Sommerferien ${yearStart} ${locationLabel} sind aktuell mit "${facts.summerHolidays.label}" hinterlegt.`;
+    ? `Die Sommerferien ${locationLabel} liegen vom ${removeYear(facts.summerHolidays.start, yearStart)} bis ${removeYear(facts.summerHolidays.end, yearStart)}.`
+    : `Die Sommerferien ${locationLabel} sind aktuell mit "${removeYear(facts.summerHolidays.label, yearStart)}" hinterlegt.`;
   const hasSpecificEnrollmentDate =
     facts.enrollmentLabel !== "Termin folgt" &&
     !facts.enrollmentLabel.includes("später bekanntgegeben");
   const enrollmentSentence = hasSpecificEnrollmentDate
-    ? `Die ${eventLabelLower} ist ${facts.enrollmentLabel}${facts.enrollmentQualifier ? ` (${facts.enrollmentQualifier})` : ""}.`
+    ? `Die ${eventLabelLower} ist ${removeYear(facts.enrollmentLabel, yearStart)}${facts.enrollmentQualifier ? ` (${facts.enrollmentQualifier})` : ""}.`
     : `Der konkrete Termin für die ${eventLabelLower} wird ergänzt, sobald belastbare Angaben vorliegen.`;
   const registrationSentence =
     facts.registration.timingLabel === "Termin wird später bekanntgegeben"
@@ -46,7 +48,7 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
   return {
     schoolYear,
     yearStart,
-    firstSchoolDayLabel: facts.firstSchoolDayLabel,
+    firstSchoolDayLabel: removeYear(facts.firstSchoolDayLabel, yearStart),
     sourceStatus: facts.sourceStatus,
     registrationNote: facts.registration.note,
     summerHolidaySentence,

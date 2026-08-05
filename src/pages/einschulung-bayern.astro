@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
   "Einschulung Bayern: Rechner, Stichtag & Termine 2026 bis 2029";
@@ -13,6 +14,10 @@ const pageDescription =
 const dateModified = "2026-08-04";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-bayern/";
+const bayernFactSheet = getStateFactSheet("bayern");
+const bayernRegistrationUrl =
+  bayernFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://www.km.bayern.de/termine/schulanmeldungen";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -178,6 +183,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>Schuleinschreibung<br />im März</strong>
+            <a
+              class="fact-card-link"
+              href={bayernRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulanmeldungen
+            </a>
           </div>
         </div>
 
@@ -684,6 +697,22 @@ const faqSchema = {
     font-weight: 950;
     line-height: 1.12;
     letter-spacing: -0.035em;
+  }
+
+  .fact-card-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 2px;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
   }
 
   .fact-card-highlight {

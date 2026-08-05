@@ -3,15 +3,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Hamburg 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Hamburg: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Wann ist die Einschulung in Hamburg 2026? Hier findest du Termin, Stichtag 1. Juli, Kann-Kind-Regelung und den kostenlosen Einschulungsrechner.";
+  "Einschulung in Hamburg: Rechner, Stichtag vor dem 1. Juli, Schulstart 2026, Schulanmeldung an der Wunschschule und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-hamburg/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-05";
+const hamburgFactSheet = getStateFactSheet("hamburg");
+const hamburgRegistrationUrl =
+  hamburgFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://www.hamburg.de/service/info/111092521/";
+const hamburgSchoolFinderUrl =
+  hamburgFactSheet.sources.find((source) => source.label.includes("Schulinfosystem"))?.url ??
+  "https://geoportal-hamburg.de/schulinfosystem/?isinitopen=filter";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -42,7 +50,7 @@ const faqSchema = {
       name: "Welcher Einschulungsstichtag gilt in Hamburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie bis zum 1. Juli desselben Kalenderjahres das sechste Lebensjahr vollendet haben. Kinder, die nach dem 1. Juli sechs Jahre alt werden, können auf Antrag vorzeitig eingeschult werden.",
+        text: "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie vor dem 1. Juli desselben Kalenderjahres das sechste Lebensjahr vollendet haben. Praktisch bedeutet das: Der sechste Geburtstag muss spätestens am 30. Juni liegen. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
       },
     },
     {
@@ -50,7 +58,15 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Hamburg 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Hamburg enden 2026 am Mittwoch, 19. August 2026. Der erste Schultag ist Donnerstag, 20. August 2026. Die Einschulungsfeier der ersten Klassen legt die jeweilige Grundschule individuell fest. Häufig starten Erstklässlerinnen und Erstklässler am Montag oder Dienstag nach dem ersten Schultag. Verbindliche Informationen erhältst du bei der zuständigen Grundschule.",
+        text: "Die Sommerferien in Hamburg enden 2026 am Mittwoch, 19. August 2026. Der erste Schultag ist Donnerstag, 20. August 2026. Die Einschulung der ersten Klassen legt die jeweilige Grundschule individuell fest. Verbindliche Informationen erhältst du bei der zuständigen Grundschule.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann ist die Einschulung in Hamburg 2027, 2028 und 2029?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für Hamburg sind die Sommerferien bis 2029/2030 veröffentlicht. Der erste Schultag ist 2027 Donnerstag, 12. August, 2028 Montag, 14. August und 2029 Montag, 13. August. Die Einschulung der ersten Klassen bleibt schulabhängig und wird von der zuständigen Grundschule bekanntgegeben.",
       },
     },
     {
@@ -66,7 +82,7 @@ const faqSchema = {
       name: "Was bedeutet Kann-Kind in Hamburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Als Kann-Kind werden Kinder bezeichnet, die nach dem regulären Stichtag sechs Jahre alt werden und nicht automatisch schulpflichtig sind. In Hamburg betrifft das Kinder, die nach dem 1. Juli sechs Jahre alt werden. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.",
+        text: "Als Kann-Kind werden Kinder bezeichnet, die nicht automatisch schulpflichtig sind, aber auf Antrag vorzeitig eingeschult werden können. In Hamburg betrifft das Kinder, die erst am 1. Juli oder später sechs Jahre alt werden.",
       },
     },
     {
@@ -74,7 +90,7 @@ const faqSchema = {
       name: "Kann mein Kind in Hamburg früher eingeschult werden?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Kinder, die nach dem 1. Juli sechs Jahre alt werden, sind in Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden. Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch, körperlich und sprachlich ausreichend entwickelt ist.",
+        text: "Kinder, die am 1. Juli oder später sechs Jahre alt werden, sind in Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden. Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch, körperlich und sprachlich ausreichend entwickelt ist.",
       },
     },
     {
@@ -83,6 +99,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Wenn Zweifel an der Schulfähigkeit bestehen, solltest du frühzeitig Kontakt mit der zuständigen Grundschule aufnehmen. Die Schule prüft den Entwicklungsstand und informiert über das weitere Verfahren. Verbindliche Auskunft erhältst du bei der zuständigen Grundschule oder beim Schulinformationszentrum Hamburg.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Kann ich mein Kind in Hamburg online zur Grundschule anmelden?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für die Aufnahme in Klasse 1 verweist Hamburg offiziell auf die Anmeldung direkt bei der Wunschschule. Das Schulinfosystem Hamburg hilft Eltern dabei, passende Schulen zu finden; die konkrete Anmeldung und verbindliche Auskunft laufen über die jeweilige Schule.",
       },
     },
     {
@@ -116,18 +140,20 @@ const faqSchema = {
         <h2 class="hero-question">Wann kommt mein Kind in Hamburg in die Schule?</h2>
 
         <p class="lead">
-          Der Einschulungsrechner
-          zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
-          Hamburg gilt der Stichtag 1. Juli. Für das Schuljahr 2026/2027 ist der
-          erste Schultag Donnerstag, 20. August 2026 – die Einschulung der ersten
-          Klassen legt die jeweilige Grundschule fest.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Hamburg werden Kinder schulpflichtig, wenn
+          sie vor dem 1. Juli sechs Jahre alt werden; praktisch ist also der
+          30. Juni die Grenze. Für das Schuljahr 2026/2027 ist der erste Schultag
+          Donnerstag, 20. August 2026. Die Einschulung der ersten Klassen legt die
+          jeweilige Grundschule fest. Die Anmeldung erfolgt in Hamburg direkt bei
+          der Wunschschule.
         </p>
 
         <p class="answer-box">
           Kurzantwort: Der erste Schultag in Hamburg 2026 ist Donnerstag,
           20. August 2026. Die Einschulung wird schulabhängig von der jeweiligen
-          Grundschule festgelegt. Schulpflichtig werden Kinder, die bis zum
-          1. Juli 2026 das sechste Lebensjahr vollendet haben.
+          Grundschule festgelegt. Schulpflichtig werden Kinder, die vor dem
+          1. Juli 2026 sechs Jahre alt sind.
         </p>
 
         <StateEnrollmentCalculator
@@ -161,7 +187,7 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Stichtag</span>
-            <strong>1. Juli</strong>
+            <strong>vor dem<br />1. Juli</strong>
           </div>
 
           <div class="fact-card">
@@ -171,7 +197,15 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Anmeldung</span>
-            <strong>zuständige<br />Grundschule</strong>
+            <strong>Frühjahr vor<br />Einschulung</strong>
+            <a
+              class="fact-card-link"
+              href={hamburgRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grundschule anmelden
+            </a>
           </div>
         </div>
 
@@ -192,25 +226,58 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="hamburg" />
 
         <StateSchoolYearDetails stateSlug="hamburg" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Nächster Schritt nach der Berechnung</p>
+          <h2>Schulanmeldung in Hamburg: Wunschschule finden und anmelden</h2>
+
+          <p>
+            In Hamburg läuft die Anmeldung zur ersten Klasse direkt über die
+            Wunschschule. Eltern erhalten dafür ein Einladungsschreiben; die
+            Anmelderunde findet in der Regel im Frühjahr vor der Einschulung statt.
+            Über das Schulinfosystem Hamburg kannst du passende Grundschulen suchen
+            und die Auswahl der Wunschschulen vorbereiten.
+          </p>
+
+          <div class="registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={hamburgSchoolFinderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Wunschschulen finden
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={hamburgRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grundschule anmelden
+            </a>
+          </div>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Hamburg?</h2>
 
           <p>
             Der Einschulungsrechner prüft das Geburtsdatum deines Kindes und
             vergleicht es mit den Einschulungsregeln in Hamburg. Entscheidend ist
-            der Stichtag 1. Juli. Hat dein Kind bis zu diesem Datum das sechste
-            Lebensjahr vollendet, ist es in Hamburg regulär schulpflichtig.
+            die gesetzliche Grenze vor dem 1. Juli. Hat dein Kind spätestens am
+            30. Juni das sechste Lebensjahr vollendet, ist es in Hamburg regulär
+            schulpflichtig.
           </p>
 
           <p>
             Beispiel: Wird ein Kind am 15. Juni 2020 geboren, wird es am
             15. Juni 2026 sechs Jahre alt. Da dieses Datum vor dem 1. Juli liegt,
-            ist das Kind voraussichtlich für das Schuljahr 2026/2027 regulär
-            schulpflichtig.
+            ist das Kind für das Schuljahr 2026/2027 regulär schulpflichtig.
           </p>
 
           <p>
-            Wird ein Kind dagegen nach dem 1. Juli 2020 geboren, ist es in
+            Wird ein Kind dagegen am 1. Juli 2020 oder später geboren, ist es in
             Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige
             Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.
           </p>
@@ -220,9 +287,11 @@ const faqSchema = {
           <h2>Welcher Einschulungsstichtag gilt in Hamburg?</h2>
 
           <p>
-            Ein Kind wird in Hamburg regulär schulpflichtig, wenn es bis zum
-            1. Juli des jeweiligen Kalenderjahres das sechste Lebensjahr vollendet
-            hat. Die Schulpflicht beginnt dann am 1. August desselben Jahres.
+            Hamburg formuliert die Grenze im Schulgesetz als „vor dem 1. Juli“:
+            Ein Kind wird am 1. August regulär schulpflichtig, wenn es vor dem
+            1. Juli desselben Kalenderjahres sechs Jahre alt geworden ist. Für
+            Eltern heißt das im Rechner: Geburtstag bis einschließlich 30. Juni
+            zählt regulär, Geburtstag am 1. Juli oder später nicht automatisch.
           </p>
         </section>
 
@@ -230,9 +299,9 @@ const faqSchema = {
           <h2>Was bedeutet Kann-Kind in Hamburg?</h2>
 
           <p>
-            Als Kann-Kind werden Kinder bezeichnet, die nach dem regulären Stichtag
-            sechs Jahre alt werden und deshalb nicht automatisch schulpflichtig sind.
-            In Hamburg betrifft das Kinder, die nach dem 1. Juli sechs Jahre alt
+            Als Kann-Kind werden Kinder bezeichnet, die nicht automatisch
+            schulpflichtig sind und trotzdem früher eingeschult werden können. In
+            Hamburg betrifft das Kinder, die am 1. Juli oder später sechs Jahre alt
             werden.
           </p>
 
@@ -247,7 +316,7 @@ const faqSchema = {
           <h2>Kann mein Kind in Hamburg früher eingeschult werden?</h2>
 
           <p>
-            Ja. Kinder, die nach dem 1. Juli sechs Jahre alt werden, können in
+            Ja. Kinder, die am 1. Juli oder später sechs Jahre alt werden, können in
             Hamburg auf Antrag der Sorgeberechtigten vorzeitig eingeschult werden.
             Die Entscheidung hängt davon ab, ob das Kind die Voraussetzungen für
             einen erfolgreichen Schulbesuch erfüllt.
@@ -264,17 +333,39 @@ const faqSchema = {
           <h2>Wie läuft die Schulanmeldung in Hamburg ab?</h2>
 
           <p>
-            Die Schulanmeldung erfolgt über die zuständige Grundschule. Dort erhalten
-            Eltern Informationen zu Terminen, Unterlagen, Ablauf und möglichen
-            Besonderheiten bei Kann-Kindern oder individuellen Entscheidungen.
+            Die Schulanmeldung erfolgt in Hamburg direkt bei der Wunschschule.
+            Eltern erhalten rechtzeitig ein Einladungsschreiben; konkrete Termine
+            werden im November oder Dezember bekanntgegeben und in den Grundschulen
+            ausgehängt. Über das Schulinfosystem Hamburg kannst du passende Schulen
+            im Umfeld suchen und die Wunschschulen für die Anmeldung vorbereiten.
           </p>
 
           <ol class="process-list">
-            <li>Information der zuständigen Grundschule beachten</li>
-            <li>Kind an der zuständigen Grundschule anmelden</li>
+            <li>Bekanntmachung der Anmeldetermine im November oder Dezember beachten</li>
+            <li>Passende Grundschulen im Schulinfosystem Hamburg recherchieren</li>
+            <li>Kind direkt bei der Wunschschule anmelden</li>
             <li>Erforderliche Unterlagen und Nachweise bereithalten</li>
             <li>Bei vorzeitiger Einschulung frühzeitig Beratung einholen</li>
           </ol>
+
+          <div class="inline-actions">
+            <a
+              class="inline-link-button"
+              href={hamburgSchoolFinderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Wunschschulen finden
+            </a>
+            <a
+              class="inline-link-button inline-link-button-muted"
+              href={hamburgRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung ansehen
+            </a>
+          </div>
         </section>
 
         <section class="next-steps-box">
@@ -285,10 +376,8 @@ const faqSchema = {
 
           <p>
             Wenn du jetzt weißt, welches Schuljahr für dein Kind voraussichtlich
-            relevant ist, lohnt sich als Nächstes der Blick auf die praktische
-            Vorbereitung. In unserer Checkliste findest du eine Schritt-für-Schritt-
-            Übersicht zu Unterlagen, Material, Schulweg und Organisation rund um den
-            Schulstart.
+            relevant ist, helfen dir Checkliste und Ratgeber bei Unterlagen,
+            Schulweg und Organisation rund um den Schulstart.
           </p>
 
           <div class="next-steps-actions">
@@ -319,16 +408,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Hamburg: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Hamburg: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Hamburg nutzen. Gib einfach das Geburtsdatum des Kindes ein. Der Rechner
-            zeigt dir sämtliche relevanten Daten für das voraussichtliche Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 und 2029 in Hamburg nutzen. Gib einfach das Geburtsdatum des
+            Kindes ein. Der Rechner zeigt dir das passende Schuljahr und die
+            Schuljahresauswahl darunter ordnet Sommerferien, ersten Schultag,
+            schulabhängige Einschulung und Anmeldung ein.
           </p>
 
           <a class="section-cta-button" href="#hamburgCalculatorForm">
-            Einschulung 2027 für Hamburg berechnen
+            Einschulung in Hamburg berechnen
           </a>
         </section>
 
@@ -358,10 +449,11 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Welcher Einschulungsstichtag gilt in Hamburg?</h3>
               <p>
-                In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie bis
-                zum 1. Juli desselben Kalenderjahres das sechste Lebensjahr
-                vollendet haben. Kinder, die nach dem 1. Juli sechs Jahre alt werden,
-                können auf Antrag vorzeitig eingeschult werden.
+                In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie
+                vor dem 1. Juli desselben Kalenderjahres das sechste Lebensjahr
+                vollendet haben. Praktisch bedeutet das: Geburtstag bis 30. Juni ist
+                regulär, Geburtstag am 1. Juli oder später kann über eine vorzeitige
+                Einschulung geprüft werden.
               </p>
             </article>
 
@@ -371,9 +463,8 @@ const faqSchema = {
                 Die Sommerferien in Hamburg enden 2026 am Mittwoch, 19. August 2026.
                 Der erste Schultag ist Donnerstag, 20. August 2026. Die
                 Einschulungsfeier der ersten Klassen legt die jeweilige Grundschule
-                individuell fest. Häufig starten Erstklässlerinnen und Erstklässler
-                am Montag oder Dienstag nach dem ersten Schultag. Verbindliche
-                Informationen erhältst du bei der zuständigen Grundschule.
+                individuell fest. Verbindliche Informationen erhältst du bei der
+                zuständigen Grundschule.
               </p>
             </article>
 
@@ -392,16 +483,16 @@ const faqSchema = {
               <p>
                 Als Kann-Kind werden Kinder bezeichnet, die nach dem regulären
                 Stichtag sechs Jahre alt werden und nicht automatisch schulpflichtig
-                sind. In Hamburg betrifft das Kinder, die nach dem 1. Juli sechs
-                Jahre alt werden. Eine vorzeitige Einschulung kann auf Antrag der
-                Sorgeberechtigten geprüft werden.
+                sind. In Hamburg betrifft das Kinder, die am 1. Juli oder später
+                sechs Jahre alt werden. Eine vorzeitige Einschulung kann auf Antrag
+                der Sorgeberechtigten geprüft werden.
               </p>
             </article>
 
             <article class="faq-item">
               <h3>Kann mein Kind in Hamburg früher eingeschult werden?</h3>
               <p>
-                Kinder, die nach dem 1. Juli sechs Jahre alt werden, sind in
+                Kinder, die am 1. Juli oder später sechs Jahre alt werden, sind in
                 Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige
                 Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.
                 Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch,
@@ -417,6 +508,18 @@ const faqSchema = {
                 den Entwicklungsstand und informiert über das weitere Verfahren.
                 Verbindliche Auskunft erhältst du bei der zuständigen Grundschule
                 oder beim Schulinformationszentrum Hamburg.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Kann ich mein Kind in Hamburg online zur Grundschule anmelden?</h3>
+              <p>
+                Für die Aufnahme in Klasse 1 verweist Hamburg offiziell auf die
+                Anmeldung direkt bei der Wunschschule. Ein verlässliches Online-
+                Anmeldeportal wie in Sachsen ist dafür aktuell nicht als Eltern-CTA
+                belegbar. Das Schulinfosystem Hamburg hilft dir aber, passende
+                Grundschulen zu finden und die Wunschschulen für die Anmeldung
+                vorzubereiten.
               </p>
             </article>
 
@@ -442,41 +545,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Hamburg">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.hamburg.de/service/info/11330100/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                hamburg.de: Schulinformationszentrum – Einschulung
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.hamburg.de/leben-in-hamburg/ferien-feiertage-termine-378818"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                hamburg.de: Schulferien und Feiertage in Hamburg 2026
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.landesrecht-hamburg.de/bsha/document/jlr-SchulGHArahmen/part/X"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hamburgisches Schulgesetz: § 38 – Beginn der Schulpflicht
-              </a>
-            </div>
+            {hamburgFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -641,6 +722,22 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .quick-facts .fact-card .fact-card-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 2px;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .quick-facts .fact-card .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -692,11 +789,35 @@ const faqSchema = {
 
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .registration-actions,
+  .inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
   }
 
   .retrospective-box {
@@ -750,6 +871,15 @@ const faqSchema = {
     transform: translateY(-1px);
   }
 
+  .registration-actions .next-step-button {
+    flex: 0 1 260px;
+    width: auto;
+    max-width: 260px;
+    min-height: 50px;
+    padding: 13px 18px;
+    font-size: 1rem;
+  }
+
   .next-step-button-primary {
     background: linear-gradient(135deg, #f5bf5b, #e99d25);
   }
@@ -757,6 +887,32 @@ const faqSchema = {
   .next-step-button-secondary {
     background: linear-gradient(135deg, #74d58b, #1f9b4a);
     color: #ffffff;
+  }
+
+  .inline-link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: #1f9b4a;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .inline-link-button-muted {
+    border: 1px solid rgba(129, 97, 38, 0.28);
+    background: linear-gradient(135deg, #f4d28c, #dca247);
+    color: #172033;
+  }
+
+  .inline-link-button-muted:hover {
+    border-color: rgba(129, 97, 38, 0.42);
+    background: linear-gradient(135deg, #f1c56f, #ce9132);
   }
 
   .section-cta-button {
@@ -1002,10 +1158,16 @@ const faqSchema = {
 
     .source-note,
     .seo-explanation-box,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;
       border-radius: 20px;
+    }
+
+    .registration-actions {
+      display: grid;
+      grid-template-columns: 1fr;
     }
 
     
@@ -1013,6 +1175,7 @@ const faqSchema = {
       grid-template-columns: 1fr;
     }
 
+    .registration-actions .next-step-button,
     .next-step-button {
       width: 100%;
       max-width: 100%;

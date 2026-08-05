@@ -11,6 +11,8 @@ interface Props {
 
 const { stateSlug } = Astro.props;
 const factSheet = getStateFactSheet(stateSlug);
+const removeYear = (value: string | null | undefined, year: string) =>
+  value ? value.replace(new RegExp(`\\s${year}(?!/)`, "g"), "") : value;
 const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
   const facts = factSheet.schoolYears[schoolYear];
   const yearStart = schoolYear.split("/")[0];
@@ -32,16 +34,16 @@ const rows = AVAILABLE_SCHOOL_YEARS.map((schoolYear) => {
   return {
     schoolYear,
     yearStart,
-    enrollmentLabel: facts.enrollmentLabel,
+    enrollmentLabel: removeYear(facts.enrollmentLabel, yearStart),
     enrollmentQualifier: facts.enrollmentQualifier,
-    firstSchoolDayLabel: facts.firstSchoolDayLabel,
+    firstSchoolDayLabel: removeYear(facts.firstSchoolDayLabel, yearStart),
     summerHolidaysLabel,
-    summerHolidaysStart: facts.summerHolidays.start,
-    summerHolidaysEnd: facts.summerHolidays.end,
+    summerHolidaysStart: removeYear(facts.summerHolidays.start, yearStart),
+    summerHolidaysEnd: removeYear(facts.summerHolidays.end, yearStart),
     registrationLabel: hasSpecificRegistration ? facts.registration.timingLabel : null,
     registrationSourceLabel: facts.registration.sourceLabel,
     registrationSourceUrl: facts.registration.sourceUrl,
-    note,
+    note: removeYear(note, yearStart),
     sourceStatus: facts.sourceStatus,
   };
 });

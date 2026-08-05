@@ -3,15 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Schuleinführung Sachsen 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Sachsen: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Schuleinführung Sachsen 2026: Termin 15. August, erster Schultag 17. August. Stichtag 30. Juni. Jetzt kostenlos berechnen.";
+  "Einschulung in Sachsen: Rechner, Stichtag 30. Juni, Online-Schulanmeldung über Amt24, Schuleinführung 2026 bis 2029 und offizielle Termine.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-sachsen/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-05";
+const sachsenFactSheet = getStateFactSheet("sachsen");
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +52,15 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Sachsen 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Für Sachsen ist die Schuleinführung im Schuljahr 2026/2027 offiziell für Samstag, 15. August 2026, genannt. Der erste reguläre Schultag ist Montag, 17. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Für Sachsen ist die Schuleinführung im Schuljahr 2026/2027 offiziell für Samstag, 15. August 2026 genannt. Der erste reguläre Schultag ist Montag, 17. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Wann ist die Einschulung in Sachsen 2027, 2028 und 2029?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Für Sachsen sind die Schuleinführungstermine offiziell veröffentlicht: Samstag, 21. August 2027, Samstag, 2. September 2028 und Samstag, 1. September 2029. Der erste Schultag ist jeweils der darauffolgende Montag.",
       },
     },
     {
@@ -66,7 +76,7 @@ const faqSchema = {
       name: "Was bedeutet Kann-Kind in Sachsen?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Als Kann-Kind gilt in Sachsen ein Kind, das nach dem Stichtag 30. Juni sechs Jahre alt wird und deshalb nicht automatisch schulpflichtig ist. Eine frühere Einschulung kann auf Antrag der Eltern geprüft werden, wenn das Kind den erforderlichen Entwicklungsstand für den Schulbesuch besitzt.",
+        text: "In Sachsen gilt der 30. Juni als regulärer Stichtag. Kinder, die bis zum 30. September sechs Jahre alt werden, können durch Anmeldung der Eltern ebenfalls schulpflichtig werden. Jüngere Kinder können auf Antrag aufgenommen werden, wenn der erforderliche Entwicklungsstand vorliegt.",
       },
     },
     {
@@ -74,7 +84,15 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Sachsen statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Schulanmeldung findet in Sachsen in der Regel im Zeitraum vom 1. August bis zum 15. September im Jahr vor der Einschulung statt. Ort und Zeit geben die Städte und Gemeinden im Mai bekannt.",
+        text: "Die Schulanmeldung findet in Sachsen in der Regel im Zeitraum vom 1. August bis zum 15. September im Jahr vor der Einschulung statt. Ort und Zeit geben die Städte und Gemeinden im Mai bekannt. Seit dem 1. August 2026 ist erstmals auch eine digitale Schulanmeldung über Amt24 möglich.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Kann ich mein Kind in Sachsen online zur Schule anmelden?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ja. Seit dem 1. August 2026 ist in Sachsen erstmals eine digitale Schulanmeldung möglich. Eltern können die Schulanmeldung online starten; der Online-Dienst prüft die zuständige Stelle und die Voraussetzungen.",
       },
     },
     {
@@ -109,37 +127,36 @@ const faqSchema = {
         <p class="state-kicker">Sachsen</p>
 
         <h1>
-          <span class="headline-line headline-line-state">Schuleinführung in Sachsen:</span>
+          <span class="headline-line headline-line-state">Einschulung in Sachsen:</span>
           <span class="headline-line headline-line-year">Rechner, Stichtag & Termine 2026 bis 2029</span>
         </h1>
 
         <h2 class="hero-question">Wann kommt mein Kind in Sachsen in die Schule?</h2>
 
         <p class="lead">
-          Der Einschulungsrechner
-          zeigt dir anhand des Geburtsdatums das voraussichtliche Schuljahr. In
-          Sachsen gilt der Stichtag 30. Juni. Für das Schuljahr 2026/2027 ist die
-          Schuleinführung für Samstag, 15. August 2026 vorgesehen – der erste
-          Schultag ist Montag, 17. August 2026.
+          Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
+          voraussichtliche Schuljahr. In Sachsen gilt der Stichtag 30. Juni. Für
+          Kinder mit Geburtstag bis 30. September gibt es außerdem eine besondere
+          Möglichkeit über die Anmeldung. Seit dem 1. August 2026 können Eltern die
+          Schulanmeldung erstmals auch online über Amt24 starten.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Schuleinführung in Sachsen 2026 ist für Samstag,
-          15. August 2026 vorgesehen. Der erste reguläre Schultag ist Montag,
+          Kurzantwort: Die Schuleinführung in Sachsen 2026 ist Samstag,
+          15. August 2026. Der erste reguläre Schultag ist Montag,
           17. August 2026. Schulpflichtig werden Kinder, die bis zum 30. Juni 2026
-          sechs Jahre alt werden.
+          sechs Jahre alt werden; Kinder mit Geburtstag bis 30. September können
+          durch Anmeldung der Eltern ebenfalls schulpflichtig werden.
         </p>
 
-        <div id="sachsenCalculatorForm">
-          <StateEnrollmentCalculator
-            stateName="Sachsen"
-            stateSlug="sachsen"
-            calculatorKicker="Sachsen-Rechner"
-            resultKicker="Sachsen-Ergebnis"
-            headline="Einschulung in Sachsen berechnen"
-            intro="Gib das Geburtsdatum ein und erfahre, für welches Schuljahr dein Kind in Sachsen voraussichtlich schulpflichtig wird."
-          />
-        </div>
+        <StateEnrollmentCalculator
+          stateName="Sachsen"
+          stateSlug="sachsen"
+          calculatorKicker="Sachsen-Rechner"
+          resultKicker="Sachsen-Ergebnis"
+          headline="Einschulung in Sachsen berechnen"
+          intro="Gib das Geburtsdatum ein und erfahre, für welches Schuljahr dein Kind in Sachsen voraussichtlich schulpflichtig wird."
+        />
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Sachsen">
           <div class="fact-card fact-card-highlight">
@@ -168,12 +185,20 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Sonderregel</span>
-            <strong>Kann-Kind auf Antrag</strong>
+            <strong>Anmeldung bis<br />30. September</strong>
           </div>
 
           <div class="fact-card">
             <span>Anmeldung</span>
-            <strong>1. August bis<br />15. September des Vorjahres</strong>
+            <strong>1. August bis<br />15. September</strong>
+            <a
+              class="fact-card-link"
+              href="https://amt24.sachsen.de/zufi/leistungen/6000057"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulanmeldung online
+            </a>
           </div>
         </div>
 
@@ -194,6 +219,36 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="sachsen" />
 
         <StateSchoolYearDetails stateSlug="sachsen" />
+
+        <section class="online-registration-box">
+          <p class="online-registration-kicker">Nächster Schritt nach der Berechnung</p>
+          <h2>Schulanmeldung online in Sachsen</h2>
+
+          <p>
+            Wenn der Rechner das passende Schuljahr zeigt, ist die Schulanmeldung der
+            nächste konkrete Schritt. Für Sachsen ist dafür der Zeitraum vom
+            1. August bis zum 15. September im Jahr vor der Einschulung wichtig.
+            Seit dem 1. August 2026 können Eltern die Anmeldung erstmals auch online
+            starten.
+          </p>
+
+          <p>
+            Die Online-Schulanmeldung ist besonders relevant für Kinder, die 2027,
+            2028 oder 2029 eingeschult werden. Der Online-Dienst führt zur
+            zuständigen Stelle und prüft, ob die digitale Anmeldung im konkreten Fall
+            genutzt werden kann.
+          </p>
+
+          <a
+            class="section-cta-button"
+            href="https://amt24.sachsen.de/zufi/leistungen/6000057"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Schulanmeldung online
+          </a>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Sachsen?</h2>
 
@@ -207,15 +262,16 @@ const faqSchema = {
           <p>
             Beispiel: Wird ein Kind am 15. Juni 2020 geboren, wird es vor dem
             Stichtag 30. Juni 2026 sechs Jahre alt. Damit ist das Kind in Sachsen
-            regulär schulpflichtig und voraussichtlich für das Schuljahr 2026/2027
-            vorgesehen.
+            regulär schulpflichtig; das relevante Schuljahr ist 2026/2027.
           </p>
 
           <p>
             Wird ein Kind dagegen am 1. Juli 2020 oder später geboren, fällt es nicht
-            mehr unter den Stichtag für das Schuljahr 2026/2027. Eine frühere
-            Einschulung kann auf Antrag der Eltern geprüft werden, wenn das Kind den
-            erforderlichen Entwicklungsstand für den Schulbesuch besitzt.
+            mehr unter den regulären Stichtag für das Schuljahr 2026/2027. Wird es
+            bis zum 30. September 2026 sechs Jahre alt, kann es durch Anmeldung der
+            Eltern ebenfalls schulpflichtig werden. Für jüngere Kinder kann eine
+            Aufnahme auf Antrag geprüft werden, wenn der erforderliche
+            Entwicklungsstand vorliegt.
           </p>
         </section>
 
@@ -243,9 +299,11 @@ const faqSchema = {
           <p>
             Maßgeblich für die reguläre Schulpflicht ist in Sachsen der 30. Juni.
             Kinder, die nach diesem Stichtag sechs Jahre alt werden, sind nicht
-            automatisch schulpflichtig. Eine frühere Einschulung kann auf Antrag der
-            Eltern geprüft werden, wenn das Kind den erforderlichen geistigen und
-            körperlichen Entwicklungsstand für den Schulbesuch besitzt.
+            automatisch über den regulären Stichtag schulpflichtig. Werden sie aber
+            bis zum 30. September sechs Jahre alt, können sie durch Anmeldung der
+            Eltern ebenfalls schulpflichtig werden. Bei jüngeren Kindern kann eine
+            Aufnahme auf Antrag geprüft werden, wenn der erforderliche geistige und
+            körperliche Entwicklungsstand für den Schulbesuch vorliegt.
           </p>
 
           <p>
@@ -267,9 +325,17 @@ const faqSchema = {
             Grundschulen im Mai bekannt.
           </p>
 
+          <p>
+            Neu ist die digitale Schulanmeldung: Ab dem 1. August 2026 können Eltern
+            ihr Kind in Sachsen erstmals auch online über Amt24 anmelden. Das ist
+            besonders für die Anmeldung zur Einschulung 2027/2028 relevant; die
+            Voraussetzungen und die zuständige Stelle werden im Online-Dienst geprüft.
+          </p>
+
           <ol class="process-list">
             <li>Bekanntmachung von Stadt oder Gemeinde im Mai beachten</li>
             <li>Kind im Zeitraum vom 1. August bis 15. September anmelden</li>
+            <li>Online-Anmeldung über Amt24 prüfen</li>
             <li>Erforderliche Unterlagen bereithalten</li>
             <li>Schulaufnahmegespräch und weitere Hinweise der Grundschule beachten</li>
           </ol>
@@ -280,17 +346,24 @@ const faqSchema = {
 
           <p>
             Wenn du jetzt weißt, welches Schuljahr für dein Kind voraussichtlich
-            relevant ist, lohnt sich als Nächstes der Blick auf die praktische
-            Vorbereitung. In unserer Checkliste findest du eine Schritt-für-Schritt-
-            Übersicht zu Unterlagen, Material, Schulweg und Organisation rund um den
-            Schulstart.
+            relevant ist, prüfe zuerst die Schulanmeldung. Danach lohnt sich der
+            Blick auf die praktische Vorbereitung: Unterlagen, Material, Schulweg und
+            Organisation rund um den Schulstart.
           </p>
 
           <div class="next-steps-actions">
-            <a class="next-step-button next-step-button-primary" href="/einschulung-checkliste/">
+            <a
+              class="next-step-button next-step-button-primary"
+              href="https://amt24.sachsen.de/zufi/leistungen/6000057"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulanmeldung online
+            </a>
+            <a class="next-step-button next-step-button-secondary" href="/einschulung-checkliste/">
               Zur Einschulungs-Checkliste
             </a>
-            <a class="next-step-button next-step-button-secondary" href="/einschulung/">
+            <a class="next-step-button next-step-button-tertiary" href="/einschulung/">
               Ratgeber zur Einschulung lesen
             </a>
           </div>
@@ -311,17 +384,18 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Schuleinführung 2027 in Sachsen: Kann ich das schon berechnen?</h2>
+          <h2>Schuleinführung 2027 bis 2029 in Sachsen: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Schuleinführung 2027
-            in Sachsen nutzen. Gib einfach das Geburtsdatum deines Kindes ein. Der
-            Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Schuleinführung 2027,
+            2028 und 2029 in Sachsen nutzen. Gib einfach das Geburtsdatum deines
+            Kindes ein. Der Rechner zeigt dir die relevanten Daten für das berechnete
+            Schuljahr. Für Sachsen sind die Schuleinführung, der erste Schultag und
+            die Sommerferien 2027 bis 2029 bereits offiziell veröffentlicht.
           </p>
 
           <a class="section-cta-button" href="#sachsenCalculatorForm">
-            Schuleinführung 2027 für Sachsen berechnen
+            Schuleinführung in Sachsen berechnen
           </a>
         </section>
 
@@ -361,9 +435,19 @@ const faqSchema = {
               <h3>Wann ist die Einschulung in Sachsen 2026?</h3>
               <p>
                 Für Sachsen ist die Schuleinführung im Schuljahr 2026/2027 offiziell
-                für Samstag, 15. August 2026, genannt. Der erste reguläre Schultag
+                für Samstag, 15. August 2026 genannt. Der erste reguläre Schultag
                 ist Montag, 17. August 2026. Den konkreten Ablauf legt die zuständige
                 Grundschule fest.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Wann ist die Schuleinführung in Sachsen 2027, 2028 und 2029?</h3>
+              <p>
+                Die offiziellen Schuljahrestermine nennen Samstag, 21. August 2027,
+                Samstag, 2. September 2028 und Samstag, 1. September 2029 als
+                Schuleinführung. Der erste reguläre Schultag ist jeweils der Montag
+                danach.
               </p>
             </article>
 
@@ -379,11 +463,11 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Was bedeutet Kann-Kind in Sachsen?</h3>
               <p>
-                Als Kann-Kind gilt in Sachsen ein Kind, das nach dem
-                Stichtag 30. Juni sechs Jahre alt wird und deshalb nicht automatisch
-                schulpflichtig ist. Eine frühere Einschulung kann auf Antrag der
-                Eltern geprüft werden, wenn das Kind den erforderlichen
-                Entwicklungsstand für den Schulbesuch besitzt.
+                Nach dem regulären Stichtag 30. Juni gibt es in Sachsen eine
+                wichtige Besonderheit: Kinder, die bis zum 30. September sechs Jahre
+                alt werden, können durch Anmeldung der Eltern ebenfalls
+                schulpflichtig werden. Für jüngere Kinder kann eine Aufnahme auf
+                Antrag geprüft werden.
               </p>
             </article>
 
@@ -392,7 +476,19 @@ const faqSchema = {
               <p>
                 Die Schulanmeldung findet in Sachsen in der Regel im Zeitraum vom
                 1. August bis zum 15. September im Jahr vor der Einschulung statt.
-                Ort und Zeit geben die Städte und Gemeinden im Mai bekannt.
+                Ort und Zeit geben die Städte und Gemeinden im Mai bekannt. Seit dem
+                1. August 2026 gibt es zusätzlich die Möglichkeit, die
+                Schulanmeldung online über Amt24 zu starten.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Kann ich mein Kind in Sachsen online zur Schule anmelden?</h3>
+              <p>
+                Ja. Seit dem 1. August 2026 ist in Sachsen erstmals eine digitale
+                Schulanmeldung möglich. Eltern können die Schulanmeldung online
+                starten; der Online-Dienst führt zur zuständigen Stelle und prüft die
+                Voraussetzungen.
               </p>
             </article>
 
@@ -427,41 +523,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Sachsen">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.schule.sachsen.de/aufnahme-in-die-schule-4012.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                sachsen.de: Aufnahme in die Schule
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.schule.sachsen.de/schuljahrestermine-4793.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                sachsen.de: Schuljahrestermine und Schuleinführung
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.recht.sachsen.de/vorschrift/4192.27"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                recht.sachsen.de: Sächsisches Schulgesetz § 27
-              </a>
-            </div>
+            {sachsenFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -627,6 +701,20 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -679,12 +767,28 @@ const faqSchema = {
   .example-box,
   .source-note,
   .seo-explanation-box,
+  .online-registration-box,
   .next-steps-box,
   .retrospective-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .online-registration-box {
+    border-color: rgba(31, 155, 74, 0.2);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .online-registration-kicker {
+    margin: 0 0 12px;
+    color: #26734d;
+    font-size: 0.82rem;
+    font-weight: 950;
+    letter-spacing: 0.14em;
+    line-height: 1.16;
+    text-transform: uppercase;
   }
 
   .section-cta-button {
@@ -764,7 +868,7 @@ const faqSchema = {
 
   .next-steps-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-top: 24px;
   }
@@ -797,6 +901,12 @@ const faqSchema = {
   .next-step-button-secondary {
     background: linear-gradient(135deg, #74d58b, #1f9b4a);
     color: #ffffff;
+  }
+
+  .next-step-button-tertiary {
+    border: 1px solid rgba(31, 155, 74, 0.2);
+    background: rgba(255, 255, 255, 0.78);
+    color: #26734d;
   }
 
   .faq-list {
@@ -948,6 +1058,10 @@ const faqSchema = {
       line-height: 1.14;
     }
 
+    .fact-card-link {
+      font-size: 0.92rem;
+    }
+
     section {
       margin-top: 30px;
       padding-top: 28px;
@@ -971,6 +1085,7 @@ const faqSchema = {
     .example-box,
     .source-note,
     .seo-explanation-box,
+    .online-registration-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;
