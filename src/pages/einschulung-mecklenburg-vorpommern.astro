@@ -3,15 +3,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Mecklenburg-Vorpommern 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Mecklenburg-Vorpommern 2026 bis 2029: Termine, Anmeldung & Rechner";
 
 const pageDescription =
-  "Einschulung Mecklenburg-Vorpommern 2026: Termin 22. August, erster Schultag 24. August. Stichtag 30. Juni. Jetzt kostenlos berechnen.";
+  "Einschulung Mecklenburg-Vorpommern: Stichtag 30. Juni, Anmeldung bis 31. Oktober, erster Schultag und Schuljahre 2026/2027 bis 2029/2030.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-mecklenburg-vorpommern/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-06";
+
+const mvFactSheet = getStateFactSheet("mecklenburg-vorpommern");
+const mvRegistrationUrl =
+  mvFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/";
+const mvTransitionUrl =
+  "https://www.regierung-mv.de/Landesregierung/bm/Kindertagesfoerderung/Uebergang-in-die-Schule/Von-der-Kita-in-die-Schule/";
+const mvSchoolSearchUrl =
+  "https://www.laiv-mv.de/Statistik/Zahlen-und-Fakten/Gesellschaft-%26-Staat/Bildung-und-Kultur/Atlanten/";
+const mvSchoolOfficesUrl =
+  "https://www.regierung-mv.de/Landesregierung/bm/Ministerium/Beh%C3%B6rden-%26-Institutionen/Staatliche-Schul%C3%A4mter";
+const mvEnrollmentCelebrationUrl =
+  "https://www.regierung-mv.de/Landesregierung/bm/Schule/Unterricht/Einschulung/";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +64,7 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Mecklenburg-Vorpommern 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Mecklenburg-Vorpommern enden 2026 am Samstag, 22. August 2026. Die Einschulung findet voraussichtlich ebenfalls an diesem Tag statt. Der erste reguläre Schultag ist Montag, 24. August 2026. Den konkreten Ablauf legt die zuständige Grundschule fest.",
+        text: "Die Sommerferien in Mecklenburg-Vorpommern enden 2026 am Samstag, 22. August 2026. Die Einschulungsfeier findet nach den Landesinformationen entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt. Den konkreten Termin legt die Schulkonferenz der Schule fest. Der erste reguläre Schultag ist Montag, 24. August 2026.",
       },
     },
     {
@@ -58,7 +72,7 @@ const faqSchema = {
       name: "Wann beginnt die Grundschule in Mecklenburg-Vorpommern 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Mecklenburg-Vorpommern Montag, 24. August 2026. Die Einschulung findet voraussichtlich Samstag, 22. August 2026 statt.",
+        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Mecklenburg-Vorpommern Montag, 24. August 2026. Die Einschulungsfeier wird schulabhängig festgelegt und kann am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche liegen.",
       },
     },
     {
@@ -74,7 +88,15 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Mecklenburg-Vorpommern statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Schulanmeldung erfolgt in Mecklenburg-Vorpommern bei der zuständigen Grundschule. Die konkreten Termine, benötigten Unterlagen und weiteren Schritte gibt die Schule oder der Schulträger bekannt. Zum Einschulungsverfahren gehört in der Regel auch die schulärztliche Untersuchung.",
+        text: "Die Schulanmeldung muss in Mecklenburg-Vorpommern bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Zuständig ist die örtlich zuständige Grundschule in staatlicher Trägerschaft. Das gilt auch dann, wenn eine freie Schule gewünscht ist.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Welche Grundschule ist in Mecklenburg-Vorpommern zuständig?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Zuständig ist grundsätzlich die Grundschule im Schulbezirk beziehungsweise Einzugsbereich des Wohnorts. Die Schulträger legen die Einzugsbereiche fest; bei Unsicherheit helfen Schule, Schulträger oder Staatliches Schulamt weiter.",
       },
     },
     {
@@ -118,15 +140,17 @@ const faqSchema = {
           Der
           Einschulungsrechner zeigt dir anhand des Geburtsdatums das voraussichtliche
           Schuljahr. In Mecklenburg-Vorpommern gilt der Stichtag 30. Juni. Für das
-          Schuljahr 2026/2027 fällt die Einschulung voraussichtlich auf Samstag,
-          22. August 2026 – der erste Schultag ist Montag, 24. August 2026.
+          Schuljahr 2026/2027 ist der erste reguläre Schultag Montag,
+          24. August 2026. Die Einschulungsfeier ist schulabhängig: Sie liegt nach
+          Landesangaben am letzten Samstag der Sommerferien oder am Ende der ersten
+          Schulwoche.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Mecklenburg-Vorpommern 2026 ist
-          voraussichtlich für Samstag, 22. August 2026 vorgesehen. Der erste reguläre
-          Schultag ist Montag, 24. August 2026. Schulpflichtig werden Kinder, die bis
-          zum 30. Juni 2026 sechs Jahre alt werden.
+          Kurzantwort: Schulpflichtig werden Kinder, die bis zum 30. Juni 2026 sechs
+          Jahre alt werden. Der erste reguläre Schultag ist Montag, 24. August 2026.
+          Die Einschulungsfeier legt die Schule fest; möglich ist der letzte Samstag
+          der Sommerferien oder das Ende der ersten Schulwoche.
         </p>
 
         <div id="mecklenburgVorpommernCalculatorForm">
@@ -143,7 +167,7 @@ const faqSchema = {
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Mecklenburg-Vorpommern">
           <div class="fact-card fact-card-highlight">
             <span>Einschulung 2026</span>
-            <strong>Samstag,<br />22. August</strong>
+            <strong>schulabhängig,<br />ab 22. August</strong>
           </div>
 
           <div class="fact-card fact-card-highlight">
@@ -172,7 +196,15 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Anmeldung</span>
-            <strong>zuständige<br />Grundschule</strong>
+            <strong>bis 31. Oktober</strong>
+            <a
+              class="fact-card-link"
+              href={mvRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              zuständige Grundschule
+            </a>
           </div>
         </div>
 
@@ -193,6 +225,38 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="mecklenburg-vorpommern" />
 
         <StateSchoolYearDetails stateSlug="mecklenburg-vorpommern" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Anmeldung in Mecklenburg-Vorpommern</p>
+          <h2>Wo melde ich mein Kind an?</h2>
+
+          <p>
+            Die Anmeldung erfolgt bis zum 31. Oktober des Jahres vor Beginn der
+            Schulpflicht bei der örtlich zuständigen Grundschule in staatlicher
+            Trägerschaft. Das gilt auch dann, wenn dein Kind später eine freie
+            Schule besuchen soll.
+          </p>
+
+          <div class="registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={mvRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung ansehen
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={mvSchoolSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schule suchen
+            </a>
+          </div>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Mecklenburg-Vorpommern?</h2>
 
@@ -258,21 +322,58 @@ const faqSchema = {
         </section>
 
         <section>
+          <h2>Welche Grundschule ist in Mecklenburg-Vorpommern zuständig?</h2>
+
+          <p>
+            Zuständig ist grundsätzlich die Grundschule im Schulbezirk oder
+            Einzugsbereich des Wohnorts. Die Schulträger legen diese Bereiche fest.
+            Wenn du unsicher bist, helfen die Schule, der Schulträger oder das
+            zuständige Staatliche Schulamt weiter.
+          </p>
+
+          <p>
+            Wichtig: Auch wenn du eine freie Schule bevorzugst, verlangt
+            Mecklenburg-Vorpommern parallel die Anmeldung an der örtlich zuständigen
+            staatlichen Grundschule.
+          </p>
+
+          <div class="registration-actions">
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={mvSchoolSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulstandorte suchen
+            </a>
+            <a
+              class="next-step-button next-step-button-primary"
+              href={mvSchoolOfficesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Staatliche Schulämter
+            </a>
+          </div>
+        </section>
+
+        <section>
           <h2>Wie läuft die Schulanmeldung in Mecklenburg-Vorpommern ab?</h2>
 
           <p>
-            Die Schulanmeldung erfolgt in Mecklenburg-Vorpommern bei der zuständigen
-            Grundschule. Die konkreten Termine, benötigten Unterlagen und weiteren
-            Schritte gibt die Schule oder der Schulträger bekannt. Zum
-            Einschulungsverfahren gehört in der Regel auch die schulärztliche
-            Untersuchung.
+            Die Schulanmeldung muss in Mecklenburg-Vorpommern bis zum 31. Oktober
+            des Jahres vor Beginn der Schulpflicht erfolgen. Der Schulträger oder
+            die Schule informiert über konkrete Termine, benötigte Unterlagen und
+            den Ablauf, zum Beispiel über Internetseiten, Bekanntmachungen oder die
+            Kindertageseinrichtung.
           </p>
 
           <ol class="process-list">
-            <li>Informationen der zuständigen Grundschule oder des Schulträgers beachten</li>
-            <li>Kind zur Schulanmeldung vorstellen oder anmelden</li>
-            <li>Erforderliche Unterlagen bereithalten</li>
-            <li>Schulärztliche Untersuchung und weitere Hinweise der Schule beachten</li>
+            <li>Örtlich zuständige staatliche Grundschule klären</li>
+            <li>Anmeldehinweise des Schulträgers oder der Schule beachten</li>
+            <li>Kind bis zum 31. Oktober für das kommende Schuljahr anmelden</li>
+            <li>Erforderliche Unterlagen und Hinweise zur Schulaufnahme bereithalten</li>
+            <li>Schulärztliche Einschulungsuntersuchung wahrnehmen</li>
           </ol>
         </section>
 
@@ -312,17 +413,62 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Mecklenburg-Vorpommern: Kann ich das schon berechnen?</h2>
+          <h2>Was ist in Mecklenburg-Vorpommern besonders wichtig?</h2>
+
+          <div class="mv-specials-grid">
+            <article class="mv-special-item">
+              <h3>Anmeldung bis 31. Oktober</h3>
+              <p>
+                Die Anmeldung muss im Jahr vor Beginn der Schulpflicht erfolgen.
+                Für das Schuljahr 2027/2028 ist also der 31. Oktober 2026 maßgeblich.
+              </p>
+            </article>
+
+            <article class="mv-special-item">
+              <h3>Staatliche Grundschule bleibt zuständig</h3>
+              <p>
+                Auch bei gewünschter freier Schule ist die örtlich zuständige
+                staatliche Grundschule der zentrale Anmeldepunkt.
+              </p>
+            </article>
+
+            <article class="mv-special-item">
+              <h3>Einschulungsfeier ist schulabhängig</h3>
+              <p>
+                Die Feier liegt am letzten Samstag der Sommerferien oder am Ende der
+                ersten Schulwoche. Den konkreten Termin legt die Schulkonferenz fest.
+              </p>
+              <a href={mvEnrollmentCelebrationUrl} target="_blank" rel="noopener noreferrer">
+                Landesinformation zur Einschulung
+              </a>
+            </article>
+
+            <article class="mv-special-item">
+              <h3>Schulärztliche Untersuchung</h3>
+              <p>
+                Zur Aufnahme gehört die schulärztliche Einschulungsuntersuchung.
+                Die Schule veranlasst die nächsten Schritte im Verfahren.
+              </p>
+              <a href={mvTransitionUrl} target="_blank" rel="noopener noreferrer">
+                Übergang Kita und Schule
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>Einschulung 2027 bis 2029 in Mecklenburg-Vorpommern: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Mecklenburg-Vorpommern nutzen. Gib einfach das Geburtsdatum deines Kindes
-            ein. Der Rechner zeigt dir sämtliche relevanten Daten für das
-            voraussichtliche Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 oder 2029 in Mecklenburg-Vorpommern nutzen. Gib einfach das
+            Geburtsdatum deines Kindes ein. Der Rechner zeigt dir das
+            voraussichtliche Schuljahr und ordnet die bereits bestätigten Ferien,
+            ersten Schultage und Anmeldefristen ein.
           </p>
 
           <a class="section-cta-button" href="#mecklenburgVorpommernCalculatorForm">
-            Einschulung 2027 für Mecklenburg-Vorpommern berechnen
+            Einschulung für Mecklenburg-Vorpommern berechnen
           </a>
         </section>
 
@@ -362,10 +508,10 @@ const faqSchema = {
               <h3>Wann ist die Einschulung in Mecklenburg-Vorpommern 2026?</h3>
               <p>
                 Die Sommerferien in Mecklenburg-Vorpommern enden 2026 am Samstag,
-                22. August 2026. Die Einschulung findet voraussichtlich ebenfalls an
-                diesem Tag statt. Der erste reguläre Schultag ist Montag,
-                24. August 2026.<br />
-                Den konkreten Ablauf legt die zuständige Grundschule fest.
+                22. August 2026. Die Einschulungsfeier findet entweder am letzten
+                Samstag der Sommerferien oder am Ende der ersten Schulwoche statt.
+                Den konkreten Termin legt die Schulkonferenz fest. Der erste
+                reguläre Schultag ist Montag, 24. August 2026.
               </p>
             </article>
 
@@ -373,8 +519,8 @@ const faqSchema = {
               <h3>Wann beginnt die Grundschule in Mecklenburg-Vorpommern 2026?</h3>
               <p>
                 Der erste reguläre Schultag im Schuljahr 2026/2027 ist in
-                Mecklenburg-Vorpommern Montag, 24. August 2026. Die Einschulung
-                findet voraussichtlich Samstag, 22. August 2026 statt.
+                Mecklenburg-Vorpommern Montag, 24. August 2026. Die Einschulungsfeier
+                wird schulabhängig festgelegt.
               </p>
             </article>
 
@@ -393,11 +539,20 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann findet die Schulanmeldung in Mecklenburg-Vorpommern statt?</h3>
               <p>
-                Die Schulanmeldung erfolgt in Mecklenburg-Vorpommern bei der
-                zuständigen Grundschule. Die konkreten Termine, benötigten Unterlagen
-                und weiteren Schritte gibt die Schule oder der Schulträger bekannt.
-                Zum Einschulungsverfahren gehört in der Regel auch die schulärztliche
-                Untersuchung.
+                Die Schulanmeldung muss bis zum 31. Oktober des Jahres vor Beginn
+                der Schulpflicht erfolgen. Zuständig ist die örtlich zuständige
+                Grundschule in staatlicher Trägerschaft. Das gilt auch dann, wenn
+                dein Kind eine freie Schule besuchen soll.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Welche Grundschule ist in Mecklenburg-Vorpommern zuständig?</h3>
+              <p>
+                Zuständig ist grundsätzlich die Grundschule im Schulbezirk oder
+                Einzugsbereich deines Wohnorts. Die Schulträger legen die
+                Einzugsbereiche fest; bei Unsicherheit helfen Schule, Schulträger
+                oder Staatliches Schulamt weiter.
               </p>
             </article>
 
@@ -432,41 +587,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Mecklenburg-Vorpommern">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.regierung-mv.de/Landesregierung/bm/Schule/Unterricht/Einschulung/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Regierungsportal Mecklenburg-Vorpommern: Einschulung
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.landesrecht-mv.de/bsmv/document/jlr-SchulGMV2010V15P43"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Landesrecht Mecklenburg-Vorpommern: § 43 Beginn der Schulpflicht
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2025_26.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Kultusministerkonferenz: Ferientermine Schuljahr 2025/2026
-              </a>
-            </div>
+            {mvFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -631,6 +764,19 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .fact-card-link {
+    color: #26734d;
+    font-size: clamp(0.94rem, 1vw, 1rem);
+    font-weight: 850;
+    line-height: 1.32;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -683,12 +829,28 @@ const faqSchema = {
   .example-box,
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box,
   .retrospective-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 127, 67, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .section-cta-button {
@@ -764,6 +926,49 @@ const faqSchema = {
   .process-list li::marker {
     color: #816126;
     font-weight: 950;
+  }
+
+  .registration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .registration-actions .next-step-button {
+    flex: 0 1 300px;
+    width: auto;
+    max-width: 300px;
+    white-space: nowrap;
+  }
+
+  .mv-specials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-top: 22px;
+  }
+
+  .mv-special-item {
+    padding: 20px;
+    border: 1px solid rgba(42, 35, 21, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+  }
+
+  .mv-special-item p {
+    margin-top: 12px;
+  }
+
+  .mv-special-item a {
+    color: #26734d;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .mv-special-item a:hover {
+    color: #1f5f3f;
   }
 
   .next-steps-actions {
@@ -891,6 +1096,10 @@ const faqSchema = {
     .quick-facts {
       grid-template-columns: 1fr;
     }
+
+    .mv-specials-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 520px) {
@@ -975,6 +1184,7 @@ const faqSchema = {
     .example-box,
     .source-note,
     .seo-explanation-box,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;

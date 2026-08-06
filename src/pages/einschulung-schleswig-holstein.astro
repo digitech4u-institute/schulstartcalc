@@ -3,15 +3,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Schleswig-Holstein 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Schleswig-Holstein: Rechner, Anmeldung & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Schleswig-Holstein 2026: Termin 19. August, erster Schultag 17. August. Stichtag 30. Juni. Jetzt kostenlos berechnen.";
+  "Einschulung in Schleswig-Holstein: Rechner, Stichtag 30. Juni, Anmeldung, Schuleingangsuntersuchung, Wohnbezirk und offizielle Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-schleswig-holstein/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-06";
+const shFactSheet = getStateFactSheet("schleswig-holstein");
+const shEnrollmentUrl =
+  shFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung";
+const shSchoolSearchUrl =
+  "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/III/Service/Schulsuche/schule_node.html";
+const shMedicalExamUrl =
+  "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/schuleingangsuntersuchungen/schule_eingangsuntersuchung";
+const shGroundSchoolUrl =
+  "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/grundschulen?nn=82dce63e-c81e-4731-91c4-bd51570dada5";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +61,7 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Schleswig-Holstein 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Schleswig-Holstein enden 2026 am Samstag, 15. August 2026. Der erste reguläre Schultag ist Montag, 17. August 2026. Die Einschulung an Grundschulen findet nach dem Erlass zu Einschulungsterminen am dritten Schultag nach den Ferien statt – für 2026 also voraussichtlich Mittwoch, 19. August 2026.",
+        text: "Die Sommerferien in Schleswig-Holstein enden 2026 am Samstag, 15. August 2026. Der erste reguläre Schultag ist Montag, 17. August 2026. Die Einschulung an Grundschulen findet nach dem Erlass zu Einschulungsterminen am dritten Schultag nach den Ferien statt – für 2026 also Mittwoch, 19. August 2026.",
       },
     },
     {
@@ -58,7 +69,7 @@ const faqSchema = {
       name: "Wann beginnt die Grundschule in Schleswig-Holstein 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Schleswig-Holstein Montag, 17. August 2026. Die Einschulung an Grundschulen ist voraussichtlich Mittwoch, 19. August 2026.",
+        text: "Der erste reguläre Schultag im Schuljahr 2026/2027 ist in Schleswig-Holstein Montag, 17. August 2026. Die Einschulung an Grundschulen ist Mittwoch, 19. August 2026.",
       },
     },
     {
@@ -74,7 +85,23 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Schleswig-Holstein statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die zuständige Grundschule informiert die Eltern über die Anmeldung und lädt in der Regel zu einem Einschulungsgespräch ein. Außerdem gehört die Schuleingangsuntersuchung zum Einschulungsverfahren.",
+        text: "Die Anmeldetermine erfahren Eltern in Schleswig-Holstein aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. In vielen Orten erfolgt die Anmeldung nach den Herbstferien. Die Grundschule lädt zum Einschulungsgespräch ein und klärt dabei auch Fragen zur vorzeitigen Einschulung.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Welche Grundschule ist in Schleswig-Holstein zuständig?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Zuständig ist grundsätzlich die Grundschule im Wohnbezirk beziehungsweise Schuleinzugsbezirk. Auch wenn Eltern eine andere Grundschule wünschen oder eine private Schule wählen, sollten sie sich zuerst bei der zuständigen öffentlichen Grundschule melden.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Ist die Schuleingangsuntersuchung in Schleswig-Holstein Pflicht?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ja. Die Schuleingangsuntersuchung ist in Schleswig-Holstein Teil des Einschulungsverfahrens und für die Kinder Pflicht. Sie wird durch die Kinder- und Jugendärztlichen Dienste der Gesundheitsämter organisiert.",
       },
     },
     {
@@ -118,17 +145,19 @@ const faqSchema = {
         <p class="lead">
           Der
           Einschulungsrechner zeigt dir anhand des Geburtsdatums das voraussichtliche
-          Schuljahr. In Schleswig-Holstein gilt der Stichtag 30. Juni. Für das
-          Schuljahr 2026/2027 ist die Einschulung an Grundschulen voraussichtlich
-          Mittwoch, 19. August 2026 – der erste Schultag ist Montag,
-          17. August 2026.
+          Schuljahr. In Schleswig-Holstein gilt der Stichtag 30. Juni. Die
+          Einschulung an Grundschulen findet nach dem landesweiten Erlass am dritten
+          Schultag nach den Sommerferien statt. Für Eltern wichtig: Die Anmeldung
+          läuft über die zuständige Grundschule im Wohnbezirk, die auch zu
+          Einschulungsgespräch, Sprachstand und Schuleingangsuntersuchung informiert.
         </p>
 
         <p class="answer-box">
-          Kurzantwort: Die Einschulung in Schleswig-Holstein 2026 ist voraussichtlich
-          Mittwoch, 19. August 2026. Der erste reguläre Schultag nach den Sommerferien
-          ist Montag, 17. August 2026. Schulpflichtig werden Kinder, die bis zum
-          30. Juni 2026 sechs Jahre alt werden.
+          Kurzantwort: Die Einschulung in Schleswig-Holstein 2026 ist Mittwoch,
+          19. August 2026. Der erste reguläre Schultag nach den Sommerferien ist
+          Montag, 17. August 2026. Schulpflichtig werden Kinder, die bis zum
+          30. Juni 2026 sechs Jahre alt werden. Die zuständige Grundschule meldet
+          sich zur Anmeldung oder informiert über den örtlichen Termin.
         </p>
 
         <div id="schleswigHolsteinCalculatorForm">
@@ -138,7 +167,7 @@ const faqSchema = {
             calculatorKicker="Schleswig-Holstein-Rechner"
             resultKicker="Schleswig-Holstein-Ergebnis"
             headline="Einschulung in Schleswig-Holstein berechnen"
-            intro="Gib das Geburtsdatum ein und erfahre, für welches Schuljahr dein Kind in Schleswig-Holstein voraussichtlich schulpflichtig wird."
+            intro="Gib das Geburtsdatum deines Kindes ein. Schleswig-Holstein ist hier bereits vorausgewählt. Wenn du von der Startseite kommst, übernehmen wir das Geburtsdatum automatisch aus dem Link."
           />
         </div>
 
@@ -173,8 +202,16 @@ const faqSchema = {
           </div>
 
           <div class="fact-card">
-            <span>Hinweis</span>
-            <strong>keine klassische<br />Zurückstellung</strong>
+            <span>Anmeldung</span>
+            <strong>nach den<br />Herbstferien</strong>
+            <a
+              class="fact-card-link"
+              href={shEnrollmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung SH
+            </a>
           </div>
         </div>
 
@@ -195,6 +232,48 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="schleswig-holstein" />
 
         <StateSchoolYearDetails stateSlug="schleswig-holstein" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Schleswig-Holstein-spezifisch</p>
+          <h2>Schulanmeldung in Schleswig-Holstein: Wohnbezirk, Gespräch und Untersuchung</h2>
+
+          <p>
+            Wenn der Rechner das voraussichtliche Schuljahr zeigt, ist in
+            Schleswig-Holstein die zuständige Grundschule im Wohnbezirk die erste
+            Anlaufstelle. Die Termine für die Anmeldung erfahren Eltern aus der
+            Presse, per Post oder direkt durch diese Grundschule. Die Schulleitung
+            ist auch die richtige Ansprechperson für Fragen zur vorzeitigen
+            Einschulung oder zu einer gesundheitlich begründeten Beurlaubung.
+          </p>
+
+          <p>
+            Bei der Anmeldung lernt die Schule das Kind kennen und erfasst Angaben,
+            die für den Schulalltag wichtig sind. Dabei wird auch geschaut, ob die
+            Deutschkenntnisse für den Start ausreichen oder ob vor der Einschulung
+            Sprachförderung sinnvoll ist. Zusätzlich gehört die
+            Schuleingangsuntersuchung durch das Gesundheitsamt fest zum Verfahren.
+          </p>
+
+          <div class="registration-actions sh-registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={shEnrollmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Einschulung SH
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={shSchoolSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schulsuche SH
+            </a>
+          </div>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Schleswig-Holstein?</h2>
 
@@ -218,6 +297,13 @@ const faqSchema = {
             mehr unter den Stichtag für das Schuljahr 2026/2027. Eine frühere
             Einschulung kann auf Antrag der Eltern bei der zuständigen Schule geprüft
             werden.
+          </p>
+
+          <p>
+            Die Terminübersicht oben nutzt die offiziellen Ferien bis 2029/2030 und
+            den landesweiten Erlass, nach dem Grundschulkinder am dritten Schultag
+            nach den Ferien eingeschult werden. Verbindliche Uhrzeiten, Treffpunkte
+            und organisatorische Hinweise kommen von der zuständigen Grundschule.
           </p>
         </section>
 
@@ -258,21 +344,114 @@ const faqSchema = {
         </section>
 
         <section>
+          <h2>Welche Grundschule ist in Schleswig-Holstein zuständig?</h2>
+
+          <p>
+            Zuständig ist grundsätzlich die Grundschule im Wohnbezirk beziehungsweise
+            Schuleinzugsbezirk. Dort meldest du dein Kind an, dort findet das
+            Einschulungsgespräch statt, und dort bekommst du die verbindlichen
+            Informationen zum weiteren Ablauf.
+          </p>
+
+          <p>
+            Auch wenn du eine andere Grundschule bevorzugst oder eine private
+            Grundschule wählst, solltest du dich zuerst bei der zuständigen
+            öffentlichen Grundschule melden. So bleibt klar, ob dein Kind dort einen
+            Platz benötigt oder ob eine andere Aufnahme nachgewiesen wird.
+          </p>
+        </section>
+
+        <section>
           <h2>Wie läuft die Schulanmeldung in Schleswig-Holstein ab?</h2>
 
           <p>
             Die zuständige Grundschule informiert die Eltern über die Anmeldung und
-            lädt in der Regel zu einem Einschulungsgespräch ein. Bei der Anmeldung
-            werden die Personalien des Kindes und weitere Angaben erfasst, die für
-            den Schulalltag wichtig sind.
+            lädt in der Regel zu einem Einschulungsgespräch ein. Die Termine erfahren
+            Eltern aus der Presse, per Post oder durch die zuständige Grundschule im
+            Wohnbezirk. In vielen Kommunen liegt die Anmeldung direkt nach den
+            Herbstferien.
+          </p>
+
+          <p>
+            Bei der Anmeldung werden die Personalien des Kindes und weitere Angaben
+            erfasst, die für den Schulalltag wichtig sind. Außerdem kann die Schule
+            die Deutschkenntnisse prüfen und, falls nötig, vor dem Schulstart
+            Sprachförderung anstoßen. Für Kinder, die erst nach dem 30. Juni sechs
+            Jahre alt werden, läuft hier auch der Antrag auf vorzeitige Einschulung.
           </p>
 
           <ol class="process-list">
             <li>Einladung oder Hinweise der zuständigen Grundschule beachten</li>
-            <li>Kind zur Aufnahme an der Grundschule anmelden</li>
+            <li>Kind an der Grundschule im Wohnbezirk anmelden</li>
             <li>Einschulungsgespräch wahrnehmen</li>
-            <li>Schuleingangsuntersuchung im weiteren Verfahren einplanen</li>
+            <li>Geburtsurkunde, Ausweis und Masernschutz-Nachweis bereithalten</li>
+            <li>Bei anderer Wunschschule zuerst trotzdem die zuständige Grundschule informieren</li>
+            <li>Termin zur Schuleingangsuntersuchung einplanen</li>
           </ol>
+
+          <div class="registration-actions sh-registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={shSchoolSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schule finden
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={shGroundSchoolUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grundschule SH
+            </a>
+          </div>
+        </section>
+
+        <section class="sh-specials-box">
+          <h2>Was ist in Schleswig-Holstein besonders wichtig?</h2>
+
+          <div class="sh-specials-grid">
+            <article class="sh-special-item">
+              <h3>Dritter Schultag nach den Ferien</h3>
+              <p>
+                An Grundschulen findet die Einschulung nach dem landesweiten Erlass
+                am dritten Schultag nach den Sommerferien statt. Das macht die
+                Termine bis 2029 aus den veröffentlichten Ferien ableitbar.
+              </p>
+            </article>
+
+            <article class="sh-special-item">
+              <h3>Wohnbezirk zuerst</h3>
+              <p>
+                Die zuständige Grundschule im Wohnbezirk bleibt die erste Adresse,
+                auch wenn Eltern später eine andere Schule wünschen. Sie klärt
+                Anmeldung, Fragen und notwendige Nachweise.
+              </p>
+            </article>
+
+            <article class="sh-special-item">
+              <h3>Sprachstand und SPRINT</h3>
+              <p>
+                Im Einschulungsgespräch kann auffallen, dass ein Kind zusätzliche
+                Deutschförderung braucht. Schleswig-Holstein beschreibt dafür
+                verbindliche Sprachförderung vor dem Schulstart.
+              </p>
+            </article>
+
+            <article class="sh-special-item">
+              <h3>Schuleingangsuntersuchung</h3>
+              <p>
+                Die Untersuchung ist Teil des Einschulungsverfahrens und Pflicht.
+                Sie wird durch die Kinder- und Jugendärztlichen Dienste der
+                Gesundheitsämter organisiert.
+                <a href={shMedicalExamUrl} target="_blank" rel="noopener noreferrer">
+                  Mehr zur Untersuchung
+                </a>
+              </p>
+            </article>
+          </div>
         </section>
 
         <section class="next-steps-box">
@@ -310,21 +489,31 @@ const faqSchema = {
             Aus gesundheitlichen Gründen ist im Ausnahmefall eine zeitlich begrenzte
             Beurlaubung möglich. Die zuständige Grundschule kann dir erklären, welche
             Unterlagen und Einschätzungen dafür im konkreten Fall erforderlich sind.
+            Bei zu früh geborenen Kindern kann außerdem der ursprünglich errechnete
+            spätere Geburtstermin eine Rolle spielen.
           </p>
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Schleswig-Holstein: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Schleswig-Holstein: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Schleswig-Holstein nutzen. Gib einfach das Geburtsdatum deines Kindes ein.
-            Der Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 oder 2029 in Schleswig-Holstein nutzen. Gib einfach das
+            Geburtsdatum deines Kindes ein. Der Rechner zeigt dir das
+            voraussichtliche Schuljahr und ordnet die bestätigten Ferien,
+            Einschulungstage und ersten Schultage ein.
+          </p>
+
+          <p>
+            Für Schleswig-Holstein sind die Sommerferien bis 2029/2030 offiziell
+            veröffentlicht. Die Einschulung an Grundschulen liegt jeweils am dritten
+            Schultag nach den Ferien; die konkrete Uhrzeit und der Ablauf kommen von
+            der zuständigen Grundschule.
           </p>
 
           <a class="section-cta-button" href="#schleswigHolsteinCalculatorForm">
-            Einschulung 2027 für Schleswig-Holstein berechnen
+            Einschulung für Schleswig-Holstein berechnen
           </a>
         </section>
 
@@ -368,7 +557,7 @@ const faqSchema = {
                 15. August 2026. Der erste reguläre Schultag ist Montag,
                 17. August 2026. Die Einschulung an Grundschulen findet nach dem
                 Erlass zu Einschulungsterminen am dritten Schultag nach den Ferien
-                statt – für 2026 also voraussichtlich Mittwoch, 19. August 2026.
+                statt – für 2026 also Mittwoch, 19. August 2026.
               </p>
             </article>
 
@@ -377,7 +566,7 @@ const faqSchema = {
               <p>
                 Der erste reguläre Schultag im Schuljahr 2026/2027 ist in
                 Schleswig-Holstein Montag, 17. August 2026. Die Einschulung an
-                Grundschulen ist voraussichtlich Mittwoch, 19. August 2026.
+                Grundschulen ist Mittwoch, 19. August 2026.
               </p>
             </article>
 
@@ -394,9 +583,30 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann findet die Schulanmeldung in Schleswig-Holstein statt?</h3>
               <p>
-                Die zuständige Grundschule informiert die Eltern über die Anmeldung
-                und lädt in der Regel zu einem Einschulungsgespräch ein. Außerdem
-                gehört die Schuleingangsuntersuchung zum Einschulungsverfahren.
+                Die Anmeldetermine erfahren Eltern aus der Presse, per Post oder
+                durch die zuständige Grundschule im Wohnbezirk. In vielen Orten
+                erfolgt die Anmeldung nach den Herbstferien. Beim
+                Einschulungsgespräch können auch Sprachstand, Förderbedarf und
+                vorzeitige Einschulung besprochen werden.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Welche Grundschule ist in Schleswig-Holstein zuständig?</h3>
+              <p>
+                Zuständig ist grundsätzlich die Grundschule im Wohnbezirk
+                beziehungsweise Schuleinzugsbezirk. Auch bei einer privaten
+                Grundschule oder einem Wunsch nach anderer Schule sollten Eltern
+                zuerst die zuständige öffentliche Grundschule informieren.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Ist die Schuleingangsuntersuchung in Schleswig-Holstein Pflicht?</h3>
+              <p>
+                Ja. Die Schuleingangsuntersuchung ist Teil des Einschulungsverfahrens
+                und für die Kinder Pflicht. Sie wird durch die Kinder- und
+                Jugendärztlichen Dienste der Gesundheitsämter organisiert.
               </p>
             </article>
 
@@ -430,41 +640,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Schleswig-Holstein">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Land Schleswig-Holstein: Einschulung
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Land Schleswig-Holstein: Ferientermine
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Einschulungstermine_allgemein_bildende_Schulen.pdf?__blob=publicationFile&v=2"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Land Schleswig-Holstein: Einschulungstermine an allgemein bildenden Schulen
-              </a>
-            </div>
+            {shFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -629,6 +817,20 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -681,12 +883,28 @@ const faqSchema = {
   .example-box,
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box,
   .retrospective-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .section-cta-button {
@@ -784,6 +1002,49 @@ const faqSchema = {
   .process-list li::marker {
     color: #816126;
     font-weight: 950;
+  }
+
+  .registration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .registration-actions .next-step-button {
+    flex: 0 1 300px;
+    width: auto;
+    max-width: 300px;
+    white-space: nowrap;
+  }
+
+  .sh-specials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-top: 22px;
+  }
+
+  .sh-special-item {
+    padding: 20px;
+    border: 1px solid rgba(42, 35, 21, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+  }
+
+  .sh-special-item p {
+    margin-top: 12px;
+  }
+
+  .sh-special-item a {
+    color: #26734d;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .sh-special-item a:hover {
+    color: #1f5f3f;
   }
 
   .next-steps-actions {
@@ -890,6 +1151,10 @@ const faqSchema = {
     .quick-facts {
       grid-template-columns: 1fr;
     }
+
+    .sh-specials-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 520px) {
@@ -971,6 +1236,7 @@ const faqSchema = {
     .example-box,
     .source-note,
     .seo-explanation-box,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;

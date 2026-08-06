@@ -159,8 +159,8 @@ export const enrollmentRules: Record<StateSlug, EnrollmentRule> = {
     allowsEarlyEnrollment: true,
     allowsDeferral: true,
     legalNote:
-      "Kinder nach dem Stichtag können auf Antrag vorzeitig eingeschult werden, wenn sie hinreichend entwickelt sind.",
-    ruleVersion: "2026-05",
+      "Kinder, die bis zum 30. Juni eines Jahres sechs Jahre alt werden, werden mit dem 1. August desselben Jahres schulpflichtig. Jüngere Kinder können auf Antrag aufgenommen werden, wenn sie körperlich, geistig und verhaltensmäßig hinreichend entwickelt sind.",
+    ruleVersion: "2026-08",
   },
 
   niedersachsen: {

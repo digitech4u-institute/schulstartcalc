@@ -3,15 +3,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Rheinland-Pfalz 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Rheinland-Pfalz: Rechner, Anmeldung & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung Rheinland-Pfalz 2026: erster Schultag 10. August, Einschulung schulabhängig. Stichtag 31. August. Jetzt kostenlos berechnen.";
+  "Einschulung in Rheinland-Pfalz: Rechner, Stichtag 31. August, Schulanmeldung, Kann-Kinder, Schulbezirk und offizielle Schulstart-Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-rheinland-pfalz/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-06";
+const rlpFactSheet = getStateFactSheet("rheinland-pfalz");
+const rlpRegistrationUrl =
+  rlpFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://bm.rlp.de/schule/bildungswege/grundschule";
+const rlpTransitionUrl = "https://bildung.rlp.de/grundschule/uebergaenge";
+const rlpRegistrationFlowUrl =
+  "https://bildung.rlp.de/grundschule/uebergaenge/vorgezogene-schulanmeldung-sprachliche-kompetenzen/ablauf-der-anmeldung-zum-schulbesuch";
+const rlpSchoolDatabaseUrl = "https://bildung.rlp.de/schulen";
+const rlpServiceRegistrationUrl =
+  "https://service.rlp.de/detail?areaId=37780&pstId=8965528&ouId=&infotype=0";
+const rlpMedicalExamUrl =
+  "https://service.rlp.de/portaldeeplink?tsa_gebiet_id=8959846&tsa_leistung_id=8965514&tsa_sprache=de_DE";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -50,7 +63,7 @@ const faqSchema = {
       name: "Wann ist die Einschulung in Rheinland-Pfalz 2026?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Sommerferien in Rheinland-Pfalz enden 2026 am Freitag, 7. August 2026. Der erste reguläre Schultag ist Montag, 10. August 2026. Die Einschulung der ersten Klassen wird von der zuständigen Grundschule festgelegt. Den konkreten Termin und Ablauf teilt die Schule mit.",
+        text: "Die Sommerferien in Rheinland-Pfalz enden 2026 am Freitag, 7. August 2026. Der erste reguläre Schultag ist Montag, 10. August 2026. Den konkreten Einschulungstermin, die Uhrzeit und den Ablauf der ersten Klassen legt die zuständige Grundschule fest.",
       },
     },
     {
@@ -66,7 +79,7 @@ const faqSchema = {
       name: "Was bedeutet Kann-Kind in Rheinland-Pfalz?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Als Kann-Kind gilt in Rheinland-Pfalz ein Kind, das nach dem Stichtag 31. August sechs Jahre alt wird und deshalb nicht automatisch schulpflichtig ist. Eine vorzeitige Einschulung kann auf Antrag der Eltern geprüft werden, wenn aufgrund der Entwicklung zu erwarten ist, dass das Kind erfolgreich am Unterricht teilnehmen kann.",
+        text: "Als Kann-Kind gilt in Rheinland-Pfalz ein Kind, das nach dem Stichtag 31. August sechs Jahre alt wird und deshalb nicht automatisch schulpflichtig ist. Die Anmeldung erfolgt in der zweiten Februarhälfte vor Beginn des gewünschten Schuljahres. Über die Aufnahme entscheidet die Schulleitung im Benehmen mit der Schulärztin oder dem Schularzt.",
       },
     },
     {
@@ -74,7 +87,23 @@ const faqSchema = {
       name: "Wann findet die Schulanmeldung in Rheinland-Pfalz statt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Alle Kinder, die im folgenden Kalenderjahr schulpflichtig werden, werden in Rheinland-Pfalz im Februar von den Eltern an der zuständigen Grundschule angemeldet. Der Schulträger fordert die Eltern zur Anmeldung auf; die Grundschule teilt den konkreten Anmeldetermin mit.",
+        text: "Schulpflichtig werdende Kinder werden in Rheinland-Pfalz im Kalenderjahr vor der Einschulung im Februar an der zuständigen Grundschule angemeldet. Der Schulträger fordert die Eltern zur Anmeldung auf; die Grundschule teilt den konkreten Termin mit. Kann-Kinder werden in der zweiten Februarhälfte vor Schuljahresbeginn angemeldet.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Welche Grundschule ist in Rheinland-Pfalz zuständig?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In Rheinland-Pfalz haben Grundschulen feste Schulbezirke. Kinder werden an der Grundschule angemeldet, zu deren Schulbezirk ihr Wohnort gehört. Welche Schule zuständig ist, steht in der Aufforderung des Schulträgers oder kann bei der Kommunalverwaltung erfragt werden.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Ist die Einschulungsuntersuchung in Rheinland-Pfalz Pflicht?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ja. Die Einschulungsuntersuchung ist in Rheinland-Pfalz Pflicht für alle Kinder, die eingeschult werden sollen. Sie wird vom öffentlichen Gesundheitsdienst durchgeführt. Die Entscheidung über Einschulung oder Zurückstellung trifft die Schulleitung.",
       },
     },
     {
@@ -118,17 +147,19 @@ const faqSchema = {
         <p class="lead">
           Der
           Einschulungsrechner zeigt dir anhand des Geburtsdatums das voraussichtliche
-          Schuljahr. In Rheinland-Pfalz gilt der Stichtag 31. August. Für das
-          Schuljahr 2026/2027 ist der erste reguläre Schultag Montag,
-          10. August 2026 – die Einschulung der ersten Klassen legt die zuständige
-          Grundschule fest.
+          Schuljahr. In Rheinland-Pfalz gilt der Stichtag 31. August. Der erste
+          reguläre Schultag lässt sich aus den offiziellen Ferienterminen ableiten;
+          die Einschulung der ersten Klassen legt die zuständige Grundschule fest.
+          Wichtig für Eltern ist außerdem die frühe Anmeldung im Februar des
+          Vorjahres an der Grundschule im eigenen Schulbezirk.
         </p>
 
         <p class="answer-box">
           Kurzantwort: Der erste reguläre Schultag in Rheinland-Pfalz 2026 ist
           Montag, 10. August 2026. Die Einschulung der ersten Klassen wird von der
           zuständigen Grundschule festgelegt. Schulpflichtig werden Kinder, die bis
-          zum 31. August 2026 sechs Jahre alt sind.
+          zum 31. August 2026 sechs Jahre alt sind. Für die Anmeldung meldet sich
+          der Schulträger; der konkrete Termin kommt von der zuständigen Grundschule.
         </p>
 
         <StateEnrollmentCalculator
@@ -137,7 +168,7 @@ const faqSchema = {
           calculatorKicker="Rheinland-Pfalz-Rechner"
           resultKicker="Rheinland-Pfalz-Ergebnis"
           headline="Einschulung in Rheinland-Pfalz berechnen"
-          intro="Gib das Geburtsdatum ein und erfahre, für welches Schuljahr dein Kind in Rheinland-Pfalz voraussichtlich schulpflichtig wird."
+          intro="Gib das Geburtsdatum deines Kindes ein. Rheinland-Pfalz ist hier bereits vorausgewählt. Wenn du von der Startseite kommst, übernehmen wir das Geburtsdatum automatisch aus dem Link."
         />
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Rheinland-Pfalz">
@@ -173,6 +204,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>im Februar<br />des Vorjahres</strong>
+            <a
+              class="fact-card-link"
+              href={rlpRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung RLP
+            </a>
           </div>
         </div>
 
@@ -193,6 +232,48 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="rheinland-pfalz" />
 
         <StateSchoolYearDetails stateSlug="rheinland-pfalz" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Rheinland-Pfalz-spezifisch</p>
+          <h2>Schulanmeldung in Rheinland-Pfalz: Schulbezirk, Februar-Termin und Untersuchung</h2>
+
+          <p>
+            Wenn der Rechner das voraussichtliche Schuljahr zeigt, ist in
+            Rheinland-Pfalz die zuständige Grundschule im Schulbezirk die wichtigste
+            Anlaufstelle. Der Schulträger fordert die Eltern zur Anmeldung auf; die
+            Grundschule nennt den konkreten Termin. Für regulär schulpflichtige
+            Kinder liegt die Anmeldung im Februar des Kalenderjahres vor der
+            Einschulung.
+          </p>
+
+          <p>
+            Bei der Anmeldung werden auch die nächsten Schritte vorbereitet. Dazu
+            gehört die verpflichtende Schuleingangsuntersuchung durch den
+            öffentlichen Gesundheitsdienst. Wenn ein Kind noch nicht schulpflichtig
+            ist, aber früher eingeschult werden soll, läuft die Anmeldung in der
+            zweiten Februarhälfte vor Beginn des gewünschten Schuljahres.
+          </p>
+
+          <div class="registration-actions rlp-registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={rlpRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Grundschule RLP
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={rlpSchoolDatabaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schuldatenbank RLP
+            </a>
+          </div>
+        </section>
+
         <section class="seo-explanation-box">
           <h2>Wie funktioniert der Einschulungsrechner für Rheinland-Pfalz?</h2>
 
@@ -217,6 +298,12 @@ const faqSchema = {
             Einschulung kann auf Antrag der Eltern geprüft werden, wenn aufgrund der
             Entwicklung zu erwarten ist, dass das Kind erfolgreich am Unterricht
             teilnehmen kann.
+          </p>
+
+          <p>
+            Die wichtigsten Termine zum allgemeinen Schulstart und zur Einschulung
+            findest du im Terminblock oben. Verbindlich für Uhrzeit, Feier und
+            Ablauf ist immer die zuständige Grundschule.
           </p>
         </section>
 
@@ -248,6 +335,14 @@ const faqSchema = {
             Eltern geprüft werden, wenn aufgrund der Entwicklung zu erwarten ist,
             dass das Kind erfolgreich am Unterricht teilnehmen kann.
           </p>
+
+          <p>
+            Für Kann-Kinder ist der Zeitpunkt anders als bei regulär
+            schulpflichtigen Kindern: Die Anmeldung erfolgt in der zweiten
+            Februarhälfte vor Beginn des Schuljahres, in dem das Kind eingeschult
+            werden soll. Die Entscheidung trifft die Schulleitung im Benehmen mit
+            der Schulärztin oder dem Schularzt.
+          </p>
         </section>
 
         <section>
@@ -276,15 +371,98 @@ const faqSchema = {
             Alle Kinder, die im folgenden Kalenderjahr schulpflichtig werden, werden
             in Rheinland-Pfalz im Februar von den Eltern an der zuständigen
             Grundschule angemeldet. Der Schulträger fordert die Eltern zur Anmeldung
-            auf; die Grundschule teilt den konkreten Anmeldetermin mit.
+            auf; die Grundschule teilt den konkreten Anmeldetermin mit. Der Termin
+            kann zusätzlich örtlich, etwa über Kita oder Presse, bekannt gemacht
+            werden.
+          </p>
+
+          <p>
+            Zuständig ist die Grundschule, zu deren Schulbezirk der Wohnort gehört.
+            Welche Schule das ist, steht in der Aufforderung des Schulträgers. Bei
+            Unsicherheit hilft die Kommunalverwaltung weiter; die landesweite
+            Schuldatenbank kann zusätzlich beim Auffinden von Kontaktdaten helfen.
           </p>
 
           <ol class="process-list">
             <li>Aufforderung des Schulträgers beachten</li>
+            <li>Schulbezirk und zuständige Grundschule prüfen</li>
             <li>Kind im Februar an der zuständigen Grundschule anmelden</li>
-            <li>Erforderliche Unterlagen bereithalten</li>
-            <li>Weitere Hinweise der Grundschule und Schulbehörde beachten</li>
+            <li>Daten und Unterlagen zum Kind bereithalten</li>
+            <li>Termin zur Schuleingangsuntersuchung vormerken</li>
+            <li>Bei Kann-Kindern die Anmeldung in der zweiten Februarhälfte vor Schulstart beachten</li>
+            <li>Weitere Hinweise der Grundschule, Kommune und Schulbehörde beachten</li>
           </ol>
+
+          <div class="registration-actions rlp-registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={rlpServiceRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Aufnahme anmelden
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={rlpTransitionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Übergang Grundschule
+            </a>
+          </div>
+        </section>
+
+        <section class="rlp-specials-box">
+          <h2>Was ist in Rheinland-Pfalz besonders wichtig?</h2>
+
+          <div class="rlp-specials-grid">
+            <article class="rlp-special-item">
+              <h3>Feste Schulbezirke</h3>
+              <p>
+                Grundschulen haben in Rheinland-Pfalz feste Schulbezirke. Eltern
+                melden ihr Kind grundsätzlich an der Schule an, zu deren Bezirk der
+                Wohnort gehört. Ein Wechsel kommt nur in begründeten Fällen in
+                Betracht.
+              </p>
+            </article>
+
+            <article class="rlp-special-item">
+              <h3>Frühe Anmeldung im Februar</h3>
+              <p>
+                Die Anmeldung schulpflichtiger Kinder findet im Kalenderjahr vor der
+                Einschulung statt. Die Schulleitung gibt den Termin bekannt; der
+                Schulträger fordert die Eltern zur Anmeldung auf. Der
+                <a href={rlpRegistrationFlowUrl} target="_blank" rel="noopener noreferrer">
+                  offizielle Ablauf
+                </a>
+                beschreibt auch die frühe Sprachstandsfeststellung.
+              </p>
+            </article>
+
+            <article class="rlp-special-item">
+              <h3>Schuleingangsuntersuchung</h3>
+              <p>
+                Die Untersuchung durch den öffentlichen Gesundheitsdienst ist Pflicht
+                für alle Kinder, die eingeschult werden sollen. Sie soll früh zeigen,
+                ob gesundheitliche Fragen vor dem Schulstart geklärt werden müssen.
+                Das Serviceportal erklärt die
+                <a href={rlpMedicalExamUrl} target="_blank" rel="noopener noreferrer">
+                  Einschulungsuntersuchung
+                </a>
+                separat.
+              </p>
+            </article>
+
+            <article class="rlp-special-item">
+              <h3>Kann-Kinder im Februar vor Schulstart</h3>
+              <p>
+                Noch nicht schulpflichtige Kinder werden in der zweiten Februarhälfte
+                vor dem gewünschten Schuljahr angemeldet. Die Schulleitung entscheidet
+                im Benehmen mit der Schulärztin oder dem Schularzt über die Aufnahme.
+              </p>
+            </article>
+          </div>
         </section>
 
         <section class="next-steps-box">
@@ -323,20 +501,33 @@ const faqSchema = {
             die Eltern bis zum 15. Juni schriftlich. Eine Zurückstellung ist nur
             einmal möglich.
           </p>
+
+          <p>
+            Wichtig: Die Einschulungsuntersuchung selbst entscheidet nicht über die
+            Zurückstellung. Sie liefert eine medizinische Einschätzung; die
+            Entscheidung trifft die Schulleitung.
+          </p>
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Rheinland-Pfalz: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Rheinland-Pfalz: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Rheinland-Pfalz nutzen. Gib einfach das Geburtsdatum des Kindes ein.
-            Der Rechner zeigt dir sämtliche relevanten Daten für das voraussichtliche
-            Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 oder 2029 in Rheinland-Pfalz nutzen. Gib einfach das Geburtsdatum
+            des Kindes ein. Der Rechner zeigt dir das voraussichtliche Schuljahr und
+            ordnet die bereits bestätigten Ferien- und ersten Schultage ein.
+          </p>
+
+          <p>
+            Die Einschulungsfeier selbst bleibt schulabhängig. Für Rheinland-Pfalz
+            sind die Sommerferien bis 2029/2030 veröffentlicht; der konkrete Ablauf
+            für Erstklässlerinnen und Erstklässler kommt von der zuständigen
+            Grundschule.
           </p>
 
           <a class="section-cta-button" href="#rheinland-pfalzCalculatorForm">
-            Einschulung 2027 für Rheinland-Pfalz berechnen
+            Einschulung für Rheinland-Pfalz berechnen
           </a>
         </section>
 
@@ -378,9 +569,8 @@ const faqSchema = {
               <p>
                 Die Sommerferien in Rheinland-Pfalz enden 2026 am Freitag,
                 7. August 2026. Der erste reguläre Schultag ist Montag,
-                10. August 2026. Die Einschulung der ersten Klassen wird von der
-                zuständigen Grundschule festgelegt. Den konkreten Termin und Ablauf
-                teilt die Schule mit.
+                10. August 2026. Den konkreten Einschulungstermin, die Uhrzeit und
+                den Ablauf der ersten Klassen legt die zuständige Grundschule fest.
               </p>
             </article>
 
@@ -398,10 +588,10 @@ const faqSchema = {
               <p>
                 Als Kann-Kind gilt in Rheinland-Pfalz ein Kind, das nach dem
                 Stichtag 31. August sechs Jahre alt wird und deshalb
-                nicht automatisch schulpflichtig ist. Eine vorzeitige Einschulung
-                kann auf Antrag der Eltern geprüft werden, wenn aufgrund der
-                Entwicklung zu erwarten ist, dass das Kind erfolgreich am Unterricht
-                teilnehmen kann.
+                nicht automatisch schulpflichtig ist. Die Anmeldung erfolgt in der
+                zweiten Februarhälfte vor Beginn des gewünschten Schuljahres. Über
+                die Aufnahme entscheidet die Schulleitung im Benehmen mit der
+                Schulärztin oder dem Schularzt.
               </p>
             </article>
 
@@ -412,7 +602,27 @@ const faqSchema = {
                 werden in Rheinland-Pfalz im Februar von den Eltern an der
                 zuständigen Grundschule angemeldet. Der Schulträger fordert die
                 Eltern zur Anmeldung auf; die Grundschule teilt den konkreten
-                Anmeldetermin mit.
+                Anmeldetermin mit. Kann-Kinder werden in der zweiten Februarhälfte
+                vor Schuljahresbeginn angemeldet.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Welche Grundschule ist in Rheinland-Pfalz zuständig?</h3>
+              <p>
+                Zuständig ist grundsätzlich die Grundschule, zu deren Schulbezirk
+                der Wohnort gehört. Diese Schule steht in der Aufforderung des
+                Schulträgers; bei Unsicherheit hilft die Kommunalverwaltung weiter.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h3>Ist die Einschulungsuntersuchung in Rheinland-Pfalz Pflicht?</h3>
+              <p>
+                Ja. Die Einschulungsuntersuchung ist Pflicht für alle Kinder, die
+                eingeschult werden sollen. Sie wird vom öffentlichen Gesundheitsdienst
+                durchgeführt; die Entscheidung über Einschulung oder Zurückstellung
+                trifft die Schulleitung.
               </p>
             </article>
 
@@ -446,41 +656,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Rheinland-Pfalz">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://bm.rlp.de/schule/bildungswege/grundschule"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ministerium für Bildung Rheinland-Pfalz: Grundschule
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://bm.rlp.de/service/ferientermine"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ministerium für Bildung Rheinland-Pfalz: Ferientermine
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://bildung.rlp.de/grundschule/uebergaenge"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Bildungsserver Rheinland-Pfalz: Übergang vom Kindergarten zur Grundschule
-              </a>
-            </div>
+            {rlpFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -646,6 +834,20 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -697,11 +899,27 @@ const faqSchema = {
 
   .source-note,
   .seo-explanation-box,
+  .registration-action-box,
   .next-steps-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .retrospective-box {
@@ -724,6 +942,49 @@ const faqSchema = {
   .process-list li::marker {
     color: #816126;
     font-weight: 950;
+  }
+
+  .registration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .registration-actions .next-step-button {
+    flex: 0 1 300px;
+    width: auto;
+    max-width: 300px;
+    white-space: nowrap;
+  }
+
+  .rlp-specials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-top: 22px;
+  }
+
+  .rlp-special-item {
+    padding: 20px;
+    border: 1px solid rgba(42, 35, 21, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.74);
+  }
+
+  .rlp-special-item p {
+    margin-top: 12px;
+  }
+
+  .rlp-special-item a {
+    color: #26734d;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .rlp-special-item a:hover {
+    color: #1f5f3f;
   }
 
   .next-steps-actions {
@@ -913,6 +1174,10 @@ const faqSchema = {
 
   @media (max-width: 720px) {
     .quick-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .rlp-specials-grid {
       grid-template-columns: 1fr;
     }
   }

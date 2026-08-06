@@ -413,8 +413,8 @@ const summerHolidayPeriods2028: Record<StateSlug, SummerHolidayFacts> = {
   },
   "schleswig-holstein": {
     start: "Samstag, 24. Juni 2028",
-    end: "Samstag, 5. August 2028",
-    label: "Samstag, 24. Juni – Samstag, 5. August",
+    end: "Freitag, 4. August 2028",
+    label: "Samstag, 24. Juni – Freitag, 4. August",
   },
   thueringen: {
     start: "Samstag, 22. Juli 2028",
@@ -496,8 +496,8 @@ const summerHolidayPeriods2029: Record<StateSlug, SummerHolidayFacts> = {
   },
   "schleswig-holstein": {
     start: "Samstag, 23. Juni 2029",
-    end: "Mittwoch, 8. August 2029",
-    label: "Samstag, 23. Juni – Mittwoch, 8. August",
+    end: "Freitag, 3. August 2029",
+    label: "Samstag, 23. Juni – Freitag, 3. August",
   },
   thueringen: {
     start: "Samstag, 21. Juli 2029",
@@ -558,7 +558,7 @@ const projectedFirstSchoolDayLabels2029: Record<StateSlug, string> = {
   saarland: "voraussichtlich Montag, 27. August 2029",
   sachsen: "voraussichtlich Montag, 3. September 2029",
   "sachsen-anhalt": "voraussichtlich Montag, 3. September 2029",
-  "schleswig-holstein": "voraussichtlich Donnerstag, 9. August 2029",
+  "schleswig-holstein": "voraussichtlich Montag, 6. August 2029",
   thueringen: "voraussichtlich Montag, 3. September 2029",
 };
 
@@ -1508,56 +1508,140 @@ export const stateFactSheets = {
       allowsEarlyEnrollment: true,
       allowsDeferral: true,
       legalNote:
-        "Kinder nach dem Stichtag können auf Antrag vorzeitig eingeschult werden, wenn sie hinreichend entwickelt sind.",
-      ruleVersion: "2026-05",
+        "Kinder, die bis zum 30. Juni eines Jahres sechs Jahre alt werden, werden mit dem 1. August desselben Jahres schulpflichtig. Jüngere Kinder können auf Antrag aufgenommen werden, wenn sie körperlich, geistig und verhaltensmäßig hinreichend entwickelt sind.",
+      ruleVersion: "2026-08",
     },
     schoolYears: {
       "2026/2027": createSchoolYearFacts({
         schoolYear: "2026/2027",
-        enrollment: "Samstag, 22. August 2026",
-        enrollmentQualifier: null,
+        enrollment: null,
+        enrollmentLabel: "ab Samstag, 22. August 2026",
+        enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 24. August 2026",
         note:
-          "Die Einschulung findet voraussichtlich am Ende der Sommerferien statt; den konkreten Ablauf legt die zuständige Grundschule fest.",
-        hasConfirmedDate: true,
+          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 22. August 2026. Die Einschulungsfeier findet entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt; die Schulkonferenz legt den konkreten Termin fest.",
+        hasConfirmedDate: false,
         sourceStatus: "offiziell bestätigt",
-        lastVerified: "2026-05-17",
+        lastVerified: "2026-08-06",
         summerHolidays: {
           start: "Montag, 13. Juli 2026",
           end: "Samstag, 22. August 2026",
           label: "Montag, 13. Juli – Samstag, 22. August",
         },
+        registration: createRegistrationFacts({
+          timingLabel: "bis 31. Oktober 2025",
+          placeLabel: "örtlich zuständige Grundschule in staatlicher Trägerschaft",
+          note:
+            "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist parallel die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Mecklenburg-Vorpommern",
+          sourceUrl: "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/",
+        }),
       }),
-      "2027/2028": createProjectedSchoolYearFacts({
+      "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027["mecklenburg-vorpommern"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["mecklenburg-vorpommern"],
-        enrollmentLabel: "voraussichtlich Samstag, 14. August 2027",
+        enrollment: null,
+        enrollmentLabel: "ab Samstag, 14. August 2027",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 16. August 2027",
         note:
-          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Die Einschulung findet voraussichtlich am Ende der Sommerferien statt; den konkreten Ablauf legt die zuständige Grundschule fest.",
+          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 14. August 2027. Der erste reguläre Schultag ist Montag, 16. August 2027. Die Einschulungsfeier findet entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt; die Schulkonferenz legt den konkreten Termin fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        summerHolidays: summerHolidayPeriods2027["mecklenburg-vorpommern"],
         registration: createRegistrationFacts({
           timingLabel: "bis 31. Oktober 2026",
           placeLabel: "örtlich zuständige Grundschule in staatlicher Trägerschaft",
           note:
-            "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
+            "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist parallel die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Mecklenburg-Vorpommern",
+          sourceUrl: "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Mecklenburg-Vorpommern",
-        summerHolidayPeriods2028["mecklenburg-vorpommern"],
-        projectedFirstSchoolDayLabels2028["mecklenburg-vorpommern"],
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Mecklenburg-Vorpommern",
-        summerHolidayPeriods2029["mecklenburg-vorpommern"],
-        projectedFirstSchoolDayLabels2029["mecklenburg-vorpommern"],
-      ),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        enrollment: null,
+        enrollmentLabel: "ab Samstag, 5. August 2028",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 7. August 2028",
+        note:
+          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 5. August 2028. Der erste reguläre Schultag ist Montag, 7. August 2028. Die Einschulungsfeier findet entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt; die Schulkonferenz legt den konkreten Termin fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        summerHolidays: summerHolidayPeriods2028["mecklenburg-vorpommern"],
+        registration: createRegistrationFacts({
+          timingLabel: "bis 31. Oktober 2027",
+          placeLabel: "örtlich zuständige Grundschule in staatlicher Trägerschaft",
+          note:
+            "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist parallel die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Mecklenburg-Vorpommern",
+          sourceUrl: "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        enrollment: null,
+        enrollmentLabel: "ab Samstag, 28. Juli 2029",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 30. Juli 2029",
+        note:
+          "Die Sommerferien in Mecklenburg-Vorpommern enden am Samstag, 28. Juli 2029. Der erste reguläre Schultag ist Montag, 30. Juli 2029. Die Einschulungsfeier findet entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt; die Schulkonferenz legt den konkreten Termin fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        summerHolidays: summerHolidayPeriods2029["mecklenburg-vorpommern"],
+        registration: createRegistrationFacts({
+          timingLabel: "bis 31. Oktober 2028",
+          placeLabel: "örtlich zuständige Grundschule in staatlicher Trägerschaft",
+          note:
+            "In Mecklenburg-Vorpommern muss die Anmeldung bis zum 31. Oktober des Jahres vor Beginn der Schulpflicht erfolgen. Auch bei gewünschter freier Schule ist parallel die Anmeldung an der örtlich zuständigen staatlichen Grundschule erforderlich.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Mecklenburg-Vorpommern",
+          sourceUrl: "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Bildungsserver Mecklenburg-Vorpommern: Einschulung",
+        url: "https://www.bildung-mv.de/schule/schularten/grundschule/einschulung/",
+        type: "ministerium",
+      },
+      {
+        label: "Regierungsportal Mecklenburg-Vorpommern: Mein Kind kommt in die Schule",
+        url: "https://www.regierung-mv.de/Landesregierung/bm/Kindertagesfoerderung/Uebergang-in-die-Schule/Von-der-Kita-in-die-Schule/",
+        type: "ministerium",
+      },
+      {
+        label: "Regierungsportal Mecklenburg-Vorpommern: Einschulung",
+        url: "https://www.regierung-mv.de/Landesregierung/bm/Schule/Unterricht/Einschulung/",
+        type: "ministerium",
+      },
+      {
+        label: "Regierungsportal Mecklenburg-Vorpommern: Ferientermine",
+        url: "https://www.regierung-mv.de/Landesregierung/bm/Schule/Schulorganisation/Ferientermine/",
+        type: "ferien",
+      },
+      {
+        label: "Landesrecht Mecklenburg-Vorpommern: § 43 Beginn der Schulpflicht",
+        url: "https://www.landesrecht-mv.de/bsmv/document/jlr-SchulGMV2010V15P43",
+        type: "gesetz",
+      },
+      {
+        label: "LAIV Mecklenburg-Vorpommern: Schulstandorte und Schulortsuche",
+        url: "https://www.laiv-mv.de/Statistik/Zahlen-und-Fakten/Gesellschaft-%26-Staat/Bildung-und-Kultur/Atlanten/",
+        type: "schulportal",
+      },
+      {
+        label: "Regierungsportal Mecklenburg-Vorpommern: Staatliche Schulämter",
+        url: "https://www.regierung-mv.de/Landesregierung/bm/Ministerium/Beh%C3%B6rden-%26-Institutionen/Staatliche-Schul%C3%A4mter",
+        type: "schulportal",
+      },
+    ],
   },
   niedersachsen: {
     slug: "niedersachsen",
@@ -1803,8 +1887,8 @@ export const stateFactSheets = {
       allowsEarlyEnrollment: true,
       allowsDeferral: true,
       legalNote:
-        "Kinder nach dem Stichtag können auf Antrag vorzeitig eingeschult werden, wenn die Entwicklung eine erfolgreiche Teilnahme erwarten lässt.",
-      ruleVersion: "2026-05",
+        "Kinder, die bis zum 31. August sechs Jahre alt werden, sind schulpflichtig. Jüngere Kinder können auf Antrag aufgenommen werden, wenn ihre Entwicklung eine erfolgreiche Teilnahme erwarten lässt.",
+      ruleVersion: "2026-08",
     },
     schoolYears: {
       "2026/2027": createSchoolYearFacts({
@@ -1813,46 +1897,134 @@ export const stateFactSheets = {
         enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 10. August 2026",
         note:
-          "Die Einschulung liegt in der Regel zum Schuljahresbeginn; den konkreten Termin legt die zuständige Grundschule fest.",
-        hasConfirmedDate: true,
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Den konkreten Termin und Ablauf der Einschulung legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
         sourceStatus: "offiziell bestätigt",
-        lastVerified: "2026-05-17",
+        lastVerified: "2026-08-06",
         summerHolidays: {
           start: "Montag, 29. Juni 2026",
           end: "Freitag, 7. August 2026",
           label: "Montag, 29. Juni – Freitag, 7. August",
         },
-      }),
-      "2027/2028": createProjectedSchoolYearFacts({
-        schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027["rheinland-pfalz"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["rheinland-pfalz"],
-        enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
-        note:
-          "Die Sommerferien in Rheinland-Pfalz enden am Freitag, 6. August 2027. Der erste Schultag ist voraussichtlich Montag, 9. August 2027. Der konkrete Einschulungstermin kann je nach Schule abweichen.",
         registration: createRegistrationFacts({
-          timingLabel: "Februar 2026 für schulpflichtige Kinder; Februar 2027 für Kann-Kinder",
-          placeLabel: "zuständige Grundschule; Aufforderung durch Schulträger",
+          timingLabel: "Februar 2025 für schulpflichtige Kinder; zweite Februarhälfte 2026 für Kann-Kinder",
+          placeLabel: "zuständige Grundschule im Schulbezirk",
           note:
-            "In Rheinland-Pfalz werden schulpflichtig werdende Kinder im Februar an der zuständigen Grundschule angemeldet. Die Eltern erhalten eine Aufforderung zur Anmeldung durch den Schulträger; Kann-Kinder werden im Februar vor der Einschulung angemeldet.",
+            "Schulpflichtig werdende Kinder werden im Kalenderjahr vor der Einschulung im Februar an der zuständigen Grundschule angemeldet. Die Aufforderung kommt vom Schulträger; die Schule nennt den genauen Termin.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Schulanmeldung Rheinland-Pfalz",
+          sourceUrl: "https://service.rlp.de/detail?areaId=37780&pstId=8965528&ouId=&infotype=0",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Rheinland-Pfalz",
-        summerHolidayPeriods2028["rheinland-pfalz"],
-        projectedFirstSchoolDayLabels2028["rheinland-pfalz"],
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Rheinland-Pfalz",
-        summerHolidayPeriods2029["rheinland-pfalz"],
-        projectedFirstSchoolDayLabels2029["rheinland-pfalz"],
-      ),
+      "2027/2028": createSchoolYearFacts({
+        schoolYear: "2027/2028",
+        summerHolidays: summerHolidayPeriods2027["rheinland-pfalz"],
+        enrollment: null,
+        enrollmentLabel: "ab Montag, 9. August 2027",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 9. August 2027",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Den konkreten Termin und Ablauf der Einschulung legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "Februar 2026 für schulpflichtige Kinder; Februar 2027 für Kann-Kinder",
+          placeLabel: "zuständige Grundschule im Schulbezirk",
+          note:
+            "Schulpflichtig werdende Kinder werden im Kalenderjahr vor der Einschulung im Februar an der zuständigen Grundschule angemeldet. Die Aufforderung kommt vom Schulträger; Kann-Kinder werden in der zweiten Februarhälfte vor Schuljahresbeginn angemeldet.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Schulanmeldung Rheinland-Pfalz",
+          sourceUrl: "https://service.rlp.de/detail?areaId=37780&pstId=8965528&ouId=&infotype=0",
+        }),
+      }),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        summerHolidays: summerHolidayPeriods2028["rheinland-pfalz"],
+        enrollment: null,
+        enrollmentLabel: "ab Montag, 14. August 2028",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 14. August 2028",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Den konkreten Termin und Ablauf der Einschulung legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "Februar 2027 für schulpflichtige Kinder; Februar 2028 für Kann-Kinder",
+          placeLabel: "zuständige Grundschule im Schulbezirk",
+          note:
+            "Schulpflichtig werdende Kinder werden im Kalenderjahr vor der Einschulung im Februar an der zuständigen Grundschule angemeldet. Die Aufforderung kommt vom Schulträger; Kann-Kinder werden in der zweiten Februarhälfte vor Schuljahresbeginn angemeldet.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Schulanmeldung Rheinland-Pfalz",
+          sourceUrl: "https://service.rlp.de/detail?areaId=37780&pstId=8965528&ouId=&infotype=0",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        summerHolidays: summerHolidayPeriods2029["rheinland-pfalz"],
+        enrollment: null,
+        enrollmentLabel: "ab Montag, 27. August 2029",
+        enrollmentQualifier: "schulabhängig",
+        firstSchoolDay: "Montag, 27. August 2029",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Den konkreten Termin und Ablauf der Einschulung legt die zuständige Grundschule fest.",
+        hasConfirmedDate: false,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "Februar 2028 für schulpflichtige Kinder; Februar 2029 für Kann-Kinder",
+          placeLabel: "zuständige Grundschule im Schulbezirk",
+          note:
+            "Schulpflichtig werdende Kinder werden im Kalenderjahr vor der Einschulung im Februar an der zuständigen Grundschule angemeldet. Die Aufforderung kommt vom Schulträger; Kann-Kinder werden in der zweiten Februarhälfte vor Schuljahresbeginn angemeldet.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Schulanmeldung Rheinland-Pfalz",
+          sourceUrl: "https://service.rlp.de/detail?areaId=37780&pstId=8965528&ouId=&infotype=0",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Ministerium für Bildung Rheinland-Pfalz: Grundschule",
+        url: "https://bm.rlp.de/schule/bildungswege/grundschule",
+        type: "ministerium",
+      },
+      {
+        label: "Ministerium für Bildung Rheinland-Pfalz: Ferientermine",
+        url: "https://bm.rlp.de/service/ferientermine/seite",
+        type: "ferien",
+      },
+      {
+        label: "Bildungsserver Rheinland-Pfalz: Übergang vom Kindergarten zur Grundschule",
+        url: "https://bildung.rlp.de/grundschule/uebergaenge",
+        type: "schulportal",
+      },
+      {
+        label: "Bildungsserver Rheinland-Pfalz: Ablauf der Anmeldung zum Schulbesuch",
+        url: "https://bildung.rlp.de/grundschule/uebergaenge/vorgezogene-schulanmeldung-sprachliche-kompetenzen/ablauf-der-anmeldung-zum-schulbesuch",
+        type: "schulportal",
+      },
+      {
+        label: "Serviceportal Rheinland-Pfalz: Aufnahme an einer Grundschule anmelden",
+        url: "https://service.rlp.de/portaldeeplink?tsa_gebiet_id=8955851&tsa_leistung_id=8965528&tsa_sprache=de_DE",
+        type: "ministerium",
+      },
+      {
+        label: "Serviceportal Rheinland-Pfalz: Einschulungsuntersuchung teilnehmen",
+        url: "https://service.rlp.de/portaldeeplink?tsa_gebiet_id=8959846&tsa_leistung_id=8965514&tsa_sprache=de_DE",
+        type: "ministerium",
+      },
+      {
+        label: "Schuldatenbank Rheinland-Pfalz",
+        url: "https://bildung.rlp.de/schulen",
+        type: "schulportal",
+      },
+      {
+        label: "Schulgesetz Rheinland-Pfalz: §§ 57 und 58 Schulpflicht",
+        url: "https://landesrecht.rlp.de/bsrp/document/jlr-SchulGRP2004rahmen",
+        type: "gesetz",
+      },
+    ],
   },
   saarland: {
     slug: "saarland",
@@ -2185,8 +2357,9 @@ export const stateFactSheets = {
       specialRuleLabel: "Kann-Kind auf Antrag",
       allowsEarlyEnrollment: true,
       allowsDeferral: true,
-      legalNote: "Kinder nach dem Stichtag können auf Antrag vorzeitig eingeschult werden.",
-      ruleVersion: "2026-05",
+      legalNote:
+        "Kinder, die bis zum 30. Juni des laufenden Kalenderjahres sechs Jahre alt werden, sind schulpflichtig. Jüngere Kinder können auf Antrag aufgenommen werden; aus gesundheitlichen Gründen ist im Ausnahmefall eine zeitlich begrenzte Beurlaubung möglich.",
+      ruleVersion: "2026-08",
     },
     schoolYears: {
       "2026/2027": createSchoolYearFacts({
@@ -2194,46 +2367,127 @@ export const stateFactSheets = {
         enrollment: "Mittwoch, 19. August 2026",
         enrollmentQualifier: null,
         firstSchoolDay: "Montag, 17. August 2026",
-        note: "Die Einschulung an Grundschulen findet nach dem Erlass am dritten Schultag nach den Ferien statt.",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Nach dem SH-Erlass werden Grundschulkinder am dritten Schultag nach den Ferien eingeschult.",
         hasConfirmedDate: true,
         sourceStatus: "offiziell bestätigt",
-        lastVerified: "2026-05-17",
+        lastVerified: "2026-08-06",
         summerHolidays: {
           start: "Samstag, 4. Juli 2026",
           end: "Samstag, 15. August 2026",
           label: "Samstag, 4. Juli – Samstag, 15. August",
         },
-      }),
-      "2027/2028": createProjectedSchoolYearFacts({
-        schoolYear: "2027/2028",
-        summerHolidays: summerHolidayPeriods2027["schleswig-holstein"],
-        firstSchoolDayLabel: projectedFirstSchoolDayLabels2027["schleswig-holstein"],
-        enrollmentLabel: "voraussichtlich schulabhängig nach den Sommerferien 2027",
-        note:
-          "Die Sommerferien in Schleswig-Holstein enden am Samstag, 14. August 2027. Der erste Schultag ist voraussichtlich Montag, 16. August 2027. Der konkrete Einschulungstermin wird später von der zuständigen Schule bekanntgegeben.",
         registration: createRegistrationFacts({
-          timingLabel: "Termin per Presse, Post oder zuständige Grundschule",
+          timingLabel: "nach den Herbstferien; Termin per Post, Presse oder zuständige Grundschule",
           placeLabel: "zuständige Grundschule im Wohnbezirk",
           note:
-            "In Schleswig-Holstein erfahren Eltern die Termine zur Anmeldung aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Fragen zur Einschulung.",
+            "Die Termine zur Anmeldung erfahren Eltern aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Anmeldung, vorzeitige Einschulung und Beurlaubung.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Schleswig-Holstein",
+          sourceUrl: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung",
         }),
       }),
-      "2028/2029": createFutureSchoolYearFacts(
-        "2028/2029",
-        "2028",
-        "Schleswig-Holstein",
-        summerHolidayPeriods2028["schleswig-holstein"],
-        projectedFirstSchoolDayLabels2028["schleswig-holstein"],
-      ),
-      "2029/2030": createFutureSchoolYearFacts(
-        "2029/2030",
-        "2029",
-        "Schleswig-Holstein",
-        summerHolidayPeriods2029["schleswig-holstein"],
-        projectedFirstSchoolDayLabels2029["schleswig-holstein"],
-      ),
+      "2027/2028": createSchoolYearFacts({
+        schoolYear: "2027/2028",
+        summerHolidays: summerHolidayPeriods2027["schleswig-holstein"],
+        enrollment: "Mittwoch, 18. August 2027",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 16. August 2027",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Nach dem SH-Erlass werden Grundschulkinder am dritten Schultag nach den Ferien eingeschult.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "nach den Herbstferien; Termin per Post, Presse oder zuständige Grundschule",
+          placeLabel: "zuständige Grundschule im Wohnbezirk",
+          note:
+            "Die Termine zur Anmeldung erfahren Eltern aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Anmeldung, vorzeitige Einschulung und Beurlaubung.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Schleswig-Holstein",
+          sourceUrl: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung",
+        }),
+      }),
+      "2028/2029": createSchoolYearFacts({
+        schoolYear: "2028/2029",
+        summerHolidays: summerHolidayPeriods2028["schleswig-holstein"],
+        enrollment: "Mittwoch, 9. August 2028",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 7. August 2028",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Nach dem SH-Erlass werden Grundschulkinder am dritten Schultag nach den Ferien eingeschult.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "nach den Herbstferien; Termin per Post, Presse oder zuständige Grundschule",
+          placeLabel: "zuständige Grundschule im Wohnbezirk",
+          note:
+            "Die Termine zur Anmeldung erfahren Eltern aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Anmeldung, vorzeitige Einschulung und Beurlaubung.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Schleswig-Holstein",
+          sourceUrl: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung",
+        }),
+      }),
+      "2029/2030": createSchoolYearFacts({
+        schoolYear: "2029/2030",
+        summerHolidays: summerHolidayPeriods2029["schleswig-holstein"],
+        enrollment: "Mittwoch, 8. August 2029",
+        enrollmentQualifier: null,
+        firstSchoolDay: "Montag, 6. August 2029",
+        note:
+          "Die Sommerferien und der erste reguläre Schultag sind offiziell bestätigt. Nach dem SH-Erlass werden Grundschulkinder am dritten Schultag nach den Ferien eingeschult.",
+        hasConfirmedDate: true,
+        sourceStatus: "offiziell bestätigt",
+        lastVerified: "2026-08-06",
+        registration: createRegistrationFacts({
+          timingLabel: "nach den Herbstferien; Termin per Post, Presse oder zuständige Grundschule",
+          placeLabel: "zuständige Grundschule im Wohnbezirk",
+          note:
+            "Die Termine zur Anmeldung erfahren Eltern aus der Presse, per Post oder durch die zuständige Grundschule im Wohnbezirk. Die Schulleitung ist Ansprechperson für Anmeldung, vorzeitige Einschulung und Beurlaubung.",
+          lastVerified: "2026-08-06",
+          sourceLabel: "Einschulung Schleswig-Holstein",
+          sourceUrl: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung",
+        }),
+      }),
     },
-    sources: [],
+    sources: [
+      {
+        label: "Land Schleswig-Holstein: Einschulung",
+        url: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/einschulung",
+        type: "ministerium",
+      },
+      {
+        label: "Land Schleswig-Holstein: Ferientermine bis 2030/2031",
+        url: "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/ferientermine/ferientermine_node.html",
+        type: "ferien",
+      },
+      {
+        label: "Land Schleswig-Holstein: Einschulungstermine an allgemein bildenden Schulen",
+        url: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Einschulungstermine_allgemein_bildende_Schulen.pdf?__blob=publicationFile&v=1",
+        type: "ministerium",
+      },
+      {
+        label: "Land Schleswig-Holstein: Schuleingangsuntersuchungen",
+        url: "https://www.schleswig-holstein.de/DE/landesregierung/themen/bildung-hochschulen/schuleingangsuntersuchungen/schule_eingangsuntersuchung",
+        type: "ministerium",
+      },
+      {
+        label: "Land Schleswig-Holstein: Grundschule",
+        url: "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulsystem/grundschulen?nn=82dce63e-c81e-4731-91c4-bd51570dada5",
+        type: "ministerium",
+      },
+      {
+        label: "Land Schleswig-Holstein: Schulsuche",
+        url: "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/III/Service/Schulsuche/schule_node.html",
+        type: "schulportal",
+      },
+      {
+        label: "Zuständigkeitsfinder Schleswig-Holstein: Aufnahme an einer Grundschule anmelden",
+        url: "https://www.schleswig.de/wir-fuer-sie/was-erledige-ich-wo/zustaendigkeitsfinder/vorgang/aufnahme-an-einer-grundschule-anmelden-413",
+        type: "ministerium",
+      },
+    ],
   },
   thueringen: {
     slug: "thueringen",

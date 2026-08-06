@@ -96,14 +96,14 @@ export const enrollmentDatesBySchoolYear: EnrollmentDatesBySchoolYear = {
     },
 
     "mecklenburg-vorpommern": {
-      enrollment: "Samstag, 22. August 2026",
-      enrollmentQualifier: null,
+      enrollment: "ab Samstag, 22. August 2026",
+      enrollmentQualifier: "schulabhängig",
       firstSchoolDay: "Montag, 24. August 2026",
       note:
-        "Die Einschulung findet voraussichtlich am Ende der Sommerferien statt; den konkreten Ablauf legt die zuständige Grundschule fest.",
-      hasConfirmedDate: true,
-      sourceStatus: "Stand Mai 2026",
-      lastVerified: "2026-05-17",
+        "Die Einschulungsfeier findet entweder am letzten Samstag der Sommerferien oder am Ende der ersten Schulwoche statt; die Schulkonferenz legt den konkreten Termin fest.",
+      hasConfirmedDate: false,
+      sourceStatus: "offiziell bestätigt",
+      lastVerified: "2026-08-06",
     },
 
     niedersachsen: {
