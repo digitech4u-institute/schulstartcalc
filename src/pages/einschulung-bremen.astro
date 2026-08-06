@@ -3,15 +3,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
+import { getStateFactSheet } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung Bremen 2026 & 2027: Termin, Stichtag & Rechner";
+  "Einschulung Bremen: Rechner, Anmeldung & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Wann ist die Einschulung in Bremen 2026? Hier findest du Termin, Stichtag 30. Juni, Antrag bis 31. Januar und den kostenlosen Einschulungsrechner.";
+  "Einschulung in Bremen: Rechner, Stichtag 30. Juni, Anmeldung nach den Herbstferien, Karenzzeit, erster Schultag und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-bremen/";
-const dateModified = "2026-08-02";
+const dateModified = "2026-08-06";
+const bremenFactSheet = getStateFactSheet("bremen");
+const bremenRegistrationUrl =
+  bremenFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
+  "https://www.service.bremen.de/dienstleistungen/aufnahme-an-einer-grundschule-anmelden-185040";
+const bremenEarlyAdmissionUrl =
+  "https://www.service.bremen.de/dienstleistungen/vorzeitige-aufnahme-in-die-grundschule-beantragen-185044";
 
 const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
 const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
@@ -131,14 +138,16 @@ const faqSchema = {
           15. August 2026 festgelegt.
         </p>
 
-        <StateEnrollmentCalculator
-          stateName="Bremen"
-          stateSlug="bremen"
-          calculatorKicker="Bremen-Rechner"
-          resultKicker="Bremen-Ergebnis"
-          headline="Einschulung in Bremen berechnen"
-          intro="Gib das Geburtsdatum ein und erfahre, für welches Schuljahr dein Kind in Bremen voraussichtlich schulpflichtig wird."
-        />
+        <div id="bremenCalculatorForm">
+          <StateEnrollmentCalculator
+            stateName="Bremen"
+            stateSlug="bremen"
+            calculatorKicker="Bremen-Rechner"
+            resultKicker="Bremen-Ergebnis"
+            headline="Einschulung in Bremen berechnen"
+            intro="Gib das Geburtsdatum deines Kindes ein. Bremen ist hier bereits vorausgewählt. Wenn du von der Startseite kommst, übernehmen wir das Geburtsdatum automatisch aus dem Link."
+          />
+        </div>
 
         <div class="quick-facts quick-facts-master" aria-label="Kurzüberblick Einschulung Bremen">
           <div class="fact-card fact-card-highlight">
@@ -173,6 +182,14 @@ const faqSchema = {
           <div class="fact-card">
             <span>Anmeldung</span>
             <strong>zuständige<br />Grundschule</strong>
+            <a
+              class="fact-card-link"
+              href={bremenRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung Bremen
+            </a>
           </div>
         </div>
 
@@ -193,6 +210,47 @@ const faqSchema = {
         <StateSchoolYearOverview stateSlug="bremen" />
 
         <StateSchoolYearDetails stateSlug="bremen" />
+
+        <section class="registration-action-box">
+          <p class="registration-kicker">Bremen-spezifisch</p>
+          <h2>Schulanmeldung in Bremen: Grundschule, Brief und Karenzzeit</h2>
+
+          <p>
+            Wenn der Rechner das voraussichtliche Schuljahr zeigt, ist in Bremen die
+            regional zuständige Grundschule die wichtigste Anlaufstelle. Für das
+            Schuljahr 2026/2027 nennt Bremen den Zeitraum 3. bis 14. November 2025.
+            Die Eltern erhalten vorher einen Brief mit Informationen zur zuständigen
+            Schule und melden ihr Kind dort persönlich an.
+          </p>
+
+          <p>
+            Besonders wichtig ist die Karenzzeit nach dem Stichtag: Kinder mit
+            Geburtstag vom 1. Juli bis 30. September können innerhalb der
+            Anmeldefrist auf Antrag ebenfalls zum 1. August schulpflichtig werden.
+            Für Geburtstage vom 1. Oktober bis 31. Januar prüft die Grundschule
+            zusätzlich, ob das Kind durch den Schulbesuch nicht überfordert wird.
+          </p>
+
+          <div class="registration-actions">
+            <a
+              class="next-step-button next-step-button-primary"
+              href={bremenRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Anmeldung Bremen
+            </a>
+            <a
+              class="next-step-button next-step-button-secondary"
+              href={bremenEarlyAdmissionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vorzeitige Aufnahme
+            </a>
+          </div>
+        </section>
+
         <section>
           <h2>Wie funktioniert der Einschulungsrechner für Bremen?</h2>
 
@@ -347,16 +405,17 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Einschulung 2027 in Bremen: Kann ich das schon berechnen?</h2>
+          <h2>Einschulung 2027 bis 2029 in Bremen: Kann ich das schon berechnen?</h2>
 
           <p>
-            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027 in
-            Bremen nutzen. Gib einfach das Geburtsdatum des Kindes ein. Der Rechner
-            zeigt dir sämtliche relevanten Daten für das voraussichtliche Schuljahr.
+            Ja. Du kannst den Einschulungsrechner auch für die Einschulung 2027,
+            2028 oder 2029 in Bremen nutzen. Gib einfach das Geburtsdatum des
+            Kindes ein. Der Rechner zeigt dir das voraussichtliche Schuljahr und
+            ordnet die bereits veröffentlichten Ferien- und Schulstartdaten ein.
           </p>
 
           <a class="section-cta-button" href="#bremenCalculatorForm">
-            Einschulung 2027 für Bremen berechnen
+            Einschulung für Bremen berechnen
           </a>
         </section>
 
@@ -483,53 +542,19 @@ const faqSchema = {
           </p>
 
           <div class="source-list" aria-label="Offizielle Quellen zur Einschulung in Bremen">
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 1</p>
-              <a
-                class="source-link"
-                href="https://www.service.bremen.de/dienstleistungen/aufnahme-an-einer-grundschule-anmelden-185040"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Service Bremen: Aufnahme an einer Grundschule anmelden
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 2</p>
-              <a
-                class="source-link"
-                href="https://www.service.bremen.de/dienstleistungen/vorzeitige-aufnahme-in-die-grundschule-beantragen-185044"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Service Bremen: Vorzeitige Aufnahme in die Grundschule beantragen
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 3</p>
-              <a
-                class="source-link"
-                href="https://www.service.bremen.de/dienstleistungen/zurueckstellung-vom-schulbesuch-beantragen-185042"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Service Bremen: Zurückstellung vom Schulbesuch beantragen
-              </a>
-            </div>
-
-            <div class="source-item">
-              <p class="source-kicker">Offizielle Quelle 4</p>
-              <a
-                class="source-link"
-                href="https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2026_27.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Kultusministerkonferenz: Ferientermine Schuljahr 2026/2027
-              </a>
-            </div>
+            {bremenFactSheet.sources.map((source, index) => (
+              <div class="source-item">
+                <p class="source-kicker">Offizielle Quelle {index + 1}</p>
+                <a
+                  class="source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label}
+                </a>
+              </div>
+            ))}
           </div>
 
           <p>
@@ -695,6 +720,20 @@ const faqSchema = {
     letter-spacing: -0.035em;
   }
 
+  .fact-card-link {
+    width: fit-content;
+    color: #26734d;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .fact-card-link:hover {
+    color: #1f5f3f;
+  }
+
   .ad-slot {
     margin: 30px 0 0;
     padding: 14px 0;
@@ -745,11 +784,27 @@ const faqSchema = {
   }
 
   .source-note,
+  .registration-action-box,
   .next-steps-box {
     padding: 24px;
     border: 1px solid rgba(129, 97, 38, 0.16);
     border-radius: 22px;
     background: rgba(245, 210, 138, 0.12);
+  }
+
+  .registration-action-box {
+    border-color: rgba(31, 155, 74, 0.18);
+    background: rgba(116, 213, 139, 0.1);
+  }
+
+  .registration-kicker {
+    margin: 0 0 10px;
+    color: #1f7a45;
+    font-size: 0.88rem;
+    font-weight: 950;
+    letter-spacing: 0.095em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .retrospective-box {
@@ -764,6 +819,17 @@ const faqSchema = {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     margin-top: 24px;
+  }
+
+  .registration-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .registration-actions .next-step-button {
+    width: 100%;
   }
 
   .next-step-button {
@@ -1050,6 +1116,7 @@ const faqSchema = {
     }
 
     .source-note,
+    .registration-action-box,
     .next-steps-box,
     .retrospective-box {
       padding: 20px;
@@ -1057,6 +1124,10 @@ const faqSchema = {
     }
 
     .next-steps-actions {
+      grid-template-columns: 1fr;
+    }
+
+    .registration-actions {
       grid-template-columns: 1fr;
     }
 

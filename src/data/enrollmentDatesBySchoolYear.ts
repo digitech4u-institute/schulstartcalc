@@ -140,14 +140,14 @@ export const enrollmentDatesBySchoolYear: EnrollmentDatesBySchoolYear = {
     },
 
     saarland: {
-      enrollment: "Montag, 10. August 2026",
-      enrollmentQualifier: null,
+      enrollment: "schulabhängig ab Montag, 10. August 2026",
+      enrollmentQualifier: "schulabhängig",
       firstSchoolDay: "Montag, 10. August 2026",
       note:
-        "Einschulung und erster Schultag fallen voraussichtlich auf denselben Tag.",
-      hasConfirmedDate: true,
-      sourceStatus: "Stand Mai 2026",
-      lastVerified: "2026-05-17",
+        "Der erste reguläre Schultag ist Montag, 10. August 2026. Den konkreten Einschulungstermin und Ablauf für Erstklässlerinnen und Erstklässler legt die zuständige Grundschule fest.",
+      hasConfirmedDate: false,
+      sourceStatus: "offiziell bestätigt",
+      lastVerified: "2026-08-06",
     },
 
     sachsen: {
@@ -184,14 +184,14 @@ export const enrollmentDatesBySchoolYear: EnrollmentDatesBySchoolYear = {
     },
 
     thueringen: {
-      enrollment: "Montag, 17. August 2026",
-      enrollmentQualifier: null,
+      enrollment: "schulabhängig ab Montag, 17. August 2026",
+      enrollmentQualifier: "schulabhängig",
       firstSchoolDay: "Montag, 17. August 2026",
       note:
-        "Einschulung und erster Schultag fallen voraussichtlich auf denselben Tag; den konkreten Ablauf legt die zuständige Grundschule fest.",
-      hasConfirmedDate: true,
-      sourceStatus: "Stand Mai 2026",
-      lastVerified: "2026-05-17",
+        "Der erste Unterrichtstag ist Montag, 17. August 2026. Den konkreten Ablauf der Schuleinführung legt die zuständige Grundschule fest.",
+      hasConfirmedDate: false,
+      sourceStatus: "offiziell bestätigt",
+      lastVerified: "2026-08-06",
     },
   },
 };
