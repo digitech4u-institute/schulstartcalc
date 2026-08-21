@@ -609,8 +609,8 @@ export const stateFactSheets = {
       "2026/2027": createSchoolYearFacts({
         schoolYear: "2026/2027",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2026",
-        enrollmentQualifier: null,
+        enrollmentLabel: "ab Montag, 14. September 2026",
+        enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 14. September 2026",
         note:
           "Der erste reguläre Schultag ist Montag, 14. September 2026. Den konkreten Einschulungstermin und den Ablauf der Einschulungsfeier legt in Baden-Württemberg die zuständige Grundschule fest.",
@@ -634,8 +634,8 @@ export const stateFactSheets = {
       "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2027",
-        enrollmentQualifier: null,
+        enrollmentLabel: "ab Montag, 13. September 2027",
+        enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 13. September 2027",
         note:
           "Die Sommerferien in Baden-Württemberg enden am Samstag, 11. September 2027. Der erste reguläre Schultag ist Montag, 13. September 2027. Den konkreten Einschulungstermin für Erstklässlerinnen und Erstklässler legt die zuständige Grundschule fest.",
@@ -655,8 +655,8 @@ export const stateFactSheets = {
       "2028/2029": createSchoolYearFacts({
         schoolYear: "2028/2029",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2028",
-        enrollmentQualifier: null,
+        enrollmentLabel: "ab Montag, 11. September 2028",
+        enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 11. September 2028",
         note:
           "Die Sommerferien in Baden-Württemberg enden am Samstag, 9. September 2028. Der erste reguläre Schultag ist Montag, 11. September 2028. Der Einschulungstermin wird schulintern organisiert und von der zuständigen Grundschule mitgeteilt.",
@@ -676,8 +676,8 @@ export const stateFactSheets = {
       "2029/2030": createSchoolYearFacts({
         schoolYear: "2029/2030",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2029",
-        enrollmentQualifier: null,
+        enrollmentLabel: "ab Montag, 10. September 2029",
+        enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 10. September 2029",
         note:
           "Die Sommerferien in Baden-Württemberg enden am Samstag, 8. September 2029. Der erste reguläre Schultag ist Montag, 10. September 2029. Den konkreten Einschulungstermin und die Uhrzeit legt die zuständige Grundschule fest.",
@@ -1286,7 +1286,7 @@ export const stateFactSheets = {
       "2026/2027": createSchoolYearFacts({
         schoolYear: "2026/2027",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2026",
+        enrollmentLabel: "ab Donnerstag, 20. August 2026",
         enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Donnerstag, 20. August 2026",
         note:
@@ -1312,7 +1312,7 @@ export const stateFactSheets = {
       "2027/2028": createSchoolYearFacts({
         schoolYear: "2027/2028",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2027",
+        enrollmentLabel: "ab Donnerstag, 12. August 2027",
         enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Donnerstag, 12. August 2027",
         summerHolidays: summerHolidayPeriods2027.hamburg,
@@ -1334,7 +1334,7 @@ export const stateFactSheets = {
       "2028/2029": createSchoolYearFacts({
         schoolYear: "2028/2029",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2028",
+        enrollmentLabel: "ab Montag, 14. August 2028",
         enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 14. August 2028",
         note:
@@ -1356,7 +1356,7 @@ export const stateFactSheets = {
       "2029/2030": createSchoolYearFacts({
         schoolYear: "2029/2030",
         enrollment: null,
-        enrollmentLabel: "schulabhängig nach Schuljahresbeginn 2029",
+        enrollmentLabel: "ab Montag, 13. August 2029",
         enrollmentQualifier: "schulabhängig",
         firstSchoolDay: "Montag, 13. August 2029",
         note:
