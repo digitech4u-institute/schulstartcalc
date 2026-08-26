@@ -4,12 +4,29 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const pageTitle =
-  "Einschulung in Deutschland: Schulpflicht, Stichtag und Anmeldung einfach erklärt";
+  "Einschulung 2026–2029: Stichtag, Schulpflicht & Anmeldung";
 
 const pageDescription =
-  "Ratgeber zur Einschulung in Deutschland: Schulpflicht, Stichtag, Kann-Kind, Zurückstellung, Schulanmeldung und nächste Schritte verständlich erklärt.";
+  "Wie läuft die Einschulung ab? Der Eltern-Ratgeber erklärt Stichtag, Schulpflicht, Kann-Kind, Zurückstellung, Schulanmeldung und nächste Schritte.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung/";
+const dateModified = "2026-08-26";
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: pageDescription,
+  url: canonical,
+  datePublished: "2025-10-01",
+  dateModified,
+  inLanguage: "de",
+  publisher: {
+    "@type": "Organization",
+    name: "Einschulungsrechner",
+    url: "https://www.einschulungsrechner.de/",
+  },
+};
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -52,7 +69,7 @@ const faqSchema = {
       "name": "Wann findet die Schulanmeldung statt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Schulanmeldung findet je nach Bundesland und Schule meist zwischen Oktober und Februar vor dem geplanten Schuljahr statt. Verbindliche Fristen nennt die zuständige Grundschule."
+        "text": "Der Zeitpunkt der Schulanmeldung unterscheidet sich deutlich nach Bundesland, Kommune und Schule. Teilweise beginnt das Verfahren mehr als ein Jahr vor der Einschulung. Die passende Bundeslandseite und die zuständige Grundschule nennen die verbindliche Frist."
       }
     },
     {
@@ -67,54 +84,71 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonical={canonical}>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schema={[faqSchema, webPageSchema]}
+>
   <main class="guide-page">
 
       <article class="guide-card">
         <p class="guide-kicker">Ratgeber</p>
 
-        <h1>Einschulung in Deutschland – einfach erklärt für Eltern</h1>
+        <h1>Einschulung einfach erklärt: Was Eltern wissen müssen</h1>
 
         <p class="lead">
-          Wann ist mein Kind schulpflichtig? Was passiert,
-          wenn der Geburtstag knapp am Stichtag liegt?
+          Wann wird mein Kind schulpflichtig, welche Grundschule ist zuständig
+          und wann muss ich es anmelden? Hier findest du die wichtigsten
+          Antworten ohne Behördensprache und in einer sinnvollen Reihenfolge.
         </p>
 
-        <p class="lead">
-          Hier findest du klare Antworten zur Einschulung in Deutschland –
-          ohne Behördensprache und mit den wichtigsten nächsten Schritten.
+        <p class="answer-box">
+          <strong>Kurz erklärt:</strong> Zuerst bestimmst du mit Geburtsdatum
+          und Bundesland das voraussichtliche Schuljahr. Danach prüfst du
+          Stichtag und Sonderregeln, beachtest die örtliche Anmeldefrist und
+          planst Untersuchung, Betreuung und Schulstart.
         </p>
 
-        <div class="journey-box" aria-label="Schulstart-Journey">
+        <div class="journey-box" aria-label="Vier Schritte bis zum Schulstart">
           <div class="journey-step">
             <span>1</span>
-            <strong>Stichtag prüfen</strong>
-            <p>Geburtsdatum und Bundesland einordnen.</p>
+            <strong>Schuljahr berechnen</strong>
+            <p>Geburtsdatum und Bundesland eingeben.</p>
           </div>
 
           <div class="journey-step">
             <span>2</span>
-            <strong>Regel verstehen</strong>
-            <p>Schulpflicht, Kann-Kind oder Zurückstellung klären.</p>
+            <strong>Landesregel prüfen</strong>
+            <p>Stichtag und mögliche Sonderregeln verstehen.</p>
           </div>
 
           <div class="journey-step">
             <span>3</span>
-            <strong>Nächsten Schritt planen</strong>
-            <p>Schulanmeldung, Untersuchung und Vorbereitung angehen.</p>
+            <strong>Schule anmelden</strong>
+            <p>Frist, Grundschule und Unterlagen klären.</p>
+          </div>
+
+          <div class="journey-step">
+            <span>4</span>
+            <strong>Schulstart planen</strong>
+            <p>Untersuchung, Betreuung und Vorbereitung angehen.</p>
           </div>
         </div>
 
         <section class="highlight-section">
-          <h2>Der schnellste Einstieg: Einschulung berechnen</h2>
+          <h2>Welches Schuljahr gilt für mein Kind?</h2>
 
           <p>
-            Gib Geburtsdatum und Bundesland ein. Der Rechner zeigt dir sofort,
-            wann dein Kind voraussichtlich in die Schule kommt.
+            Der Rechner ordnet Geburtsdatum, Bundesland und Stichtag zusammen ein.
+            Du erhältst das voraussichtliche Schuljahr und gelangst direkt zu den
+            aktuellen Terminen und Anmeldeinformationen deines Bundeslands.
           </p>
 
-          <a class="cta-link" href="/">Jetzt Einschulung berechnen</a>
+          <div class="cta-group">
+            <a class="cta-link" href="/#einschulungsrechner">Einschulung berechnen</a>
+            <a class="cta-link cta-link-secondary" href="#bundeslaender">Bundesland auswählen</a>
+          </div>
         </section>
 
         <section>
@@ -199,40 +233,48 @@ const faqSchema = {
         </section>
 
         <section>
-          <h2>Was ist ein Kann-Kind?</h2>
+          <h2>Muss-Kind, Kann-Kind oder Zurückstellung?</h2>
 
           <p>
-            Ein Kann-Kind hat den regulären Stichtag noch nicht erreicht,
-            kann aber auf Antrag der Eltern früher eingeschult werden.
+            Der Stichtag liefert die erste Einordnung. Ob eine frühere oder
+            spätere Einschulung möglich ist, regelt anschließend das jeweilige
+            Bundesland. Diese drei Begriffe helfen dir bei der Orientierung:
           </p>
 
-          <p>
-            Die Schule prüft dann, ob dein Kind bereit für den Schulalltag ist –
-            zum Beispiel sprachlich, körperlich und sozial.
-          </p>
+          <div class="decision-grid">
+            <article>
+              <span>Regulärer Schulstart</span>
+              <h3>Muss-Kind</h3>
+              <p>
+                Dein Kind wird bis zum Stichtag sechs Jahre alt und damit in der
+                Regel zum kommenden Schuljahr schulpflichtig.
+              </p>
+            </article>
 
-          <p>
-            Wichtig: Der Antrag allein reicht nicht aus.
-            Die Entscheidung trifft die zuständige Schule oder Schulbehörde.
-          </p>
-        </section>
+            <article>
+              <span>Früherer Schulstart</span>
+              <h3>Kann-Kind</h3>
+              <p>
+                Dein Kind erreicht den regulären Stichtag noch nicht. Du kannst
+                eine frühere Einschulung beantragen; die Schule entscheidet.
+              </p>
+            </article>
 
-        <section>
-          <h2>Was bedeutet Zurückstellung?</h2>
+            <article>
+              <span>Späterer Schulstart</span>
+              <h3>Zurückstellung</h3>
+              <p>
+                Dein Kind ist bereits schulpflichtig, soll aber aus wichtigen
+                Gründen ein Jahr später starten. Dafür ist ein Antrag nötig.
+              </p>
+            </article>
+          </div>
 
-          <p>
-            Zurückstellung bedeutet: Dein Kind ist eigentlich schulpflichtig,
-            startet aber auf Antrag ein Jahr später in die Schule.
-          </p>
-
-          <p>
-            Das kann sinnvoll sein, wenn dein Kind noch nicht schulreif wirkt
-            oder die Schule eine spätere Einschulung empfiehlt.
-          </p>
-
-          <p>
-            Sprich das Thema frühzeitig mit Kindergarten und Grundschule an.
-            In vielen Bundesländern gelten feste Fristen.
+          <p class="advice-note">
+            Liegt der Geburtstag nah am Stichtag oder bist du bei der Schulreife
+            unsicher, sprich frühzeitig mit Kita und Grundschule. Fristen,
+            Voraussetzungen und Entscheidungsträger unterscheiden sich je nach
+            Bundesland.
           </p>
         </section>
 
@@ -241,59 +283,64 @@ const faqSchema = {
 
           <p>
             Die Schulanmeldung ist der formelle Schritt vor der Einschulung.
-            Sie findet je nach Bundesland und Schule meist zwischen Oktober und Februar statt.
+            Wann sie stattfindet, unterscheidet sich deutlich nach Bundesland,
+            Kommune und Schule. Teilweise beginnt das Verfahren mehr als ein
+            Jahr vor dem eigentlichen Schulstart.
           </p>
 
           <p>Diese Unterlagen brauchst du häufig:</p>
 
           <ul>
             <li>Geburtsurkunde des Kindes</li>
-            <li>Personalausweis eines Elternteils</li>
-            <li>Nachweis über die Masernimpfung</li>
-            <li>ggf. Einladung oder Nachweis zur Schuleingangsuntersuchung</li>
+            <li>Ausweisdokumente der Sorgeberechtigten</li>
+            <li>Masernschutznachweis</li>
+            <li>gegebenenfalls Melde- oder Sorgerechtsnachweise</li>
           </ul>
 
           <p>
-            Die zuständige Grundschule sagt dir verbindlich,
-            welche Unterlagen und Fristen bei euch gelten.
+            Welche Schule zuständig ist und welche Unterlagen tatsächlich
+            erforderlich sind, erfährst du auf der Bundeslandseite sowie bei
+            deiner Grundschule oder dem Schulamt.
           </p>
+
+          <a class="text-link" href="#bundeslaender">Anmeldung im Bundesland prüfen</a>
         </section>
 
         <section>
-          <h2>Was müssen Eltern nach dem Ergebnis tun?</h2>
+          <h2>Was ist nach dem Rechnerergebnis wichtig?</h2>
 
           <p>
             Wenn du das voraussichtliche Schuljahr kennst,
             kannst du die nächsten Schritte gezielt planen.
           </p>
 
-          <a class="guide-inline-link" href="/einschulung-checkliste/">Zur Einschulungs-Checkliste</a>
-
           <div class="next-steps">
             <article>
-              <h3>1. Ergebnis einordnen</h3>
+              <h3>Landesregel lesen</h3>
               <p>
-                Prüfe, ob dein Kind regulär schulpflichtig wird oder ob eine
-                Sonderregelung relevant sein könnte.
+                Prüfe Stichtag, Termine, Anmeldung und mögliche Sonderregeln auf
+                der passenden Bundeslandseite.
               </p>
             </article>
 
             <article>
-              <h3>2. Bundeslandseite lesen</h3>
+              <h3>Fristen notieren</h3>
               <p>
-                Lies die Informationen für dein Bundesland und prüfe die dort
-                verlinkten offiziellen Quellen.
+                Halte Anmeldung, Schuleingangsuntersuchung und weitere örtliche
+                Termine schriftlich fest.
               </p>
             </article>
 
             <article>
-              <h3>3. Schule kontaktieren</h3>
+              <h3>Offene Fragen klären</h3>
               <p>
-                Bei Unsicherheit ist die zuständige Grundschule der wichtigste
-                nächste Ansprechpartner.
+                Wende dich bei Unklarheiten frühzeitig an die Grundschule, das
+                Schulamt oder die zuständige Bildungsbehörde.
               </p>
             </article>
           </div>
+
+          <a class="guide-inline-link" href="/einschulung-checkliste/">Nächste Schritte mit der Checkliste planen</a>
         </section>
 
         <section class="project-note">
@@ -354,8 +401,9 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Wann findet die Schulanmeldung statt?</h3>
               <p>
-                Die Schulanmeldung findet je nach Bundesland und Schule meist
-                zwischen Oktober und Februar vor dem geplanten Schuljahr statt.
+                Der Zeitpunkt unterscheidet sich nach Bundesland, Kommune und
+                Schule. Teilweise beginnt die Anmeldung mehr als ein Jahr vor
+                der Einschulung. Die Grundschule nennt die verbindliche Frist.
               </p>
             </article>
 
@@ -379,7 +427,7 @@ const faqSchema = {
           </p>
 
           <p>
-            Stand der Informationen: Mai 2026. Verbindliche Auskünfte erteilt
+            Zuletzt redaktionell geprüft: August 2026. Verbindliche Auskünfte erteilt
             immer die zuständige Grundschule oder Schulbehörde.
           </p>
         </section>
@@ -469,7 +517,7 @@ const faqSchema = {
     font-size: clamp(2.35rem, 5vw, 4.25rem);
     font-weight: 950;
     line-height: 1.01;
-    letter-spacing: -0.06em;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
@@ -488,9 +536,25 @@ const faqSchema = {
     line-height: 1.65;
   }
 
+  .answer-box {
+    max-width: 780px;
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-left: 4px solid #287b54;
+    border-radius: 0 12px 12px 0;
+    background: rgba(40, 123, 84, 0.08);
+    color: #334257;
+    font-size: 1rem;
+    line-height: 1.62;
+  }
+
+  .answer-box strong {
+    color: #172033;
+  }
+
   .journey-box {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-top: 30px;
   }
@@ -518,10 +582,10 @@ const faqSchema = {
   .journey-step strong {
     display: block;
     color: #172033;
-    font-size: 1.2rem;
+    font-size: 1.08rem;
     font-weight: 950;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
+    line-height: 1.18;
+    letter-spacing: 0;
   }
 
   .journey-step p {
@@ -550,7 +614,7 @@ const faqSchema = {
     font-size: clamp(1.65rem, 2.6vw, 2.25rem);
     font-weight: 900;
     line-height: 1.08;
-    letter-spacing: -0.05em;
+    letter-spacing: 0;
   }
 
   h3 {
@@ -559,7 +623,7 @@ const faqSchema = {
     font-size: 1.08rem;
     font-weight: 900;
     line-height: 1.25;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   p {
@@ -612,7 +676,7 @@ const faqSchema = {
   .content-note h2 {
     font-size: clamp(1.45rem, 2.2vw, 1.9rem) !important;
     line-height: 1.14 !important;
-    letter-spacing: -0.04em !important;
+    letter-spacing: 0 !important;
   }
 
   .content-note p {
@@ -639,6 +703,27 @@ const faqSchema = {
 
   .cta-link:hover {
     background: #2a3550;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .cta-group .cta-link {
+    margin-top: 0;
+  }
+
+  .cta-link-secondary {
+    border: 1px solid rgba(40, 123, 84, 0.3);
+    background: rgba(255, 255, 255, 0.82);
+    color: #287b54;
+  }
+
+  .cta-link-secondary:hover {
+    background: rgba(40, 123, 84, 0.1);
   }
 
   .guide-inline-link {
@@ -687,6 +772,67 @@ const faqSchema = {
     text-decoration: underline;
   }
 
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .decision-grid article {
+    padding: 20px;
+    border: 1px solid rgba(40, 123, 84, 0.17);
+    border-top: 4px solid #287b54;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  .decision-grid span {
+    display: block;
+    color: #816126;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .decision-grid h3 {
+    margin-top: 8px;
+    font-size: 1.22rem;
+  }
+
+  .decision-grid p {
+    margin-top: 10px;
+    font-size: 0.96rem;
+    line-height: 1.58;
+  }
+
+  .advice-note {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(70, 82, 102, 0.06);
+    color: #4d596c;
+    font-size: 0.96rem;
+    line-height: 1.58;
+  }
+
+  .text-link {
+    display: inline-flex;
+    margin-top: 16px;
+    color: #287b54;
+    font-weight: 850;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover {
+    color: #1f6243;
+  }
+
   .state-rule-notes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -718,7 +864,7 @@ const faqSchema = {
     font-size: 1.08rem;
     font-weight: 950;
     line-height: 1.16;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
   }
 
   .state-rule-notes p {
@@ -768,12 +914,18 @@ const faqSchema = {
   }
 
 
+  @media (max-width: 860px) {
+    .journey-box {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 760px) {
     h1 {
       max-width: 100%;
       font-size: clamp(2.2rem, 7.8vw, 2.85rem);
       line-height: 1.045;
-      letter-spacing: -0.06em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
@@ -788,7 +940,8 @@ const faqSchema = {
 
     .journey-box,
     .next-steps,
-    .state-rule-notes {
+    .state-rule-notes,
+    .decision-grid {
       grid-template-columns: 1fr;
     }
 
@@ -811,7 +964,7 @@ const faqSchema = {
       max-width: 100%;
       font-size: clamp(2.12rem, 7.65vw, 2.55rem);
       line-height: 1.045;
-      letter-spacing: -0.06em;
+      letter-spacing: 0;
       overflow-wrap: normal;
       word-break: normal;
       hyphens: none;
@@ -838,7 +991,7 @@ const faqSchema = {
     .highlight-section h2 {
       font-size: 1.42rem;
       line-height: 1.12;
-      letter-spacing: -0.045em;
+      letter-spacing: 0;
     }
 
     h2 {
@@ -854,6 +1007,11 @@ const faqSchema = {
     .cta-link,
     .guide-inline-link {
       width: 100%;
+    }
+
+    .cta-group {
+      display: grid;
+      grid-template-columns: 1fr;
     }
 
   }
