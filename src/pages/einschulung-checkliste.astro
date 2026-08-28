@@ -4,12 +4,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const pageTitle =
-  "Einschulung Checkliste 2026 – Was braucht mein Kind zur Einschulung?";
+  "Einschulung Checkliste: Unterlagen, Schulranzen & Schultüte";
 
 const pageDescription =
-  "Was braucht mein Kind zur Einschulung? Checkliste für Schulranzen, Schultüte, Unterlagen und Schulanmeldung – Schritt für Schritt zum Schulstart 2026.";
+  "Interaktive Einschulungs-Checkliste zum Abhaken und als PDF: Schulanmeldung, Unterlagen, Schuleingangsuntersuchung, Schulranzen, Schulweg und Schultüte.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-checkliste/";
+const dateModified = "2026-08-27";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -28,7 +29,7 @@ const faqSchema = {
       name: "Was braucht mein Kind zur Einschulung?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zur Einschulung braucht dein Kind einen Schulranzen, Schreibzeug wie Bleistift, Buntstifte und Füller, eine Federmappe, Hefte, einen Sportbeutel und geeignetes Sportzeug. Dazu kommen schulspezifische Unterlagen wie Impfnachweis, Anmeldeformular und weitere Vorgaben der Schule.",
+        text: "Zur Einschulung braucht dein Kind typischerweise einen Schulranzen, eine Federmappe mit Bleistiften und Buntstiften, Brotdose, Trinkflasche, Sportbeutel und geeignetes Sportzeug. Welche Hefte, Stifte und weiteren Materialien wirklich nötig sind, steht auf der Materialliste der Schule.",
       },
     },
     {
@@ -65,318 +66,274 @@ const faqSchema = {
     },
   ],
 };
+
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description: pageDescription,
+  url: canonical,
+  dateModified,
+};
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonical={canonical} schema={faqSchema}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schema={[faqSchema, webPageSchema]}
+>
   <main class="guide-page">
 
       <article class="guide-card">
         <p class="guide-kicker">Checkliste</p>
 
-        <h1>
-          Einschulung Checkliste:<br />
-          Was braucht mein Kind zum Schulstart?
-        </h1>
+        <h1>Einschulung Checkliste: Alles Wichtige zum Abhaken</h1>
 
         <p class="lead">
-          Schulranzen, Schultüte, Schulanmeldung, Unterlagen – rund um den
-          Schulstart gibt es viel zu bedenken. Diese Checkliste hilft dir,
-          nichts Wichtiges zu vergessen: von der Anmeldung an der Grundschule
-          bis zur ersten Schultasche. Schritt für Schritt, damit der Schulstart
-          2026 entspannt gelingt.
+          Von der Schulanmeldung bis zum ersten Schultag: Diese Checkliste führt
+          dich in vier übersichtlichen Phasen durch die Vorbereitung. Deine
+          Häkchen bleiben auf diesem Gerät gespeichert. Zusätzlich kannst du die
+          Checkliste kostenlos als PDF herunterladen und ausdrucken.
         </p>
 
         <div class="phase-grid" aria-label="Kurzüberblick Einschulungs-Checkliste">
           <div class="phase-card">
             <span>1</span>
             <strong>Orientieren</strong>
-            <p>Schuljahr, Bundesland und Stichtag einordnen.</p>
+            <p>Schuljahr, Stichtag und Grundschule einordnen.</p>
           </div>
-
           <div class="phase-card">
             <span>2</span>
             <strong>Organisieren</strong>
-            <p>Anmeldung, Unterlagen und Fristen prüfen.</p>
+            <p>Anmeldung, Unterlagen und Betreuung klären.</p>
           </div>
-
           <div class="phase-card">
             <span>3</span>
             <strong>Vorbereiten</strong>
             <p>Ausstattung, Schulweg und Alltag planen.</p>
           </div>
+          <div class="phase-card">
+            <span>4</span>
+            <strong>Ankommen</strong>
+            <p>Die letzte Woche und den ersten Tag vorbereiten.</p>
+          </div>
         </div>
 
-        <section class="highlight-section">
+        <section class="highlight-section calculator-callout">
           <h2>Erster Schritt: Einschulung berechnen</h2>
-
           <p>
             Du bist noch unsicher, welches Schuljahr für dein Kind relevant ist?
-            Dann starte zuerst mit dem Einschulungsrechner und prüfe Geburtsdatum
-            und Bundesland.
+            Prüfe zuerst Geburtsdatum und Bundesland im Einschulungsrechner.
           </p>
-
           <a class="cta-link" href="/#einschulungsrechner">Jetzt Einschulung berechnen</a>
         </section>
 
-        <section>
-          <h2>Die wichtigste Checkliste im Überblick</h2>
+        <section class="checklist-tool" aria-labelledby="checklist-progress-title">
+          <div class="checklist-tool-header">
+            <div>
+              <p class="tool-kicker">Deine persönliche Checkliste</p>
+              <h2 id="checklist-progress-title">Schritt für Schritt zum Schulstart</h2>
+              <p>
+                Hake nur ab, was für eure Familie erledigt ist. Gespeichert werden
+                ausschließlich die Häkchen auf diesem Gerät, keine persönlichen Daten.
+              </p>
+            </div>
+            <div class="progress-summary" aria-live="polite">
+              <strong data-checklist-progress-text>0 von 20 erledigt</strong>
+              <progress data-checklist-progress value="0" max="20">0 %</progress>
+            </div>
+          </div>
+          <div class="checklist-actions">
+            <a
+              class="action-link action-primary"
+              href="/downloads/einschulung-checkliste-eltern.pdf"
+              download
+            >PDF herunterladen</a>
+            <button class="action-button" type="button" data-checklist-print>Drucken</button>
+            <button class="action-button action-reset" type="button" data-checklist-reset>
+              Fortschritt zurücksetzen
+            </button>
+          </div>
+        </section>
 
+        <section>
+          <p class="phase-kicker">Phase 1</p>
+          <h2>12 bis 6 Monate vorher: orientieren</h2>
+          <p>
+            Prüfe zuerst, welches Schuljahr gilt und welche Stelle für euch
+            zuständig ist. Anmeldefristen liegen je nach Bundesland unterschiedlich.
+          </p>
           <div class="checklist-box">
-            <label><input type="checkbox" /> Einschulungsjahr mit dem Rechner prüfen</label>
-            <label><input type="checkbox" /> Bundeslandseite und Stichtag lesen</label>
-            <label><input type="checkbox" /> Zuständige Grundschule ermitteln</label>
-            <label><input type="checkbox" /> Zeitraum für die Schulanmeldung prüfen</label>
-            <label><input type="checkbox" /> Benötigte Unterlagen sammeln</label>
-            <label><input type="checkbox" /> Schulärztliche Untersuchung beachten</label>
-            <label><input type="checkbox" /> Betreuung nach Schulschluss klären</label>
-            <label><input type="checkbox" /> Schulweg gemeinsam üben</label>
-            <label><input type="checkbox" /> Schulranzen und Ausstattung besorgen</label>
-            <label><input type="checkbox" /> Schultüte und erster Schultag planen</label>
+            <label><input type="checkbox" data-checklist-item value="school-year" /> Voraussichtliches Schuljahr mit dem Einschulungsrechner bestimmen</label>
+            <label><input type="checkbox" data-checklist-item value="state-rules" /> Bundeslandseite, Stichtag und Sonderregeln lesen</label>
+            <label><input type="checkbox" data-checklist-item value="primary-school" /> Zuständige oder gewünschte Grundschule ermitteln</label>
+            <label><input type="checkbox" data-checklist-item value="deadlines" /> Anmeldezeitraum und wichtige Fristen notieren</label>
+            <label><input type="checkbox" data-checklist-item value="care-needs" /> Betreuungsbedarf für Hort oder Ganztag grob klären</label>
           </div>
         </section>
 
         <section>
-          <h2>12 bis 6 Monate vor der Einschulung</h2>
-
+          <p class="phase-kicker">Phase 2</p>
+          <h2>6 bis 3 Monate vorher: organisieren</h2>
           <p>
-            In dieser Phase geht es vor allem um Orientierung. Prüfe, welches
-            Schuljahr voraussichtlich relevant ist, welche Regel in deinem
-            Bundesland gilt und welche Grundschule zuständig sein könnte.
+            Jetzt werden Anmeldung, Schuleingangsuntersuchung und Betreuung
+            konkret. Die Angaben der Schule und Schulbehörde sind dabei verbindlich.
           </p>
-
-          <div class="next-steps">
-            <article>
-              <h3>Schuljahr prüfen</h3>
-              <p>
-                Nutze den Rechner und lies die passende Bundeslandseite, damit du
-                Stichtag und mögliche Sonderregeln verstehst.
-              </p>
-            </article>
-
-            <article>
-              <h3>Schule ermitteln</h3>
-              <p>
-                Informiere dich, welche Grundschule für deinen Wohnort zuständig
-                ist und ob es besondere Informationsveranstaltungen gibt.
-              </p>
-            </article>
-
-            <article>
-              <h3>Fristen notieren</h3>
-              <p>
-                Trage dir Anmeldezeiträume, Untersuchungstermine und wichtige
-                Schultermine frühzeitig in den Kalender ein.
-              </p>
-            </article>
+          <div class="checklist-box">
+            <label><input type="checkbox" data-checklist-item value="school-information" /> Informationen und Einladungen der Schule prüfen</label>
+            <label><input type="checkbox" data-checklist-item value="registration-documents" /> Anmeldeunterlagen vollständig zusammenstellen</label>
+            <label><input type="checkbox" data-checklist-item value="school-exam" /> Schuleingangsuntersuchung beziehungsweise Einladung beachten</label>
+            <label><input type="checkbox" data-checklist-item value="care-booking" /> Betreuung, Hort oder Nachmittagsangebot verbindlich klären</label>
+            <label><input type="checkbox" data-checklist-item value="special-enrollment" /> Fragen zu Kann-Kind oder Zurückstellung rechtzeitig ansprechen</label>
           </div>
-        </section>
-
-        <section>
-          <h2>6 bis 3 Monate vor der Einschulung</h2>
-
-          <p>
-            Jetzt wird es konkreter: Anmeldung, Unterlagen, Betreuung und erste
-            praktische Fragen rücken in den Mittelpunkt. Die genauen Abläufe
-            unterscheiden sich je nach Bundesland, Gemeinde und Schule.
-          </p>
-
-          <div class="checklist-box compact">
-            <label><input type="checkbox" /> Einladung oder Informationen der Schule prüfen</label>
-            <label><input type="checkbox" /> Anmeldeunterlagen vorbereiten</label>
-            <label><input type="checkbox" /> Betreuung, Hort oder Nachmittagsangebot klären</label>
-            <label><input type="checkbox" /> Fragen zu Kann-Kind oder Zurückstellung rechtzeitig ansprechen</label>
-          </div>
-        </section>
-
-        <section>
-          <h2>Welche Unterlagen können wichtig sein?</h2>
-
-          <p>
-            Die Anforderungen können sich unterscheiden. Häufig werden aber
-            bestimmte Nachweise benötigt. Verbindlich ist immer die Information
-            der zuständigen Schule oder Behörde.
-          </p>
 
           <div class="info-list">
             <article>
               <h3>Persönliche Unterlagen</h3>
-              <p>Geburtsurkunde, Ausweis oder Meldebestätigung des Kindes.</p>
+              <p>Häufig: Geburtsurkunde oder Ausweisdokument des Kindes.</p>
             </article>
-
             <article>
               <h3>Nachweise der Eltern</h3>
-              <p>Angaben zu Erziehungsberechtigten, Sorgeberechtigung oder Wohnsitz.</p>
+              <p>Je nach Vorgabe: Sorgeberechtigung, Wohnsitz oder Meldebestätigung.</p>
             </article>
-
             <article>
               <h3>Gesundheitliche Nachweise</h3>
-              <p>Je nach Vorgabe Impf- oder Masernschutznachweis und schulärztliche Untersuchung.</p>
+              <p>Masernschutznachweis und Unterlagen zur Schuleingangsuntersuchung.</p>
             </article>
           </div>
         </section>
 
         <section>
-          <h2>3 bis 1 Monat vor dem Schulstart</h2>
-
+          <p class="phase-kicker">Phase 3</p>
+          <h2>3 bis 1 Monat vorher: vorbereiten</h2>
           <p>
-            In dieser Phase geht es um die praktische Vorbereitung: Schulranzen,
-            Materialliste, Schulweg, Tagesrhythmus und die emotionale Einstimmung
-            auf den neuen Lebensabschnitt.
+            Nun geht es um das, was den Alltag wirklich leichter macht:
+            passende Ausstattung, ein vertrauter Schulweg und ruhige Routinen.
           </p>
-
-          <div class="next-steps">
-            <article>
-              <h3>Ausstattung besorgen</h3>
-              <p>
-                Schulranzen, Federmappe, Brotdose, Trinkflasche und Materialien
-                nach der Liste der Schule vorbereiten.
-              </p>
-            </article>
-
-            <article>
-              <h3>Schulweg üben</h3>
-              <p>
-                Gehe den Schulweg mehrfach gemeinsam ab und besprecht gefährliche
-                Stellen, Ampeln und sichere Übergänge.
-              </p>
-            </article>
-
-            <article>
-              <h3>Alltag vorbereiten</h3>
-              <p>
-                Übt Morgenroutine, Schlafenszeiten, Pausenbrot und selbstständiges
-                Packen kleiner Dinge.
-              </p>
-            </article>
+          <div class="checklist-box">
+            <label><input type="checkbox" data-checklist-item value="materials" /> Materialliste der Schule abwarten und Ausstattung besorgen</label>
+            <label><input type="checkbox" data-checklist-item value="schoolbag" /> Schulranzen gemeinsam anprobieren und richtig einstellen</label>
+            <label><input type="checkbox" data-checklist-item value="school-route" /> Schulweg mehrfach gemeinsam üben</label>
+            <label><input type="checkbox" data-checklist-item value="daily-routine" /> Morgenroutine und Schlafenszeiten schrittweise anpassen</label>
+            <label><input type="checkbox" data-checklist-item value="daily-equipment" /> Brotdose, Trinkflasche und Sportbeutel vorbereiten</label>
           </div>
 
           <div class="checklist-hint-box">
             <p class="checklist-hint-kicker">Kauftipp</p>
-            <h3 class="checklist-hint-title">Worauf du beim Schulranzen achten solltest</h3>
+            <h3 class="checklist-hint-title">Beim Schulranzen zählt die Passform</h3>
             <p>
-              Ein guter Schulranzen für Erstklässler erfüllt die Norm
-              <strong>DIN 58124</strong>: ergonomisch geformte Rückenplatte,
-              breit verstellbare Träger, Reflektoren rundum und ein Leergewicht
-              unter 1,2 kg. Verzichte auf schwere Metallverschlüsse –
-              Kinder der ersten Klasse müssen den Ranzen selbst öffnen können.
+              Ein Hinweis wie <strong>„entspricht DIN 58124“</strong> zeigt, dass
+              Anforderungen unter anderem an Sichtbarkeit, Tragekomfort und
+              Gebrauchstauglichkeit berücksichtigt wurden. Probiere den Ranzen
+              mit deinem Kind und etwas Inhalt an: Er sollte körpernah sitzen und
+              sich gut einstellen lassen. Das Gesamtgewicht muss zur Größe und
+              Kraft des Kindes passen; eine starre Gewichtsgrenze gilt nicht für alle Kinder.
+              <a class="source-link" href="https://www.din.de/de/ueber-normen-und-standards/nutzen-fuer-den-verbraucher/verbraucherrat/ueber-uns/norm-fuer-schulranzen-wurde-ueberarbeitet-319836" target="_blank" rel="noopener noreferrer">DIN-Hinweise zum Schulranzen</a>
+              und
+              <a class="source-link" href="https://www.kindergesundheit-info.de/themen/entwicklung/entwicklungsschritte/einschulung/tipps-zum-schulanfang/" target="_blank" rel="noopener noreferrer">Tipps von kindergesundheit-info.de</a>.
             </p>
           </div>
 
           <div class="checklist-hint-box">
             <p class="checklist-hint-kicker">Materialien</p>
-            <h3 class="checklist-hint-title">Welche Materialien Erstklässler wirklich brauchen</h3>
+            <h3 class="checklist-hint-title">Erst die Materialliste, dann einkaufen</h3>
             <p>
-              Viele Schulen geben eine <strong>Materialliste</strong> bei der
-              Anmeldung aus – frag dort nach, bevor du kaufst. Grundsätzlich
-              empfehlenswert für den Start: <strong>Dreikant-Bleistifte</strong>,
-              ein weicher Radierer ohne Hülle, dicke Buntstifte, eine stabile
-              Federmappe und ein Trinkfläschchen für den Schulrucksack.
+              Schulen geben meist vor, welche Hefte, Stifte und Mappen benötigt
+              werden. Warte diese Liste möglichst ab. Schulranzen, Federmappe,
+              Brotdose, Trinkflasche und Sportbeutel kannst du unabhängig davon
+              gemeinsam mit deinem Kind auswählen.
             </p>
           </div>
         </section>
 
         <section>
-          <h2>Letzte Woche vor der Einschulung</h2>
-
+          <p class="phase-kicker">Phase 4</p>
+          <h2>Letzte Woche und erster Schultag: ankommen</h2>
           <p>
-            Kurz vor dem ersten Schultag sollte möglichst Ruhe einkehren. Jetzt
-            geht es nicht mehr darum, alles perfekt zu machen, sondern dem Kind
-            Sicherheit, Vorfreude und Orientierung zu geben.
+            Kurz vor dem Schulstart sind Sicherheit und Vorfreude wichtiger als
+            Perfektion. Besprecht den Ablauf und lasst bewusst Luft im Familienalltag.
           </p>
-
-          <div class="checklist-box compact">
-            <label><input type="checkbox" /> Schulranzen gemeinsam packen</label>
-            <label><input type="checkbox" /> Kleidung für den ersten Schultag bereitlegen</label>
-            <label><input type="checkbox" /> Schultüte vorbereiten</label>
-            <label><input type="checkbox" /> Ablauf des ersten Tages besprechen</label>
-            <label><input type="checkbox" /> Früh genug schlafen gehen</label>
+          <div class="checklist-box">
+            <label><input type="checkbox" data-checklist-item value="pack-schoolbag" /> Schulranzen gemeinsam nach Materialliste packen</label>
+            <label><input type="checkbox" data-checklist-item value="clothes-documents" /> Kleidung und benötigte Unterlagen bereitlegen</label>
+            <label><input type="checkbox" data-checklist-item value="school-cone" /> Schultüte vorbereiten</label>
+            <label><input type="checkbox" data-checklist-item value="first-day-plan" /> Ablauf, Treffpunkt und Abholsituation besprechen</label>
+            <label><input type="checkbox" data-checklist-item value="rest" /> Ruhe, Schlaf und Vorfreude in den Mittelpunkt stellen</label>
           </div>
 
           <div class="checklist-hint-box">
-            <p class="checklist-hint-kicker">Ideen &amp; Tipps</p>
-            <h3 class="checklist-hint-title">Was in eine gute Schultüte kommt</h3>
+            <p class="checklist-hint-kicker">Schultüte</p>
+            <h3 class="checklist-hint-title">Kleine Dinge, die wirklich Freude machen</h3>
             <p>
-              Klassisch und bewährt: <strong>Schreibzeug</strong> wie Buntstifte
-              mit dicken Minen oder ein Dreikant-Bleistift, ein
-              <strong>Kinderbuch</strong>, eine kleine Süßigkeit und etwas
-              Persönliches – zum Beispiel ein Mini-Spielzeug, eine Postkarte
-              oder ein Foto. Die Schultüte ist kein Pflichtprogramm, aber ein
-              starkes Ritual für den ersten Schultag.
+              Buntstifte, ein Kinderbuch, eine kleine Süßigkeit und etwas
+              Persönliches wie ein Glücksbringer sind eine gute Mischung. Die
+              Schultüte ist ein schönes Ritual, aber kein Wettbewerb.
             </p>
           </div>
         </section>
 
         <section class="highlight-section">
           <h2>Was braucht mein Kind zur Einschulung?</h2>
-
           <p>
-            Viele Dinge hängen von der Materialliste der Schule ab. Typisch sind
-            Schulranzen, Federmappe, Stifte, Hefte, Brotdose, Trinkflasche,
-            Hausschuhe oder Turnsachen. Kaufe größere Dinge möglichst erst, wenn
-            klar ist, was die Schule tatsächlich vorgibt.
+            Typisch sind Schulranzen, Federmappe mit Bleistiften und Buntstiften,
+            Brotdose, Trinkflasche, Sportbeutel und Sportzeug. Welche Hefte,
+            weiteren Stifte oder Hausschuhe nötig sind, entscheidet die Schule.
+            So vermeidest du unnötige oder doppelte Einkäufe.
           </p>
         </section>
 
         <section class="checklist-note">
-          <h2>Hinweis zur Checkliste</h2>
-
+          <h2>Wichtig zu wissen</h2>
           <p>
-            Diese Checkliste dient als praktische Orientierung für Eltern.
-            Fristen, Unterlagen und Materiallisten können je nach Bundesland,
-            Gemeinde und Schule unterschiedlich sein. Verbindlich sind immer die
-            Informationen der zuständigen Grundschule oder Schulbehörde.
+            Die Checkliste ist eine praktische Orientierung. Fristen, Unterlagen
+            und Materiallisten unterscheiden sich nach Bundesland, Gemeinde und
+            Schule. Verbindlich sind immer die Informationen der zuständigen
+            Grundschule oder Schulbehörde.
           </p>
         </section>
 
         <section>
           <h2>Häufige Fragen zur Einschulungs-Checkliste</h2>
-
           <div class="faq-list">
             <article class="faq-item">
               <h3>Was braucht mein Kind zur Einschulung?</h3>
               <p>
-                Zur Einschulung braucht dein Kind einen Schulranzen, Schreibzeug
-                wie Bleistift, Buntstifte und Füller, eine Federmappe, Hefte,
-                einen Sportbeutel und geeignetes Sportzeug. Dazu kommen
-                schulspezifische Unterlagen wie Impfnachweis, Anmeldeformular
-                und weitere Vorgaben der Schule.
+                Typisch sind Schulranzen, Federmappe mit Bleistiften und
+                Buntstiften, Brotdose, Trinkflasche, Sportbeutel und Sportzeug.
+                Die konkreten Hefte, Stifte und weiteren Materialien stehen auf
+                der Materialliste der Schule.
               </p>
             </article>
-
             <article class="faq-item">
               <h3>Was kommt in eine Schultüte?</h3>
               <p>
-                In eine Schultüte kommen klassisch Schreibzeug wie Buntstifte
-                oder Füller, ein Kinderbuch, eine kleine Süßigkeit und etwas
-                Persönliches wie ein kleines Spielzeug, ein Glücksbringer oder
-                ein Foto. Die Schultüte ist ein Geschenk für den ersten Schultag.
+                Gut passen Schreibzeug, ein Kinderbuch, eine kleine Süßigkeit und
+                etwas Persönliches wie ein Glücksbringer oder Foto. Entscheidend
+                ist die Geste, nicht Größe oder Wert der Schultüte.
               </p>
             </article>
-
             <article class="faq-item">
-              <h3>Wann sollte ich mit der Einschulungsvorbereitung beginnen?</h3>
+              <h3>Wann sollte ich mit der Vorbereitung beginnen?</h3>
               <p>
-                Sinnvoll ist es, mehrere Monate vorher mit Orientierung,
-                Schulanmeldung und Unterlagen zu beginnen. Praktische Dinge wie
-                Ausstattung und Schulweg folgen meist näher am Schulstart.
+                Beginne mehrere Monate vorher mit Schuljahr, Grundschule,
+                Anmeldung und Unterlagen. Ausstattung, Schulweg und Routinen
+                folgen näher am ersten Schultag.
               </p>
             </article>
-
             <article class="faq-item">
               <h3>Brauche ich sofort einen Schulranzen?</h3>
               <p>
-                Nicht unbedingt sofort. Wichtig ist, die Vorgaben der Schule und
-                die körperliche Passform zu beachten. Viele Eltern kaufen den
-                Schulranzen einige Monate vor dem Schulstart.
+                Nein. Nimm dir Zeit für eine gemeinsame Anprobe und achte auf die
+                körperliche Passform. Die Materialliste der Schule ist für den
+                übrigen Einkauf wichtiger als ein besonders früher Kauf.
               </p>
             </article>
-
             <article class="faq-item">
               <h3>Sind Einschulungs-Checklisten verbindlich?</h3>
               <p>
-                Nein. Sie dient der Orientierung. Verbindliche Informationen zu
-                Fristen, Unterlagen und Abläufen erhältst du bei der zuständigen
-                Grundschule oder Schulbehörde.
+                Nein. Verbindliche Informationen zu Fristen, Unterlagen und
+                Abläufen erhältst du bei der zuständigen Grundschule oder Schulbehörde.
               </p>
             </article>
           </div>
@@ -384,17 +341,212 @@ const faqSchema = {
 
         <section class="project-note">
           <h2>Ein kostenloses Orientierungsangebot</h2>
-
           <p>
             einschulungsrechner.de ist ein kostenloses Orientierungsangebot von
-            DigiTech4U Institute für Eltern rund um Einschulung und Schulstart.
-            Ziel ist es, wichtige Informationen verständlich aufzubereiten und
-            Eltern bei den nächsten Schritten zuverlässig zu unterstützen.
+            DigiTech4U Institute. Wir bereiten wichtige Informationen rund um
+            Einschulung und Schulstart verständlich für Eltern auf.
           </p>
         </section>
       </article>
   </main>
 </BaseLayout>
+
+<script>
+  const STORAGE_KEY = "einschulungs-checkliste-v1";
+
+  function initChecklist() {
+    const items = Array.from(
+      document.querySelectorAll<HTMLInputElement>("[data-checklist-item]"),
+    );
+    const progress = document.querySelector<HTMLProgressElement>(
+      "[data-checklist-progress]",
+    );
+    const progressText = document.querySelector<HTMLElement>(
+      "[data-checklist-progress-text]",
+    );
+    const resetButton = document.querySelector<HTMLButtonElement>(
+      "[data-checklist-reset]",
+    );
+    const printButton = document.querySelector<HTMLButtonElement>(
+      "[data-checklist-print]",
+    );
+
+    if (!items.length || !progress || !progressText) return;
+
+    let savedItems: string[] = [];
+    try {
+      const storedValue = window.localStorage.getItem(STORAGE_KEY);
+      savedItems = storedValue ? JSON.parse(storedValue) : [];
+    } catch {
+      savedItems = [];
+    }
+
+    const updateProgress = () => {
+      const completed = items.filter((item) => item.checked).length;
+      progress.value = completed;
+      progress.max = items.length;
+      progress.textContent = `${Math.round((completed / items.length) * 100)} %`;
+      progressText.textContent = `${completed} von ${items.length} erledigt`;
+
+      items.forEach((item) => {
+        item.closest("label")?.classList.toggle("is-complete", item.checked);
+      });
+    };
+
+    const saveProgress = () => {
+      const completedIds = items
+        .filter((item) => item.checked)
+        .map((item) => item.value);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
+      } catch {
+        // The checklist still works if local storage is unavailable.
+      }
+      updateProgress();
+    };
+
+    const escapeHtml = (value: string) =>
+      value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+    const createPrintView = () => {
+      document.querySelector(".print-checklist")?.remove();
+
+      const phases = Array.from(document.querySelectorAll<HTMLElement>("section"))
+        .map((section) => {
+          const phaseItems = Array.from(
+            section.querySelectorAll<HTMLInputElement>("[data-checklist-item]"),
+          );
+          const heading = section.querySelector("h2")?.textContent?.trim();
+          const phase = section.querySelector(".phase-kicker")?.textContent?.trim();
+
+          if (!phaseItems.length || !heading || !phase) return null;
+
+          return {
+            phase,
+            heading,
+            items: phaseItems.map((item) => ({
+              checked: item.checked,
+              text: item.closest("label")?.textContent?.trim() ?? "",
+            })),
+          };
+        })
+        .filter((phase): phase is NonNullable<typeof phase> => phase !== null);
+
+      const completed = items.filter((item) => item.checked).length;
+      const renderPhase = (phase: (typeof phases)[number]) => `
+        <section class="print-phase">
+          <p class="print-phase-kicker">${escapeHtml(phase.phase)}</p>
+          <h2>${escapeHtml(phase.heading)}</h2>
+          <div class="print-tasks">
+            ${phase.items
+              .map(
+                (item) => `
+                  <div class="print-task${item.checked ? " is-checked" : ""}">
+                    <span class="print-checkbox" aria-hidden="true">${item.checked ? "✓" : ""}</span>
+                    <span>${escapeHtml(item.text)}</span>
+                  </div>
+                `,
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+
+      const planningFields = [
+        "Kind",
+        "Bundesland",
+        "Schuljahr",
+        "Grundschule",
+        "Anmeldefrist",
+        "Erster Schultag",
+      ]
+        .map(
+          (field) => `
+            <div class="print-field">
+              <strong>${field}:</strong>
+              <span></span>
+            </div>
+          `,
+        )
+        .join("");
+
+      const printView = document.createElement("div");
+      printView.className = "print-checklist";
+      printView.innerHTML = `
+        <article class="print-page">
+          <header class="print-header">
+            <span>Einschulungsrechner.de</span>
+            <span>Eltern-Checkliste | Seite 1</span>
+          </header>
+          <p class="print-kicker">Kostenlose Eltern-Checkliste</p>
+          <h1>Einschulung: Alles Wichtige zum Abhaken</h1>
+          <div class="print-intro-row">
+            <p>Trage eure Daten ein und hake die Aufgaben ab, die für eure Familie relevant sind.</p>
+            <strong>${completed} von ${items.length} erledigt</strong>
+          </div>
+          <div class="print-fields">${planningFields}</div>
+          ${phases.slice(0, 2).map(renderPhase).join("")}
+          <footer>Orientierungshilfe - verbindlich sind die Angaben der Grundschule oder Schulbehörde.</footer>
+        </article>
+        <article class="print-page">
+          <header class="print-header">
+            <span>Einschulungsrechner.de</span>
+            <span>Eltern-Checkliste | Seite 2</span>
+          </header>
+          ${phases.slice(2).map(renderPhase).join("")}
+          <aside class="print-note">
+            <strong>Unterlagen zuerst prüfen</strong>
+            <p>Häufig relevant sind Geburtsurkunde, Ausweisdokumente der Sorgeberechtigten, Masernschutznachweis sowie gegebenenfalls Melde- oder Sorgerechtsnachweise. Entscheidend ist die Liste eurer Grundschule.</p>
+          </aside>
+          <aside class="print-note">
+            <strong>Beim Schulranzen zählt die Passform</strong>
+            <p>Achte auf körpergerechten Sitz, gut einstellbare Gurte und Sichtbarkeit. Das Gesamtgewicht muss zur Größe und Kraft des Kindes passen.</p>
+          </aside>
+          <footer>Aktuelle Termine und Anmeldeinformationen: www.einschulungsrechner.de</footer>
+        </article>
+      `;
+
+      document.body.append(printView);
+      document.body.classList.add("checklist-print-active");
+    };
+
+    const cleanupPrintView = () => {
+      document.body.classList.remove("checklist-print-active");
+      document.querySelector(".print-checklist")?.remove();
+    };
+
+    items.forEach((item) => {
+      item.checked = savedItems.includes(item.value);
+      item.addEventListener("change", saveProgress);
+    });
+
+    resetButton?.addEventListener("click", () => {
+      if (!window.confirm("Möchtest du alle Häkchen zurücksetzen?")) return;
+      items.forEach((item) => {
+        item.checked = false;
+      });
+      saveProgress();
+    });
+
+    printButton?.addEventListener("click", () => {
+      createPrintView();
+      window.addEventListener("afterprint", cleanupPrintView, { once: true });
+      window.print();
+    });
+    updateProgress();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initChecklist, { once: true });
+  } else {
+    initChecklist();
+  }
+</script>
 
 <style>
 
@@ -414,9 +566,7 @@ const faqSchema = {
       Helvetica,
       Arial,
       sans-serif;
-    background:
-      radial-gradient(circle at top left, rgba(255, 208, 122, 0.32), transparent 32rem),
-      linear-gradient(180deg, #fbf8f1 0%, #f2eee5 100%);
+    background: linear-gradient(180deg, #fbf8f1 0%, #f2eee5 100%);
   }
 
   .guide-page {
@@ -454,7 +604,7 @@ const faqSchema = {
     color: #816126;
     font-size: 0.88rem;
     font-weight: 850;
-    letter-spacing: 0.09em;
+    letter-spacing: 0;
     line-height: 1.25;
     text-transform: uppercase;
   }
@@ -466,7 +616,7 @@ const faqSchema = {
     font-size: clamp(2.2rem, 4.35vw, 3.72rem);
     font-weight: 950;
     line-height: 1.02;
-    letter-spacing: -0.06em;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
@@ -478,17 +628,21 @@ const faqSchema = {
     line-height: 1.65;
   }
 
-  .phase-grid,
-  .next-steps,
-  .info-list {
+  .phase-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-top: 30px;
   }
 
+  .info-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
   .phase-card,
-  .next-steps article,
   .info-list article,
   .faq-item {
     padding: 22px;
@@ -516,7 +670,7 @@ const faqSchema = {
     font-size: 1.2rem;
     font-weight: 950;
     line-height: 1.12;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
 
   section {
@@ -549,7 +703,7 @@ const faqSchema = {
     color: #816126;
     font-size: 0.78rem;
     font-weight: 850;
-    letter-spacing: 0.09em;
+    letter-spacing: 0;
     line-height: 1.2;
     text-transform: uppercase;
   }
@@ -560,7 +714,7 @@ const faqSchema = {
     font-size: 1.15rem;
     font-weight: 850;
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   .checklist-hint-box p:last-child {
@@ -576,7 +730,7 @@ const faqSchema = {
     font-size: clamp(1.65rem, 2.6vw, 2.25rem);
     font-weight: 900;
     line-height: 1.08;
-    letter-spacing: -0.05em;
+    letter-spacing: 0;
   }
 
   h3 {
@@ -585,7 +739,7 @@ const faqSchema = {
     font-size: 1.08rem;
     font-weight: 900;
     line-height: 1.25;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   p {
@@ -613,6 +767,117 @@ const faqSchema = {
     background: #2a3550;
   }
 
+  .checklist-tool {
+    padding: 26px;
+    border: 1px solid rgba(40, 123, 84, 0.22);
+    border-radius: 14px;
+    background: #eef5f1;
+  }
+
+  .checklist-tool-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    gap: 28px;
+    align-items: end;
+  }
+
+  .tool-kicker,
+  .phase-kicker {
+    margin: 0 0 10px;
+    color: #287b54;
+    font-size: 0.8rem;
+    font-weight: 850;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .progress-summary {
+    display: grid;
+    gap: 10px;
+  }
+
+  .progress-summary strong {
+    color: #172033;
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  progress {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 7px;
+    background: #d7e3dc;
+  }
+
+  progress::-webkit-progress-bar {
+    background: #d7e3dc;
+  }
+
+  progress::-webkit-progress-value {
+    background: #287b54;
+  }
+
+  progress::-moz-progress-bar {
+    background: #287b54;
+  }
+
+  .checklist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .action-link,
+  .action-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 17px;
+    border: 1px solid #bdcbc3;
+    border-radius: 8px;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .action-primary {
+    border-color: #287b54;
+    background: #287b54;
+    color: #fff;
+  }
+
+  .action-reset {
+    margin-left: auto;
+    color: #7a2d25;
+  }
+
+  .action-link:hover,
+  .action-button:hover {
+    border-color: #287b54;
+  }
+
+  .action-primary:hover {
+    background: #206743;
+  }
+
+  .action-link:focus-visible,
+  .action-button:focus-visible,
+  .cta-link:focus-visible,
+  .source-link:focus-visible {
+    outline: 3px solid rgba(40, 123, 84, 0.3);
+    outline-offset: 3px;
+  }
+
   .checklist-box {
     display: grid;
     gap: 12px;
@@ -631,18 +896,37 @@ const faqSchema = {
     font-size: 1rem;
     font-weight: 800;
     line-height: 1.35;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
   }
 
-  .checklist-box.compact label {
-    font-weight: 760;
+  .checklist-box label:hover {
+    border-color: rgba(40, 123, 84, 0.45);
+  }
+
+  .checklist-box label.is-complete {
+    border-color: rgba(40, 123, 84, 0.24);
+    background: #eef5f1;
+    color: #536258;
   }
 
   input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     margin-top: 1px;
     accent-color: #2f8f46;
     flex: 0 0 auto;
+  }
+
+  .source-link {
+    color: #287b54;
+    font-weight: 780;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :global(.print-checklist) {
+    display: none;
   }
 
   .faq-list {
@@ -651,7 +935,6 @@ const faqSchema = {
     margin-top: 22px;
   }
 
-  .next-steps p,
   .info-list p,
   .faq-item p,
   .phase-card p {
@@ -661,18 +944,35 @@ const faqSchema = {
     line-height: 1.62;
   }
 
+  @media (max-width: 860px) {
+    .phase-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .checklist-tool-header {
+      grid-template-columns: 1fr;
+    }
+
+    .progress-summary strong {
+      text-align: left;
+    }
+  }
+
   @media (max-width: 760px) {
     h1 {
       max-width: 100%;
       font-size: clamp(1.92rem, 6.25vw, 2.28rem);
       line-height: 1.06;
-      letter-spacing: -0.058em;
+      letter-spacing: 0;
     }
 
     .phase-grid,
-    .next-steps,
     .info-list {
       grid-template-columns: 1fr;
+    }
+
+    .action-reset {
+      margin-left: 0;
     }
   }
 
@@ -720,6 +1020,207 @@ const faqSchema = {
 
     .cta-link {
       width: 100%;
+    }
+
+    .checklist-tool {
+      padding: 20px;
+    }
+
+    .checklist-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
+    :global(body.checklist-print-active > *:not(.print-checklist)) {
+      display: none !important;
+    }
+
+    :global(body.checklist-print-active) {
+      margin: 0 !important;
+      background: #fff !important;
+      color: #172033 !important;
+    }
+
+    :global(body.checklist-print-active > .print-checklist) {
+      display: block !important;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    :global(.print-checklist),
+    :global(.print-checklist *) {
+      box-sizing: border-box;
+    }
+
+    :global(.print-page) {
+      position: relative;
+      width: 100%;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    :global(.print-page:last-child) {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    :global(.print-header) {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7mm;
+      color: #465266;
+      font-size: 8pt;
+    }
+
+    :global(.print-kicker),
+    :global(.print-phase-kicker) {
+      margin: 0 0 2mm;
+      color: #287b54;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    :global(.print-page h1) {
+      max-width: 170mm;
+      margin: 0;
+      color: #172033;
+      font-size: 23pt;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    :global(.print-intro-row) {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10mm;
+      margin: 3mm 0 4mm;
+    }
+
+    :global(.print-intro-row p) {
+      max-width: 125mm;
+      margin: 0;
+      color: #465266;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+
+    :global(.print-intro-row strong) {
+      white-space: nowrap;
+      color: #287b54;
+      font-size: 9pt;
+    }
+
+    :global(.print-fields) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 5mm;
+      border-top: 1px solid #dce4df;
+      border-left: 1px solid #dce4df;
+      background: #eef5f1;
+    }
+
+    :global(.print-field) {
+      display: grid;
+      gap: 3mm;
+      min-height: 14.5mm;
+      padding: 2mm 4mm;
+      border-right: 1px solid #dce4df;
+      border-bottom: 1px solid #dce4df;
+      color: #465266;
+      font-size: 8.5pt;
+    }
+
+    :global(.print-field span) {
+      display: block;
+      width: 72mm;
+      max-width: 100%;
+      border-bottom: 1px solid #7c8798;
+    }
+
+    :global(.print-phase) {
+      margin-top: 4mm;
+      break-inside: avoid;
+    }
+
+    :global(.print-phase h2) {
+      margin: 0 0 2mm;
+      color: #172033;
+      font-size: 14pt;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    :global(.print-tasks) {
+      border-top: 1px solid #dce4df;
+      border-left: 1px solid #dce4df;
+    }
+
+    :global(.print-task) {
+      display: grid;
+      grid-template-columns: 7mm 1fr;
+      align-items: center;
+      min-height: 9mm;
+      padding: 1.2mm 3mm;
+      border-right: 1px solid #dce4df;
+      border-bottom: 1px solid #dce4df;
+      color: #172033;
+      font-size: 9.5pt;
+      line-height: 1.25;
+    }
+
+    :global(.print-task.is-checked) {
+      color: #465f51;
+      background: #f3f8f5;
+    }
+
+    :global(.print-checkbox) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4mm;
+      height: 4mm;
+      border: 1px solid #172033;
+      color: #287b54;
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    :global(.print-note) {
+      margin-top: 4mm;
+      padding: 3.5mm 4mm;
+      border: 1px solid #e3d5b8;
+      background: #f8f3e8;
+      break-inside: avoid;
+    }
+
+    :global(.print-note strong) {
+      font-size: 10pt;
+    }
+
+    :global(.print-note p) {
+      margin: 2mm 0 0;
+      color: #465266;
+      font-size: 8.5pt;
+      line-height: 1.35;
+    }
+
+    :global(.print-page footer) {
+      position: static;
+      margin-top: 6mm;
+      padding-top: 3mm;
+      border-top: 1px solid #dce4df;
+      color: #465266;
+      font-size: 7.5pt;
     }
   }
 </style>
