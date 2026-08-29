@@ -2,12 +2,13 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { stateFactSheetList } from "../data/stateFactSheet";
 
 const pageTitle =
-  "Einschulung 2026–2029: Stichtag, Schulpflicht & Anmeldung";
+  "Einschulung in Deutschland: Stichtage, Schulpflicht & Anmeldung";
 
 const pageDescription =
-  "Wie läuft die Einschulung ab? Der Eltern-Ratgeber erklärt Stichtag, Schulpflicht, Kann-Kind, Zurückstellung, Schulanmeldung und nächste Schritte.";
+  "Wie läuft die Einschulung in Deutschland ab? Alle Stichtage der 16 Bundesländer, Schulpflicht, Kann-Kind, Zurückstellung und Schulanmeldung verständlich erklärt.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung/";
 const dateModified = "2026-08-29";
@@ -34,34 +35,34 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Wann ist mein Kind schulpflichtig?",
+      "name": "Wann werden Kinder in Deutschland eingeschult?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dein Kind wird schulpflichtig, wenn es bis zum Einschulungsstichtag seines Bundeslands sechs Jahre alt wird. Der genaue Stichtag hängt vom Bundesland ab."
+        "text": "Kinder werden in Deutschland in der Regel mit sechs Jahren eingeschult. Ob die Schulpflicht im kommenden Schuljahr beginnt, hängt vom Geburtsdatum und vom Einschulungsstichtag des jeweiligen Bundeslands ab."
       }
     },
     {
       "@type": "Question",
-      "name": "Was ist der Einschulungsstichtag?",
+      "name": "Gibt es in Deutschland einen einheitlichen Einschulungstermin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Einschulungsstichtag entscheidet, ob ein Kind in diesem oder erst im nächsten Schuljahr eingeschult wird. Die Stichtage unterscheiden sich je nach Bundesland."
+        "text": "Nein. Einen bundesweit einheitlichen Einschulungstermin gibt es nicht. Die 16 Bundesländer legen Stichtage, Schuljahresbeginn und Abläufe selbst fest; den konkreten Termin der Einschulungsfeier bestimmt häufig die Schule."
       }
     },
     {
       "@type": "Question",
-      "name": "Was ist ein Kann-Kind?",
+      "name": "Welcher Einschulungsstichtag gilt in Deutschland?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein Kann-Kind hat den regulären Stichtag noch nicht erreicht, kann aber auf Antrag der Eltern früher eingeschult werden. Die Schule prüft die Schulreife und entscheidet."
+        "text": "Es gibt keinen einheitlichen Stichtag für ganz Deutschland. Je nach Bundesland liegt der reguläre Einschulungsstichtag zwischen dem 30. Juni und dem 30. September; einzelne Länder haben besondere Korridor- oder Stichtagsregelungen."
       }
     },
     {
       "@type": "Question",
-      "name": "Was bedeutet Zurückstellung?",
+      "name": "Mit welchem Alter beginnt in Deutschland die Schule?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zurückstellung bedeutet, dass ein eigentlich schulpflichtiges Kind auf Antrag ein Jahr später eingeschult wird. Die Entscheidung trifft die zuständige Schule oder Schulbehörde."
+        "text": "Die meisten Kinder beginnen die Grundschule mit sechs Jahren. Je nach Geburtstag, Stichtag und Landesregel können sie beim Schulstart noch fünf oder bereits sieben Jahre alt sein."
       }
     },
     {
@@ -95,20 +96,35 @@ const faqSchema = {
       <article class="guide-card">
         <p class="guide-kicker">Ratgeber</p>
 
-        <h1>Einschulung einfach erklärt: Was Eltern wissen müssen</h1>
+        <h1>Einschulung in Deutschland: Das müssen Eltern wissen</h1>
 
         <p class="lead">
-          Wann wird mein Kind schulpflichtig, welche Grundschule ist zuständig
-          und wann muss ich es anmelden? Hier findest du die wichtigsten
-          Antworten ohne Behördensprache und in einer sinnvollen Reihenfolge.
+          Wann wird mein Kind in Deutschland schulpflichtig, welcher Stichtag
+          gilt und wann muss ich es anmelden? Hier findest du die wichtigsten
+          Antworten für alle 16 Bundesländer ohne Behördensprache.
         </p>
 
         <p class="answer-box">
-          <strong>Kurz erklärt:</strong> Zuerst bestimmst du mit Geburtsdatum
-          und Bundesland das voraussichtliche Schuljahr. Danach prüfst du
-          Stichtag und Sonderregeln, beachtest die örtliche Anmeldefrist und
-          planst Untersuchung, Betreuung und Schulstart.
+          <strong>Kurzantwort:</strong> In Deutschland werden Kinder in der Regel
+          mit sechs Jahren eingeschult. Einen bundesweit einheitlichen Termin gibt
+          es nicht: Jedes Bundesland legt Stichtag, Schulpflicht, Anmeldung und
+          Sonderregeln selbst fest.
         </p>
+
+        <div class="country-facts" aria-label="Einschulung in Deutschland auf einen Blick">
+          <div>
+            <strong>16 Bundesländer</strong>
+            <span>mit eigenen Schulgesetzen und Abläufen</span>
+          </div>
+          <div>
+            <strong>meist mit 6 Jahren</strong>
+            <span>abhängig von Geburtstag und Stichtag</span>
+          </div>
+          <div>
+            <strong>30. Juni bis 30. September</strong>
+            <span>Zeitraum der regulären Landesstichtage</span>
+          </div>
+        </div>
 
         <div class="journey-box" aria-label="Vier Schritte bis zum Schulstart">
           <div class="journey-step">
@@ -149,6 +165,27 @@ const faqSchema = {
             <a class="cta-link" href="/#einschulungsrechner">Einschulung berechnen</a>
             <a class="cta-link cta-link-secondary" href="#bundeslaender">Bundesland auswählen</a>
           </div>
+        </section>
+
+        <section>
+          <h2>Wann ist die Einschulung in Deutschland?</h2>
+
+          <p>
+            Einen gemeinsamen Einschulungstag für ganz Deutschland gibt es nicht.
+            Die Termine richten sich nach dem Ende der Sommerferien und liegen je
+            nach Bundesland meist im August oder September. Auch erster Schultag
+            und Einschulungsfeier können auf unterschiedliche Tage fallen.
+          </p>
+
+          <p>
+            Die konkreten Termine für 2026 bis 2029 findest du in der zentralen
+            Jahresübersicht. Für die persönliche Einordnung sind zusätzlich das
+            Geburtsdatum und das Bundesland entscheidend.
+          </p>
+
+          <a class="text-link" href="/#einschulung-deutschland-termine">
+            Einschulungstermine in Deutschland vergleichen
+          </a>
         </section>
 
         <section>
@@ -200,31 +237,46 @@ const faqSchema = {
         </section>
 
         <section id="bundeslaender">
-          <h2>Einschulung nach Bundesland</h2>
+          <h2>Einschulung in Deutschland: Stichtage der 16 Bundesländer</h2>
 
           <p>
-            Jedes Bundesland hat eigene Regeln zur Einschulung.
-            Wähle dein Bundesland aus und lies die wichtigsten Informationen direkt nach.
+            Bildung ist in Deutschland Ländersache. Deshalb unterscheiden sich
+            Stichtag und Sonderregeln je nach Wohnort. Die Übersicht wird direkt
+            aus unserer zentralen Bundesland-Datenbasis erzeugt.
           </p>
 
-          <div class="state-grid" aria-label="Bundeslandseiten zur Einschulung">
-            <a href="/einschulung-baden-wuerttemberg/">Baden-Württemberg</a>
-            <a href="/einschulung-bayern/">Bayern</a>
-            <a href="/einschulung-berlin/">Berlin</a>
-            <a href="/einschulung-brandenburg/">Brandenburg</a>
-            <a href="/einschulung-bremen/">Bremen</a>
-            <a href="/einschulung-hamburg/">Hamburg</a>
-            <a href="/einschulung-hessen/">Hessen</a>
-            <a href="/einschulung-mecklenburg-vorpommern/">Mecklenburg-Vorpommern</a>
-            <a href="/einschulung-niedersachsen/">Niedersachsen</a>
-            <a href="/einschulung-nordrhein-westfalen/">Nordrhein-Westfalen</a>
-            <a href="/einschulung-rheinland-pfalz/">Rheinland-Pfalz</a>
-            <a href="/einschulung-saarland/">Saarland</a>
-            <a href="/einschulung-sachsen/">Sachsen</a>
-            <a href="/einschulung-sachsen-anhalt/">Sachsen-Anhalt</a>
-            <a href="/einschulung-schleswig-holstein/">Schleswig-Holstein</a>
-            <a href="/einschulung-thueringen/">Thüringen</a>
+          <div class="state-overview" aria-label="Stichtage und Sonderregeln der Bundesländer">
+            <div class="state-overview-head" aria-hidden="true">
+              <span>Bundesland</span>
+              <span>Stichtag</span>
+              <span>Besonderheit</span>
+              <span></span>
+            </div>
+
+            {stateFactSheetList.map((state) => (
+              <a
+                class="state-overview-row"
+                href={state.url}
+                aria-label={`Einschulung in ${state.name}: Stichtag ${state.rules.cutoffLabel}, ${state.rules.specialRuleLabel}`}
+              >
+                <strong>{state.name}</strong>
+                <span>
+                  <small>Stichtag</small>
+                  {state.rules.cutoffLabel}
+                </span>
+                <span>
+                  <small>Besonderheit</small>
+                  {state.rules.specialRuleLabel}
+                </span>
+                <b aria-hidden="true">→</b>
+              </a>
+            ))}
           </div>
+
+          <p class="state-overview-caption">
+            Stand: August 2026. Öffne dein Bundesland für Termine von 2026 bis
+            2029, Schulanmeldung, Quellen und weitere Einzelheiten.
+          </p>
 
           <p class="state-rule-hint">
             Hinweis: In Brandenburg ist politisch eine Verlegung des Stichtags auf
@@ -368,34 +420,38 @@ const faqSchema = {
 
           <div class="faq-list">
             <article class="faq-item">
-              <h3>Wann ist mein Kind schulpflichtig?</h3>
+              <h3>Wann werden Kinder in Deutschland eingeschult?</h3>
               <p>
-                Dein Kind wird schulpflichtig, wenn es bis zum Einschulungsstichtag
-                seines Bundeslands sechs Jahre alt wird.
+                Kinder werden in Deutschland in der Regel mit sechs Jahren
+                eingeschult. Ob die Schulpflicht im kommenden Schuljahr beginnt,
+                hängt vom Geburtstag und vom Stichtag des Bundeslands ab.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3>Was ist der Einschulungsstichtag?</h3>
+              <h3>Gibt es in Deutschland einen einheitlichen Einschulungstermin?</h3>
               <p>
-                Der Stichtag entscheidet, ob dein Kind in diesem oder erst im
-                nächsten Schuljahr eingeschult wird.
+                Nein. Die Bundesländer legen Schuljahresbeginn und Abläufe selbst
+                fest. Den konkreten Termin der Einschulungsfeier bestimmt häufig
+                die zuständige Grundschule.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3>Was ist ein Kann-Kind?</h3>
+              <h3>Welcher Einschulungsstichtag gilt in Deutschland?</h3>
               <p>
-                Ein Kann-Kind hat den regulären Stichtag noch nicht erreicht,
-                kann aber auf Antrag der Eltern früher eingeschult werden.
+                Es gibt keinen einheitlichen Stichtag. Je nach Bundesland liegt er
+                zwischen dem 30. Juni und dem 30. September; einzelne Länder haben
+                zusätzliche Korridor- oder Stichtagsregelungen.
               </p>
             </article>
 
             <article class="faq-item">
-              <h3>Was bedeutet Zurückstellung?</h3>
+              <h3>Mit welchem Alter beginnt in Deutschland die Schule?</h3>
               <p>
-                Zurückstellung bedeutet, dass ein eigentlich schulpflichtiges Kind
-                auf Antrag ein Jahr später eingeschult wird.
+                Die meisten Kinder beginnen die Grundschule mit sechs Jahren.
+                Abhängig von Geburtstag, Stichtag und Landesregel können sie beim
+                Schulstart noch fünf oder bereits sieben Jahre alt sein.
               </p>
             </article>
 
@@ -425,6 +481,17 @@ const faqSchema = {
             Diese Ratgeberseite wird redaktionell gepflegt und basiert auf
             offiziellen Informationen der Bundesländer, Schulbehörden,
             Kultusministerien und der Kultusministerkonferenz.
+          </p>
+
+          <p class="source-links">
+            Bundesweite Orientierung bieten außerdem der
+            <a href="https://www.bildungsserver.de/elementarbildung/wann-kommt-mein-kind-in-die-schule-einschulung-und-stichtagsregelungen-12554-de.html">
+              Deutsche Bildungsserver
+            </a>
+            und die
+            <a href="https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungswege-und-abschluesse.html">
+              Bildungsministerkonferenz
+            </a>.
           </p>
 
           <p>
@@ -553,6 +620,41 @@ const faqSchema = {
     color: #172033;
   }
 
+  .country-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 26px;
+    border-top: 1px solid rgba(42, 35, 21, 0.1);
+    border-bottom: 1px solid rgba(42, 35, 21, 0.1);
+  }
+
+  .country-facts div {
+    padding: 18px 20px;
+  }
+
+  .country-facts div + div {
+    border-left: 1px solid rgba(42, 35, 21, 0.1);
+  }
+
+  .country-facts strong,
+  .country-facts span {
+    display: block;
+  }
+
+  .country-facts strong {
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 950;
+    line-height: 1.25;
+  }
+
+  .country-facts span {
+    margin-top: 6px;
+    color: #5b6576;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
   .journey-box {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -665,6 +767,14 @@ const faqSchema = {
     line-height: 1.58;
   }
 
+  .source-links a {
+    color: #287b54;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
   .content-note {
     max-width: none;
     margin-top: 38px;
@@ -746,31 +856,70 @@ const faqSchema = {
     background: #2a3550;
   }
 
-  .state-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .state-overview {
     margin-top: 22px;
+    border-top: 1px solid rgba(42, 35, 21, 0.12);
+    border-bottom: 1px solid rgba(42, 35, 21, 0.12);
   }
 
-  .state-grid a {
-    display: flex;
+  .state-overview-head,
+  .state-overview-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(7.5rem, 0.65fr) minmax(0, 1.4fr) 1.5rem;
+    gap: 16px;
     align-items: center;
-    min-height: 52px;
-    padding: 12px 14px;
-    border: 1px solid rgba(42, 35, 21, 0.1);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .state-overview-head {
+    padding: 11px 14px;
+    color: #816126;
+    font-size: 0.76rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .state-overview-row {
+    min-height: 66px;
+    padding: 13px 14px;
+    border-top: 1px solid rgba(42, 35, 21, 0.1);
     color: #172033;
-    font-weight: 850;
-    line-height: 1.25;
     text-decoration: none;
   }
 
-  .state-grid a:hover {
-    border-color: rgba(129, 97, 38, 0.25);
-    background: rgba(255, 255, 255, 0.9);
-    text-decoration: underline;
+  .state-overview-row:hover {
+    background: rgba(40, 123, 84, 0.06);
+  }
+
+  .state-overview-row strong {
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .state-overview-row span {
+    color: #465266;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .state-overview-row small {
+    display: none;
+  }
+
+  .state-overview-row b {
+    color: #287b54;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-align: right;
+  }
+
+  .state-overview-caption {
+    margin-top: 14px;
+    color: #5b6576;
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
   .decision-grid {
@@ -946,8 +1095,55 @@ const faqSchema = {
       grid-template-columns: 1fr;
     }
 
-    .state-grid {
+    .country-facts {
       grid-template-columns: 1fr;
+    }
+
+    .country-facts div {
+      padding: 15px 0;
+    }
+
+    .country-facts div + div {
+      border-top: 1px solid rgba(42, 35, 21, 0.1);
+      border-left: 0;
+    }
+
+    .state-overview-head {
+      display: none;
+    }
+
+    .state-overview-row {
+      grid-template-columns: minmax(0, 1fr) 1.5rem;
+      gap: 7px 12px;
+      padding: 16px 0;
+    }
+
+    .state-overview-row strong {
+      grid-column: 1;
+      font-size: 1.06rem;
+    }
+
+    .state-overview-row span {
+      display: grid;
+      grid-column: 1;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 8px;
+      font-size: 0.91rem;
+    }
+
+    .state-overview-row small {
+      display: block;
+      color: #816126;
+      font-size: 0.7rem;
+      font-weight: 900;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .state-overview-row b {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
     }
   }
 
