@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { ADSENSE_CONTENT_SLOT, ADSENSE_ID } from "../data/adSense";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
@@ -26,8 +27,7 @@ const rlpServiceRegistrationUrl =
 const rlpMedicalExamUrl =
   "https://service.rlp.de/portaldeeplink?tsa_gebiet_id=8959846&tsa_leistung_id=8965514&tsa_sprache=de_DE";
 
-const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
-const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
+const STATE_CONTENT_AD_SLOT = ADSENSE_CONTENT_SLOT;
 const showContentAd = Boolean(ADSENSE_ID && STATE_CONTENT_AD_SLOT);
 
 const webPageSchema = {

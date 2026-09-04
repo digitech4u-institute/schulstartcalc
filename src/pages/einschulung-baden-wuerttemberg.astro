@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { ADSENSE_CONTENT_SLOT, ADSENSE_ID } from "../data/adSense";
 import StateEnrollmentCalculator from "../components/StateEnrollmentCalculator.astro";
 import StateSchoolYearOverview from "../components/StateSchoolYearOverview.astro";
 import StateSchoolYearDetails from "../components/StateSchoolYearDetails.astro";
@@ -18,8 +19,7 @@ const badenWuerttembergRegistrationUrl =
   badenWuerttembergFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
   "https://km.baden-wuerttemberg.de/de/schule/grundschule/einschulungsstichtag";
 
-const ADSENSE_ID = import.meta.env.PUBLIC_ADSENSE_ID || "";
-const STATE_CONTENT_AD_SLOT = import.meta.env.PUBLIC_ADSENSE_STATE_CONTENT_SLOT || "";
+const STATE_CONTENT_AD_SLOT = ADSENSE_CONTENT_SLOT;
 const showContentAd = Boolean(ADSENSE_ID && STATE_CONTENT_AD_SLOT);
 
 const webPageSchema = {

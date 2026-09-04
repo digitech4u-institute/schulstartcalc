@@ -2,6 +2,7 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSenseDisplay from "../components/AdSenseDisplay.astro";
 
 const pageTitle =
   "Einschulung Checkliste: Unterlagen, Schulranzen & Schultüte";
@@ -10,7 +11,7 @@ const pageDescription =
   "Interaktive Einschulungs-Checkliste zum Abhaken und als PDF: Schulanmeldung, Unterlagen, Schuleingangsuntersuchung, Schulranzen, Schulweg und Schultüte.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-checkliste/";
-const dateModified = "2026-08-27";
+const dateModified = "2026-09-04";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -203,6 +204,8 @@ const webPageSchema = {
             </article>
           </div>
         </section>
+
+        <AdSenseDisplay className="checklist-content-ad" />
 
         <section>
           <p class="phase-kicker">Phase 3</p>

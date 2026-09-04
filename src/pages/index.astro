@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeEnrollmentCalculator from "../components/HomeEnrollmentCalculator.astro";
+import AdSenseDisplay from "../components/AdSenseDisplay.astro";
 import {
   AVAILABLE_SCHOOL_YEARS,
   DEFAULT_OVERVIEW_SCHOOL_YEAR,
@@ -14,7 +15,7 @@ const pageDescription =
   "Für alle 16 Bundesländer: Geburtsdatum eingeben und Schuljahr, Stichtag sowie Einschulungs- und Anmeldetermine 2026–2029 sofort berechnen.";
 
 const canonical = "https://www.einschulungsrechner.de/";
-const dateModified = "2026-08-29";
+const dateModified = "2026-09-04";
 
 const overviewSchoolYear = DEFAULT_OVERVIEW_SCHOOL_YEAR;
 const overviewYear = overviewSchoolYear.split("/")[0];
@@ -339,6 +340,8 @@ const webApplicationSchema = {
 			<a class="guide-teaser-link" href="/einschulung-checkliste/">Zur Einschulungs-Checkliste</a>
 		  </article>
 		</div>
+
+		<AdSenseDisplay className="home-content-ad" />
 
     <div class="content-block retrospective-block">
       <p class="content-kicker">Rückblick</p>

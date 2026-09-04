@@ -2,6 +2,7 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AdSenseDisplay from "../components/AdSenseDisplay.astro";
 import { stateFactSheetList } from "../data/stateFactSheet";
 
 const pageTitle =
@@ -11,7 +12,7 @@ const pageDescription =
   "Wie läuft die Einschulung in Deutschland ab? Alle Stichtage der 16 Bundesländer, Schulpflicht, Kann-Kind, Zurückstellung und Schulanmeldung verständlich erklärt.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung/";
-const dateModified = "2026-08-29";
+const dateModified = "2026-09-04";
 
 const webPageSchema = {
   "@context": "https://schema.org",
@@ -284,6 +285,8 @@ const faqSchema = {
             ist, bleibt für die Orientierung der aktuell geltende Stichtag relevant.
           </p>
         </section>
+
+        <AdSenseDisplay className="guide-content-ad" />
 
         <section>
           <h2>Muss-Kind, Kann-Kind oder Zurückstellung?</h2>
