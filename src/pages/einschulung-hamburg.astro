@@ -13,7 +13,8 @@ const pageDescription =
   "Einschulung in Hamburg: Rechner, Stichtag vor dem 1. Juli, Schulstart 2026, Schulanmeldung an der Wunschschule und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-hamburg/";
-const dateModified = "2026-08-05";
+const dateModified = "2026-12-13";
+const registrationCheckedLabel = "13. Dezember 2026";
 const hamburgFactSheet = getStateFactSheet("hamburg");
 const hamburgRegistrationUrl =
   hamburgFactSheet.schoolYears["2026/2027"].registration.sourceUrl ??
@@ -237,6 +238,11 @@ const faqSchema = {
             Anmeldefrist für das jeweilige Schuljahr findest du in der Terminübersicht oben.
             Über das Schulinfosystem Hamburg kannst du passende Grundschulen suchen
             und die Auswahl der Wunschschulen vorbereiten.
+          </p>
+
+          <p>
+            Anmeldefrist für Klasse 1 (2027/2028) aktualisiert am
+            <time datetime={dateModified}>{registrationCheckedLabel}</time>.
           </p>
 
           <div class="registration-actions">
