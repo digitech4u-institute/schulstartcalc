@@ -1322,13 +1322,13 @@ export const stateFactSheets = {
         sourceStatus: "offiziell bestätigt",
         lastVerified: "2026-08-04",
         registration: createRegistrationFacts({
-          timingLabel: "Frühjahr 2027",
+          timingLabel: "4. Januar bis 22. Januar 2027",
           placeLabel: "Wunschschule; Schulen finden über das Schulinfosystem Hamburg",
           note:
-            "Hamburg nennt für die Anmeldung der Erstklässlerinnen und Erstklässler das Frühjahr. Die Anmeldung erfolgt direkt bei der Wunschschule; passende Schulen lassen sich über das Schulinfosystem Hamburg recherchieren.",
-          lastVerified: "2026-08-05",
-          sourceLabel: "Grundschule in Hamburg anmelden",
-          sourceUrl: "https://www.hamburg.de/service/info/111092521/",
+            "Die Anmeldung für die erste Klasse im Schuljahr 2027/2028 ist vom 4. bis 22. Januar 2027 möglich. Eltern können auf dem Anmeldeformular bis zu drei Schulwünsche angeben.",
+          lastVerified: "2026-12-13",
+          sourceLabel: "Hamburger Schulbehörde: Anmeldung 2027/2028",
+          sourceUrl: "https://www.hamburg.de/politik-und-verwaltung/behoerden/bsfb/veroeffentlichungen/pressemeldungen/schulwahl-fuer-2027-28-hamburger-schulen-starten-informations-und-anmelderunde-1241562",
         }),
       }),
       "2028/2029": createSchoolYearFacts({
