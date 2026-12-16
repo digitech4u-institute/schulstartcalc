@@ -1271,16 +1271,16 @@ export const stateFactSheets = {
     displayOrder: 6,
     dataStatus: DATA_STATUS,
     rules: {
-      cutoff: "06-30",
-      cutoffLabel: "30. Juni",
+      cutoff: "07-01",
+      cutoffLabel: "1. Juli",
       type: "optional",
       regularStatusLabel: "Regulär schulpflichtig",
       specialRuleLabel: "Vorzeitige Einschulung auf Antrag möglich",
       allowsEarlyEnrollment: true,
       allowsDeferral: true,
       legalNote:
-        "Rechtlich formuliert Hamburg den Stichtag als vor dem 1. Juli: Kinder, die bis zum 30. Juni sechs Jahre alt werden, werden am 1. August desselben Kalenderjahres schulpflichtig. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
-      ruleVersion: "2026-08",
+        "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie bis einschließlich 1. Juli desselben Jahres sechs Jahre alt werden. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
+      ruleVersion: "2026-12",
     },
     schoolYears: {
       "2026/2027": createSchoolYearFacts({
