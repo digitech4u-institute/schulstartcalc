@@ -123,16 +123,16 @@ export const enrollmentRules: Record<StateSlug, EnrollmentRule> = {
 
   hamburg: {
     stateSlug: "hamburg",
-    cutoff: "06-30",
-    cutoffLabel: "30. Juni",
+    cutoff: "07-01",
+    cutoffLabel: "1. Juli",
     type: "optional",
     regularStatusLabel: "Regulär schulpflichtig",
     specialRuleLabel: "Vorzeitige Einschulung auf Antrag möglich",
     allowsEarlyEnrollment: true,
     allowsDeferral: true,
     legalNote:
-      "Kinder, die nach dem 30. Juni sechs Jahre alt werden, können auf Antrag vorzeitig eingeschult werden.",
-    ruleVersion: "2026-05",
+      "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie bis einschließlich 1. Juli desselben Jahres sechs Jahre alt werden. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
+    ruleVersion: "2026-12",
   },
 
   hessen: {
