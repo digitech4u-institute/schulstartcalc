@@ -10,10 +10,13 @@ const pageTitle =
   "Einschulung Hamburg: Rechner, Stichtag & Termine 2026 bis 2029";
 
 const pageDescription =
-  "Einschulung in Hamburg: Rechner, Stichtag vor dem 1. Juli, Schulstart 2026, Schulanmeldung an der Wunschschule und Termine bis 2029.";
+  "Einschulung in Hamburg: Rechner, Stichtag 1. Juli (einschließlich), Schulstart 2026, Schulanmeldung an der Wunschschule und Termine bis 2029.";
 
 const canonical = "https://www.einschulungsrechner.de/einschulung-hamburg/";
-const dateModified = "2026-12-13";
+const dateModified = "2026-12-16";
+const registrationCheckedDate = "2026-12-13";
+const cutoffSourceUrl =
+  "https://www.hamburg.de/politik-und-verwaltung/behoerden/bsfb/schulen/schulanfaengerinnen-und-schulanfaenger-fuer-das-schuljahr-2027-28-946686";
 const registrationCheckedLabel = "13. Dezember 2026";
 const hamburgFactSheet = getStateFactSheet("hamburg");
 const hamburgRegistrationUrl =
@@ -51,7 +54,7 @@ const faqSchema = {
       name: "Welcher Einschulungsstichtag gilt in Hamburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie vor dem 1. Juli desselben Kalenderjahres das sechste Lebensjahr vollendet haben. Praktisch bedeutet das: Der sechste Geburtstag muss spätestens am 30. Juni liegen. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
+        text: "In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie bis einschließlich 1. Juli desselben Jahres sechs Jahre alt werden. Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.",
       },
     },
     {
@@ -83,7 +86,7 @@ const faqSchema = {
       name: "Was bedeutet Kann-Kind in Hamburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Als Kann-Kind werden Kinder bezeichnet, die nicht automatisch schulpflichtig sind, aber auf Antrag vorzeitig eingeschult werden können. In Hamburg betrifft das Kinder, die erst am 1. Juli oder später sechs Jahre alt werden.",
+        text: "Als Kann-Kind werden Kinder bezeichnet, die nicht automatisch schulpflichtig sind, aber auf Antrag vorzeitig eingeschult werden können. In Hamburg betrifft das Kinder, die erst nach dem 1. Juli sechs Jahre alt werden.",
       },
     },
     {
@@ -91,7 +94,7 @@ const faqSchema = {
       name: "Kann mein Kind in Hamburg früher eingeschult werden?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Kinder, die am 1. Juli oder später sechs Jahre alt werden, sind in Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden. Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch, körperlich und sprachlich ausreichend entwickelt ist.",
+        text: "Kinder, die nach dem 1. Juli sechs Jahre alt werden, sind in Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden. Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch, körperlich und sprachlich ausreichend entwickelt ist.",
       },
     },
     {
@@ -143,8 +146,7 @@ const faqSchema = {
         <p class="lead">
           Der Einschulungsrechner zeigt dir anhand des Geburtsdatums das
           voraussichtliche Schuljahr. In Hamburg werden Kinder schulpflichtig, wenn
-          sie vor dem 1. Juli sechs Jahre alt werden; praktisch ist also der
-          30. Juni die Grenze. Für das Schuljahr 2026/2027 ist der erste Schultag
+          sie bis einschließlich 1. Juli sechs Jahre alt werden. Für das Schuljahr 2026/2027 ist der erste Schultag
           Donnerstag, 20. August 2026. Die Einschulung der ersten Klassen legt die
           jeweilige Grundschule fest. Die Anmeldung erfolgt in Hamburg direkt bei
           der Wunschschule.
@@ -153,8 +155,8 @@ const faqSchema = {
         <p class="answer-box">
           Kurzantwort: Der erste Schultag in Hamburg 2026 ist Donnerstag,
           20. August 2026. Die Einschulung wird schulabhängig von der jeweiligen
-          Grundschule festgelegt. Schulpflichtig werden Kinder, die vor dem
-          1. Juli 2026 sechs Jahre alt sind.
+          Grundschule festgelegt. Schulpflichtig werden Kinder, die bis einschließlich
+          1. Juli 2026 sechs Jahre alt werden.
         </p>
 
         <StateEnrollmentCalculator
@@ -188,7 +190,7 @@ const faqSchema = {
 
           <div class="fact-card">
             <span>Stichtag</span>
-            <strong>vor dem<br />1. Juli</strong>
+            <strong>1. Juli<br />(einschließlich)</strong>
           </div>
 
           <div class="fact-card">
@@ -242,7 +244,7 @@ const faqSchema = {
 
           <p>
             Anmeldefrist für Klasse 1 (2027/2028) aktualisiert am
-            <time datetime={dateModified}>{registrationCheckedLabel}</time>.
+            <time datetime={registrationCheckedDate}>{registrationCheckedLabel}</time>.
           </p>
 
           <div class="registration-actions">
@@ -271,20 +273,18 @@ const faqSchema = {
           <p>
             Der Einschulungsrechner prüft das Geburtsdatum deines Kindes und
             vergleicht es mit den Einschulungsregeln in Hamburg. Entscheidend ist
-            die gesetzliche Grenze vor dem 1. Juli. Hat dein Kind spätestens am
-            30. Juni das sechste Lebensjahr vollendet, ist es in Hamburg regulär
-            schulpflichtig.
+            der sechste Geburtstag: Liegt er spätestens am 1. Juli, wird dein Kind
+            am 1. August desselben Jahres regulär schulpflichtig.
           </p>
 
           <p>
-            Beispiel: Wird ein Kind am 15. Juni 2020 geboren, wird es am
-            15. Juni 2026 sechs Jahre alt. Da dieses Datum vor dem 1. Juli liegt,
-            ist das Kind für das Schuljahr 2026/2027 regulär schulpflichtig.
+            Beispiel: Ein am 1. Juli 2021 geborenes Kind ist für das Schuljahr
+            2027/2028 regulär schulpflichtig. Der Stichtag selbst zählt mit.
           </p>
 
           <p>
-            Wird ein Kind dagegen am 1. Juli 2020 oder später geboren, ist es in
-            Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige
+            Wird ein Kind dagegen am 2. Juli 2021 geboren, ist es für das
+            Schuljahr 2027/2028 noch nicht regulär schulpflichtig. Eine vorzeitige
             Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.
           </p>
         </section>
@@ -293,11 +293,10 @@ const faqSchema = {
           <h2>Welcher Einschulungsstichtag gilt in Hamburg?</h2>
 
           <p>
-            Hamburg formuliert die Grenze im Schulgesetz als „vor dem 1. Juli“:
-            Ein Kind wird am 1. August regulär schulpflichtig, wenn es vor dem
-            1. Juli desselben Kalenderjahres sechs Jahre alt geworden ist. Für
-            Eltern heißt das im Rechner: Geburtstag bis einschließlich 30. Juni
-            zählt regulär, Geburtstag am 1. Juli oder später nicht automatisch.
+            Der 1. Juli zählt mit. Für 2027/2028 nennt die
+            <a href={cutoffSourceUrl}>Hamburger Schulbehörde</a> als regulären
+            Geburtszeitraum den 2. Juli 2020 bis einschließlich 1. Juli 2021.
+            Stichtagsregel zuletzt geprüft am <time datetime={dateModified}>16. Dezember 2026</time>.
           </p>
         </section>
 
@@ -307,7 +306,7 @@ const faqSchema = {
           <p>
             Als Kann-Kind werden Kinder bezeichnet, die nicht automatisch
             schulpflichtig sind und trotzdem früher eingeschult werden können. In
-            Hamburg betrifft das Kinder, die am 1. Juli oder später sechs Jahre alt
+            Hamburg betrifft das Kinder, die nach dem 1. Juli sechs Jahre alt
             werden.
           </p>
 
@@ -322,7 +321,7 @@ const faqSchema = {
           <h2>Kann mein Kind in Hamburg früher eingeschult werden?</h2>
 
           <p>
-            Ja. Kinder, die am 1. Juli oder später sechs Jahre alt werden, können in
+            Ja. Kinder, die nach dem 1. Juli sechs Jahre alt werden, können in
             Hamburg auf Antrag der Sorgeberechtigten vorzeitig eingeschult werden.
             Die Entscheidung hängt davon ab, ob das Kind die Voraussetzungen für
             einen erfolgreichen Schulbesuch erfüllt.
@@ -456,10 +455,8 @@ const faqSchema = {
               <h3>Welcher Einschulungsstichtag gilt in Hamburg?</h3>
               <p>
                 In Hamburg werden Kinder am 1. August schulpflichtig, wenn sie
-                vor dem 1. Juli desselben Kalenderjahres das sechste Lebensjahr
-                vollendet haben. Praktisch bedeutet das: Geburtstag bis 30. Juni ist
-                regulär, Geburtstag am 1. Juli oder später kann über eine vorzeitige
-                Einschulung geprüft werden.
+                bis einschließlich 1. Juli desselben Jahres sechs Jahre alt werden.
+                Jüngere Kinder können auf Antrag vorzeitig eingeschult werden.
               </p>
             </article>
 
@@ -489,7 +486,7 @@ const faqSchema = {
               <p>
                 Als Kann-Kind werden Kinder bezeichnet, die nach dem regulären
                 Stichtag sechs Jahre alt werden und nicht automatisch schulpflichtig
-                sind. In Hamburg betrifft das Kinder, die am 1. Juli oder später
+                sind. In Hamburg betrifft das Kinder, die nach dem 1. Juli
                 sechs Jahre alt werden. Eine vorzeitige Einschulung kann auf Antrag
                 der Sorgeberechtigten geprüft werden.
               </p>
@@ -498,7 +495,7 @@ const faqSchema = {
             <article class="faq-item">
               <h3>Kann mein Kind in Hamburg früher eingeschult werden?</h3>
               <p>
-                Kinder, die am 1. Juli oder später sechs Jahre alt werden, sind in
+                Kinder, die nach dem 1. Juli sechs Jahre alt werden, sind in
                 Hamburg nicht automatisch regulär schulpflichtig. Eine vorzeitige
                 Einschulung kann auf Antrag der Sorgeberechtigten geprüft werden.
                 Die Schule berücksichtigt dabei, ob das Kind geistig, seelisch,
