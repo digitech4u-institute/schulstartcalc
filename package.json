@@ -9,7 +9,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "pruefen:daten": "node scripts/pruefe-daten.mjs",
+    "pruefen": "npm run pruefen:daten && npm run build",
+    "pruefen:live": "node scripts/pruefe-live.mjs"
   },
   "dependencies": {
     "astro": "^6.2.1"
