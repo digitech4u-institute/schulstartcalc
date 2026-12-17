@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# einschulungsrechner.de
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Rechner und Ratgeber für Eltern in Deutschland: Wann wird mein Kind
+eingeschult? Seiten für alle 16 Bundesländer, Checkliste, Ratgeber.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Betrieben vom DigiTech4U Institute. Gebaut mit [Astro](https://astro.build),
+ausgeliefert über Vercel (Production = Branch `main`).
 
-## 🚀 Project Structure
+## Befehle
 
-Inside of your Astro project, you'll see the following folders and files:
+| Befehl                 | Wirkung                                             |
+| ---------------------- | --------------------------------------------------- |
+| `npm install`          | Abhängigkeiten installieren                         |
+| `npm run dev`          | lokale Vorschau auf `localhost:4321`                |
+| `npm run pruefen`      | Datentest + Testbau (vor jedem Pull Request)        |
+| `npm run pruefen:live` | prüft, ob der Repo-Stand auf der Live-Seite ist     |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Die Prüfskripte brauchen Node 23.6 oder neuer.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Aufbau
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/pages/` – Startseite, Ratgeber, Checkliste, 16 Landesseiten
+- `src/components/HomeEnrollmentCalculator.astro` – Rechner der Startseite
+- `src/components/StateEnrollmentCalculator.astro` – Rechner der Landesseiten
+- `src/data/` – Regeln (`enrollmentRules.ts`), Datenblätter je Land und
+  Schuljahr (`stateFactSheet.ts`), Länderliste (`states.ts`)
+- `scripts/` – Datentest und Live-Prüfung
+- `.github/workflows/` – automatische Prüfung (Pull Requests) und Live-Prüfung (nach Deployment)
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Änderungen veröffentlichen
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Siehe [AGENTS.md](AGENTS.md): Branch → Pull Request → grüne Prüfung →
+Merge in `main` → Vercel veröffentlicht → Live-Prüfung.

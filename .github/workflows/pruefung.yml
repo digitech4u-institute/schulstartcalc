@@ -1,0 +1,27 @@
+name: Prüfung
+
+# Läuft bei jedem Pull Request und bei jedem Push auf main.
+# Datentest + Testbau. Schlägt etwas fehl, ist der Pull Request rot.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Datentest (Stichtage, Ratgeber, Sitemap)
+        run: npm run pruefen:daten
+      - name: Testbau
+        run: npm run build

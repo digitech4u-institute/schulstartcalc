@@ -1,0 +1,44 @@
+name: Live-Prüfung
+
+# Läuft, sobald Vercel ein Production-Deployment als erfolgreich meldet,
+# und prüft, ob der neue Stand wirklich unter www.einschulungsrechner.de
+# ankommt. Schlägt die Prüfung fehl, legt sie ein GitHub-Issue an.
+# Kann auch von Hand gestartet werden (Actions → Live-Prüfung → Run workflow).
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  live:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Live-Seite prüfen
+        env:
+          LIVE_VERSUCHE: "6"
+          LIVE_PAUSE_MS: "20000"
+        run: node scripts/pruefe-live.mjs https://www.einschulungsrechner.de
+      - name: Bei Fehler Issue anlegen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha || github.sha }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Live-Prüfung fehlgeschlagen (${SHA:0:7})" \
+            --body "Vercel meldet ein erfolgreiches Production-Deployment für \`${SHA}\`, aber die Live-Prüfung von www.einschulungsrechner.de ist fehlgeschlagen. Details: ${LAUF}"
